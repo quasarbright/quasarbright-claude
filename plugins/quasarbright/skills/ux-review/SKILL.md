@@ -80,7 +80,9 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > important is hidden behind a width breakpoint or an `innerWidth` test (a 669 or 951 px wide
 > touch screen is not a desktop with a mouse); nothing only appears on hover (every pose reports
 > `pointer: coarse` and no hover); every control is on screen without scrolling at the Chrome
-> height (size full-screen layouts to `innerHeight` or `dvh`, which match what's visible); and resizing from one Duo size to another without
+> height (Chrome can also leave a `position: fixed; inset: 0` stage at a stale, taller height,
+> as it did for 2048 on Mike's Duo, so full-screen layouts size to the smallest of `innerHeight`,
+> `100dvh` and `visualViewport.height`); and resizing from one Duo size to another without
 > reloading re-lays the page out cleanly (folding fires several resize events in a row).
 >
 > **Explore first, like a curious new user, before any checklist.** Spend real time on it: at
