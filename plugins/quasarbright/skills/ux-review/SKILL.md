@@ -83,7 +83,10 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > height (Chrome can also leave a `position: fixed; inset: 0` stage at a stale, taller height,
 > as it did for 2048 on Mike's Duo, so full-screen layouts size to the smallest of `innerHeight`,
 > `100dvh` and `visualViewport.height`); and resizing from one Duo size to another without
-> reloading re-lays the page out cleanly (folding fires several resize events in a row).
+> reloading re-lays the page out cleanly (folding fires several resize events in a row). Load
+> unfolded, then resize to folded in the same session: a full-window canvas sized in px, or a page
+> with no `<meta name="viewport">`, keeps the page wide and Chrome zooms the whole thing out to
+> about 40%. A fresh load in each pose doesn't catch this.
 >
 > **Explore first, like a curious new user, before any checklist.** Spend real time on it: at
 > least a few minutes of actual use and dozens of interactions, not one screenshot per state. Go
