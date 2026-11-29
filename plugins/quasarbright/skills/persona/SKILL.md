@@ -147,7 +147,8 @@ UI/UX designer) or a reviewer that a skill spawns (the `video-review` panel).
    lesson disagree (that's a lesson to sharpen). For a build from a mock you picked, check it
    against that mock part by part.
 4. **Report** what to fix, most important first. A UI/UX persona opens the live page and explores
-   it well beyond the change, reads every word and runs `ux-review`'s contrast check.
+   it well beyond the change, reads every word, runs `ux-review`'s contrast check, and fills in
+   `ux-review`'s variant table (a blank cell fails the review).
 
 ## When Mike gives a verdict
 

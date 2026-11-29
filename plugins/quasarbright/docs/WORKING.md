@@ -6,6 +6,14 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
 
 ## Before building
 
+- **Sweep before you build.** Review happens while planning, not after. Before writing code for
+  any ask (a feature, a fix, a new variant), list from the code (the registry, the list, the
+  switch over kinds), not from memory: code that already does this or could be reused; every
+  sibling variant (modes, kinds, screens, viewers, special cases) and the features each has; and
+  every other place the change should land. Plan it so variants share one component or code path,
+  and add a test that loops over every variant and checks the changed property. Put the list in
+  your plan. (Traffic gave the open road's label a margin and left both merge roads against the
+  edge, after several parity rules.)
 - **Check alignment when it matters.** When the idea is big or ambiguous, restate your
   understanding (or lay out options as light HTML mocks) and wait. When it's clear, just build.
   Say in one line which one you're doing, so he can ask for the restatement.
@@ -47,11 +55,6 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
   When one fact or instance is wrong, audit all of them. Apply fixes to every analogous place,
   including sibling variants and sibling projects.
 - **Fix what you notice.** Mentioning a flaw doesn't count as handling it.
-- **One place, every place, a test.** Keep each concept in one abstraction (a terms module, one
-  renderer, one component) so a change is one edit. When he asks for a change, search the whole
-  project for every place it touches, change all of them, list them in the report, and add a test
-  that fails if it comes back. (He had to ask twice for "hire" to become "Schedule" because it was
-  changed in one level only.)
 - **Licenses and legal text** come from the authoritative source. Don't add copyright headers or his
   name to files.
 - **When he'll be away,** keep going with placeholders and batch the questions. When a name is
@@ -61,16 +64,12 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
 
 He sees it finished. For anything visible:
 
-**First, the sibling sweep. It's mandatory and it's the check he most often has to do for you.**
-Before any other step, write down every instance of the kind of thing you changed: every card,
-button, pill, row, mode or screen of that kind, including the special cases (a fixed count, a
-locked item, an item with no options), the other viewers (host and guest, owner and visitor) and
-the disabled, empty and maxed states. Find them from the code (the registry, the list, the switch
-over kinds), not from memory. Then check each one has the change and looks and behaves like the
-rest. A special case is a state of the same component (shown, with controls disabled), never left
-out or given its own look. Put the list in your report to him and in the `ux-review` brief. (A
-card game showed "×2" as a plain badge on the one card with a fixed pair while every other card
-had a − ×N + pill, after a rule about feature parity was already in `TASTE.md`.)
+**First, check the sweep from planning.** For every variant and special case on that list
+(including disabled, empty and maxed states and the other viewers), check it has the change and
+looks and behaves like the rest. A special case is a state of the same component (shown, with
+controls disabled), never left out or given its own look. Put a table in your report and the
+`ux-review` brief: every variant down the side, every changed property across, each cell
+measured. A blank cell means it isn't done.
 
 
 1. Drive it like a user, through the visible controls. Test every way state can enter: fresh load,

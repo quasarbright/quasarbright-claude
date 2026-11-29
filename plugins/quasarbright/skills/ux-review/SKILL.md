@@ -151,11 +151,12 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > any that uses a different control, look or wording somewhere else (a rename field here and a pencil
 > there, a text link here and an info button there). Read the hint copy at desktop and at phone
 > size: "click" with a mouse, "tap" on touch.
-> This pass is mandatory and its output is a table: one row per instance of the changed kind
-> (from the brief, plus any you find that it missed), columns for each part and behavior the
-> normal instance has, and a mark for each instance that lacks it or shows it differently. A
-> special case drawn with different markup, or with a control removed instead of disabled, is a
-> finding even when it looks fine on its own.
+> This pass is mandatory and its output is a table: one row per variant of the changed kind
+> (from the brief, plus any you find that it missed), one column per changed property and per
+> part the normal instance has, each cell filled with what you measured on the page. A blank
+> cell fails the review. A special case drawn with different markup, or with a control removed
+> instead of disabled, is a finding even when it looks fine on its own. Read the code too:
+> per-variant copies of the same logic, or no test that loops over every variant, is a must-fix.
 >
 > **Report** a list of findings, most important first. Each finding gives: what's wrong, where (a
 > screenshot path and the state that shows it), which principle, rule or sibling it violates, and a
