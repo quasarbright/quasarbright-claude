@@ -67,7 +67,12 @@ finds a better layout, change this skill in the same turn and publish with `quas
   checks every open row against its thread's latest state each time it touches the canvas, and
   always before linking the canvas to Mike. A thread whose item settles or is replaced tells the
   canvas owner in that turn.
-- **Drop rows from Done once their work ships.**
+- **Drop rows from Done once their work ships**, in the same turn you learn it shipped: remove
+  their boards (`files` entries set to `null`) and notes, so Done holds only answers still waiting
+  to be built. When a project ships or reaches a resting point, clear both pages. Mike, 2026-11-29,
+  once onuw was in a good place: "the review canvas still has old shit in it" (about 110 boards of
+  shipped work still on Done). A canvas he approved something on in chat needs no row for it: "no
+  need to put portfolio in review canvas, i just reviewed and approved it".
 - **Embed images as assets.** Upload every picture to the canvas (`Artifact`, `asset: true`, the
   canvas `url`) and use its `/_blob/<id>` URL. Assets already on another artifact are copied with
   `from_url` and `asset_ids`, no download.
