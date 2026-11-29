@@ -57,23 +57,27 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > project's node_modules, e.g. `~/GitHub/cutwist`; launch with `--mute-audio`, see the memories on
 > headless Chromium flags). Use real clicks, drags and keys through the visible controls. Do this at
 > every size in the table below (the phone and iPhone Duo sizes with isMobile and hasTouch), and
-> also at 2560×1440 if layout matters. Screenshot every
+> also at 2560×1440 if layout matters. Mike browses on his phone in **Chrome**, so every mobile
+> check runs at Chrome's size first and Safari's second: Chrome's tab strip and toolbars leave
+> less height. Use an iOS Chrome user agent (it contains `CriOS`) for the Chrome runs. Screenshot every
 > state you reach, and capture frames over time for anything that moves (mid-drag, mid-animation,
 > zoom). Look at every screenshot.
 >
-> | Name | Viewport | Notes |
-> |---|---|---|
-> | Desktop | 1440×900 | |
-> | Phone | 375×812 | |
-> | Duo folded | 382×580 | Safari's browser bar sits in a column on the right, so the page is narrower than the 466 px screen |
-> | Duo unfolded portrait | 669×825 | squarish; between phone and tablet breakpoints |
-> | Duo unfolded landscape | 951×543 | short and wide; touch, no hover |
+> | Name | Chrome (test first) | Safari (second) | Notes |
+> |---|---|---|---|
+> | Desktop | 1440×900 | | |
+> | Phone | 375×640 ≈ | 375×812 | |
+> | Duo folded | 466×505 ≈ | 382×580 | Safari's bar sits in a column on the right, Chrome's on top and bottom |
+> | Duo unfolded portrait | 669×755 | 669×825 | squarish; between phone and tablet breakpoints; Chrome shows an iPad-style tab strip |
+> | Duo unfolded landscape | 951×475 ≈ | 951×543 | short and wide |
 >
-> On every Duo size, check: nothing important is hidden behind a width breakpoint or an `innerWidth`
-> test (a 669 or 951 px wide touch screen is not a desktop with a mouse); nothing only appears on
-> hover (all three report `pointer: coarse` and no hover); the subject still fits without scrolling
-> at 543 px tall; and resizing from one Duo size to another without reloading re-lays the page out
-> cleanly (folding fires several resize events in a row).
+> ≈ marks an estimate not yet measured on Mike's phone. On every mobile size, check: nothing
+> important is hidden behind a width breakpoint or an `innerWidth` test (a 669 or 951 px wide
+> touch screen is not a desktop with a mouse); nothing only appears on hover (every pose reports
+> `pointer: coarse` and no hover); every control is on screen without scrolling at the Chrome
+> height (in Chrome, `100vh` is taller than what's visible, so a page sized with `vh` hides its
+> bottom row: use `dvh` or `innerHeight`); and resizing from one Duo size to another without
+> reloading re-lays the page out cleanly (folding fires several resize events in a row).
 >
 > **Explore first, like a curious new user, before any checklist.** Spend real time on it: at
 > least a few minutes of actual use and dozens of interactions, not one screenshot per state. Go
@@ -93,7 +97,7 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > dates, captions, descriptions, links. Small muted text over a busy or changing background is the
 > usual miss. If you have to squint, it fails. Then measure: run
 > `node <plugin skills>/ux-review/contrast-check.mjs <url> --scroll` at 1440×900 and again with
-> `--width 375 --height 812 --mobile` and `--width 951 --height 543 --mobile`, from a folder where `playwright` resolves. It compares each
+> `--width 375 --height 640 --mobile` and `--width 951 --height 475 --mobile` (Chrome sizes), from a folder where `playwright` resolves. It compares each
 > text's color with the pixels really drawn behind it (images, iframes, animated backgrounds) and
 > lists everything under 4.5:1 (3:1 for large text). When the background varies (a random or live
 > background, user images), force the brightest and busiest one with `--setup "<js>"` and use
@@ -177,12 +181,14 @@ Then demo as usual: screenshots in the states that show the change, sent with `S
 ## Screen sizes
 
 The size table in the reviewer's task is the set every review covers, and `WORKING.md`'s "Before
-you show it" points here. Mike uses an iPhone Duo (Apple's foldable), so it gets three sizes of its
-own. The numbers are Safari's usable page area as measured in the Xcode simulator in late 2026
-(full screens are 466×678 folded, 669×951 and 951×669 unfolded, at device pixel ratio 3); Chrome on
-iOS uses the same engine, so test the same sizes for it. Spec sites that list 890×626 for the inner
-screen are wrong. Mike's first report: Tetris lost its AI button and 2048 looked off when unfolded.
-Update the table if a measurement on his real phone disagrees.
+you show it" points here. Mike uses Chrome on iOS, so mobile checks test Chrome first and Safari
+second (Mike, 2026-11-29). His phone is an iPhone Duo (Apple's foldable), so it gets three sizes.
+The Safari numbers are Safari's usable page area measured in the Xcode simulator (full screens are
+466×678 folded, 669×951 and 951×669 unfolded, at device pixel ratio 3). Chrome's unfolded portrait
+size comes from Mike's own screenshot of 2048, measured against the board's known CSS width; the
+other Chrome sizes are estimates. Spec sites that list 890×626 for the inner screen are wrong. Mike's
+first report: 2048 and Tetris lost their AI buttons in Chrome when unfolded. When a screenshot or
+measurement from his phone disagrees with the table, update the table and drop its ≈.
 
 ## iPhone apps
 

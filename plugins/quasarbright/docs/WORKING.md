@@ -82,8 +82,8 @@ had a − ×N + pill, after a rule about feature parity was already in `TASTE.md
    edges in the browser (the UI lesson "Everything in a row is the same height").
 3. Look at mid-animation frames, not only rest states.
 4. Screenshot new controls in their hover, active and disabled states, at every size in
-   `ux-review`'s table (desktop, phone, iPhone Duo folded and unfolded both ways), and on a wide
-   screen when layout changed. Send each screenshot or mock as its own full-resolution
+   `ux-review`'s table (desktop, phone, iPhone Duo folded and unfolded both ways; on mobile, Chrome's
+   shorter size first, then Safari's, since he uses Chrome), and on a wide screen when layout changed. Send each screenshot or mock as its own full-resolution
    PNG (2x), numbered in order for a sequence (1-…, 2-…). Never stitch them into one image or
    make a gallery page for them: he can't zoom a stitched image on his phone. Every mock, screenshot and clip carries a short title and a
    one-line description, in the image itself or in its filename plus caption.
