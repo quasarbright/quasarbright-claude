@@ -67,15 +67,16 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > |---|---|---|---|
 > | Desktop | 1440×900 | | |
 > | Phone | 375×640 ≈ | 375×812 | |
-> | Duo folded | 466×505 ≈ | 382×580 | Safari's bar sits in a column on the right, Chrome's on top and bottom |
-> | Duo unfolded portrait | 669×755, laid out at 669×872 | 669×825 | squarish; between phone and tablet breakpoints; Chrome shows an iPad-style tab strip |
-> | Duo unfolded landscape | 951×475 ≈ | 951×543 | short and wide |
+> | Duo folded | 386×534 | 382×580 | Chrome's toolbar is at the bottom; Safari's sits in a column on the right |
+> | Duo unfolded portrait | 669×755 | 669×825 | squarish; between phone and tablet breakpoints; Chrome shows an iPad-style tab strip |
+> | Duo unfolded landscape | 871×553 | 951×543 | short and wide; in Chrome the status bar takes a column on the right |
 >
-> ≈ marks an estimate not yet measured on Mike's phone. Chrome on iOS lays out `position: fixed;
-> inset: 0` and `100vh` taller than what you can see (about 115 px taller unfolded), so the bottom
-> of a full-screen layout sits under the toolbar. Where a Chrome row gives a laid-out size, set the
-> viewport to that size and check that every control is inside the visible height measured from the
-> top; a viewport set to the visible size alone won't show the bug. On every mobile size, check: nothing
+> ≈ marks an estimate not yet measured on Mike's phone. In Chrome on iOS, `100vh` (and `lvh`) is
+> taller than what you can see in every pose: 835 vs 755 unfolded portrait, 633 vs 553 landscape,
+> 642 vs 534 folded. Headless Chromium makes `100vh` equal the viewport, so a screenshot never shows
+> this. Search the page's CSS and inline styles for heights or max-heights in `vh` (not `dvh` or
+> `svh`) on anything full-screen or holding controls, and report each one as a finding: its bottom
+> row sits under Chrome's toolbar on his phone. On every mobile size, also check: nothing
 > important is hidden behind a width breakpoint or an `innerWidth` test (a 669 or 951 px wide
 > touch screen is not a desktop with a mouse); nothing only appears on hover (every pose reports
 > `pointer: coarse` and no hover); every control is on screen without scrolling at the Chrome
@@ -100,7 +101,7 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > dates, captions, descriptions, links. Small muted text over a busy or changing background is the
 > usual miss. If you have to squint, it fails. Then measure: run
 > `node <plugin skills>/ux-review/contrast-check.mjs <url> --scroll` at 1440×900 and again with
-> `--width 375 --height 640 --mobile` and `--width 951 --height 475 --mobile` (Chrome sizes), from a folder where `playwright` resolves. It compares each
+> `--width 375 --height 640 --mobile` and `--width 871 --height 553 --mobile` (Chrome sizes), from a folder where `playwright` resolves. It compares each
 > text's color with the pixels really drawn behind it (images, iframes, animated backgrounds) and
 > lists everything under 4.5:1 (3:1 for large text). When the background varies (a random or live
 > background, user images), force the brightest and busiest one with `--setup "<js>"` and use
@@ -187,10 +188,11 @@ The size table in the reviewer's task is the set every review covers, and `WORKI
 you show it" points here. Mike uses Chrome on iOS, so mobile checks test Chrome first and Safari
 second (Mike, 2026-11-29). His phone is an iPhone Duo (Apple's foldable), so it gets three sizes.
 The Safari numbers are Safari's usable page area measured in the Xcode simulator (full screens are
-466×678 folded, 669×951 and 951×669 unfolded, at device pixel ratio 3). Chrome's unfolded portrait
-size comes from Mike's own screenshot of 2048, measured against the board's known CSS width; the
-other Chrome sizes are estimates. Spec sites that list 890×626 for the inner screen are wrong. Mike's
-first report: 2048 and Tetris lost their AI buttons in Chrome when unfolded. When a screenshot or
+466×678 folded, 669×951 and 951×669 unfolded, at device pixel ratio 3). The Chrome numbers were
+measured on his phone with a probe page (innerWidth/clientWidth, visualViewport, a fixed inset:0
+box, vh/svh/dvh/lvh) on 2026-11-29; Chrome reports an iPhone user agent with `CriOS`, coarse
+pointer and no hover in every pose. Spec sites that list 890×626 for the inner screen are wrong.
+Mike's first report: 2048 and Tetris lost their AI buttons in Chrome when unfolded. When a screenshot or
 measurement from his phone disagrees with the table, update the table and drop its ≈.
 
 ## iPhone apps
