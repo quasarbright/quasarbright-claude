@@ -271,7 +271,7 @@ canvas with it (draw, place, grow, erase). It's in the shared lib: `.tool-rail` 
 - **Center the drawing in the space the chrome leaves.** On desktop that's the page center, with
   the rail's width kept clear on both sides; on a phone, centered between the title and the tool
   row. Recompute on resize. If stroke widths are in world units, floor their on-screen thickness
-  so a small screen doesn't make the drawing spindly. Check it at 375×812.
+  so a small screen doesn't make the drawing spindly. Check it at 375×812 and at the iPhone Duo sizes in `ux-review`.
 
 ### Settings modal  *(AI projects)*
 - See "OpenRouter convention" below. Key field is shared infrastructure; model is per-project.

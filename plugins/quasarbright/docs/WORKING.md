@@ -81,11 +81,11 @@ had a − ×N + pill, after a rule about feature parity was already in `TASTE.md
    Fill every row, tray and list that grows to its largest realistic count, and measure sibling
    edges in the browser (the UI lesson "Everything in a row is the same height").
 3. Look at mid-animation frames, not only rest states.
-4. Screenshot new controls in their hover, active and disabled states, at 375×812, at desktop, and
-   on a wide screen when layout changed. Send each screenshot or mock as its own full-resolution
-   PNG (2x), numbered in order for a sequence (1-…, 2-…). Never stitch them into one combined
-   image, and don't make a gallery page or artifact just to show them: a big stitched image is hard
-   to zoom on his phone and loses quality. Every mock, screenshot and clip carries a short title and a
+4. Screenshot new controls in their hover, active and disabled states, at every size in
+   `ux-review`'s table (desktop, phone, iPhone Duo folded and unfolded both ways), and on a wide
+   screen when layout changed. Send each screenshot or mock as its own full-resolution
+   PNG (2x), numbered in order for a sequence (1-…, 2-…). Never stitch them into one image or
+   make a gallery page for them: he can't zoom a stitched image on his phone. Every mock, screenshot and clip carries a short title and a
    one-line description, in the image itself or in its filename plus caption.
    When the change involves motion or animation, also send a short MP4 clip (a few seconds) as its
    own file next to the screenshots. Clips are only for motion, never for static UI.
@@ -93,29 +93,23 @@ had a − ×N + pill, after a rule about feature parity was already in `TASTE.md
 6. For a reported bug, reproduce it in a failing test first. If he reports a class of bug twice,
    sweep for it everywhere.
 7. **Built from a picked mock? Match it literally.** Put the built screenshot beside the picked mock
-   and check every part, proportion, color and size against its neighbors before he sees it. (A
-   picked crate shipped wrong twice in Clanker Tycoon, and he caught it both times.)
+   and check every part, proportion, color and size against its neighbors before he sees it.
    Reproduce his exact scene before claiming a visual fix. If you can't, ask for his settings right
    away.
 8. **Blind playtest** after a meaningful gameplay change (a game or anything played). Spawn a fresh
-   subagent, called Darby (the persona skill's Names table), that gets only the URL and what a new player would know: no docs, no repo, no reasoning
-   of yours, no memory of past playtests. It plays a real run through the visible controls and
+   subagent, Darby, that gets only the URL and what a new player would know: no docs, no repo, no
+   reasoning of yours, no memory of past playtests. It plays a real run through the visible controls and
    reports where it got confused, stuck, bored, or did something you didn't expect. It's a step in
    testing, not a persona: a new one every time, so it stays blind. Fix what it finds the same way
-   as the review below. If the game calls a model and the session can't reach one (a cloud
-   session: no `claude -p` login, no API key), check the project for a model bridge before
-   faking it: clanker-tycoon has one (`docs/cloud-playtest.md`), where a background Haiku
-   subagent answers the game's model calls through files. Playtest on Mike's Mac when it's
-   online, and use a cloud bridge only when the Mac can't be reached. The playtester still gets only the URL
-   and how to open the page.
+   as the review below. If the game calls a model the session can't reach, use the project's
+   model bridge (`cloud-first.md`, step 3), or Mike's Mac when it's online; never fake it.
 9. Run the `ux-review` skill. A fresh subagent, without your reasoning, plays with it in a
    browser, judges it against `TASTE.md` and the UI lessons, and compares it with sibling
    variants and projects. You decide which findings are real: fix those, drop the ones that are
    clearly the reviewer misunderstanding, and ask him about anything you're unsure of. If the
    project has a UI/UX persona (below), it reviews the change and the screenshots too. Then demo.
    Mocks get this review too, every option, before they go out: a mock he picks becomes the build,
-   so a flaw in it is a flaw he'd have to point out. (A portfolio header mock with a count he
-   couldn't read over a bright background went out unreviewed.)
+   so a flaw in it is a flaw he'd have to point out.
 
 Tests pass before every push.
 
