@@ -68,15 +68,18 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > | Desktop | 1440×900 | | |
 > | Phone | 375×640 ≈ | 375×812 | |
 > | Duo folded | 466×505 ≈ | 382×580 | Safari's bar sits in a column on the right, Chrome's on top and bottom |
-> | Duo unfolded portrait | 669×755 | 669×825 | squarish; between phone and tablet breakpoints; Chrome shows an iPad-style tab strip |
+> | Duo unfolded portrait | 669×755, laid out at 669×872 | 669×825 | squarish; between phone and tablet breakpoints; Chrome shows an iPad-style tab strip |
 > | Duo unfolded landscape | 951×475 ≈ | 951×543 | short and wide |
 >
-> ≈ marks an estimate not yet measured on Mike's phone. On every mobile size, check: nothing
+> ≈ marks an estimate not yet measured on Mike's phone. Chrome on iOS lays out `position: fixed;
+> inset: 0` and `100vh` taller than what you can see (about 115 px taller unfolded), so the bottom
+> of a full-screen layout sits under the toolbar. Where a Chrome row gives a laid-out size, set the
+> viewport to that size and check that every control is inside the visible height measured from the
+> top; a viewport set to the visible size alone won't show the bug. On every mobile size, check: nothing
 > important is hidden behind a width breakpoint or an `innerWidth` test (a 669 or 951 px wide
 > touch screen is not a desktop with a mouse); nothing only appears on hover (every pose reports
 > `pointer: coarse` and no hover); every control is on screen without scrolling at the Chrome
-> height (in Chrome, `100vh` is taller than what's visible, so a page sized with `vh` hides its
-> bottom row: use `dvh` or `innerHeight`); and resizing from one Duo size to another without
+> height (size full-screen layouts to `innerHeight` or `dvh`, which match what's visible); and resizing from one Duo size to another without
 > reloading re-lays the page out cleanly (folding fires several resize events in a row).
 >
 > **Explore first, like a curious new user, before any checklist.** Spend real time on it: at
