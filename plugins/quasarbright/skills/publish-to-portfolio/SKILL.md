@@ -71,6 +71,11 @@ Show Mike exactly what will go live:
 node <this skill's folder>/preview-card.cjs <id> <scratchpad>/preview
 ```
 (`preview-card.cjs` sits next to this SKILL.md; use its absolute path.)
+In a cloud session the script's laptop assumptions don't hold: attach and clone the portfolio
+(`add_repo`), then clone `quasarbright/projection` into the scratchpad and build it
+(`npm ci && npx tsc && npm run copy-templates`), put a `projection` shim on the PATH that runs its
+`bin/projection.js`, and symlink both repos into `~/GitHub/` (the script finds the portfolio and a
+`playwright@1.63.0` there; projection's own `node_modules` has one).
 It builds the portfolio from the working tree (no deploy) and writes `<id>-context.png` (the card
 among its neighbors at desktop width), `<id>-card.png` (the card alone) and `<id>-mobile.png` (a whole
 phone screen, emulated iPhone width with touch, scrolled so the card is in the middle; the phone
