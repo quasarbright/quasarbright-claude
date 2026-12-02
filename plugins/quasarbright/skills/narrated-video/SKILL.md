@@ -39,10 +39,19 @@ Transcribe as *spoken*, not as typed — if the script says "wouldn't no", write
    `content`, `full_frame`, `placeholder`, `ding`, `method_title`,
    `spelled_word`. These are **per-video**, not shared; only `narration/` is
    a package.
-3. `voice()` returns `MasterRecordingService(MASTER, script.ordered_texts())`
-   if `master.mp3` exists, else `draft_voice()` (Qwen3-TTS cloning Mike's
-   voice on Apple Silicon, Piper elsewhere). That is the entire draft/real
-   switch.
+3. `voice()` always returns a `MasterRecordingService` over
+   `script.ordered_texts()`. Its recording is the real take when that file
+   exists, and otherwise `draft_master(texts, cache/draft-voice.wav)`: the
+   draft voice (Qwen3-TTS cloning Mike's voice on Apple Silicon, Piper
+   elsewhere) reading every block unbroken, joined into one file. That is the
+   entire draft/real switch, and the draft rehearses the real path's slicing
+   and alignment. Don't narrate drafts with `draft_voice()` directly: it
+   synthesizes each block cut at its bookmarks, so every cue word starts from
+   a standing start and sounds choppy right where an animation lands (Mike,
+   2026-12-02). Call `draft_master` once per process (memoize it), since
+   `voice()` runs in every scene. Read the alignment report after a change:
+   a cue word listed as "not heard" has lost its anchor, so spell it as it's
+   spoken in `script.py`.
 4. Add blocks to `script.py` as scenes get built. `ORDER` must match what Mike
    will read aloud, in order — the master recording is aligned against it.
 
