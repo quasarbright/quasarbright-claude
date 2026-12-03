@@ -42,8 +42,9 @@ Transcribe as *spoken*, not as typed — if the script says "wouldn't no", write
 3. `voice()` always returns a `MasterRecordingService` over
    `script.ordered_texts()`. Its recording is the real take when that file
    exists, and otherwise `draft_master(texts, cache/draft-voice.wav)`: the
-   draft voice (Qwen3-TTS cloning Mike's voice on Apple Silicon, Piper
-   elsewhere) reading every block unbroken, joined into one file. That is the
+   draft voice (Qwen3-TTS cloning Mike's voice: MLX on Apple Silicon, PyTorch
+   on the CPU elsewhere, ~3s per second of speech; Piper only if neither
+   installs) reading every block unbroken, joined into one file. That is the
    entire draft/real switch, and the draft rehearses the real path's slicing
    and alignment. Don't narrate drafts with `draft_voice()` directly: it
    synthesizes each block cut at its bookmarks, so every cue word starts from
@@ -329,7 +330,12 @@ a confident wrong conclusion here:
   durations each run. Cue times must be read from `media/voiceovers/cache.json`
   — the audio the render actually used — never from a fresh synthesis. The
   default draft is now seeded Qwen, which repeats exactly, but read from the
-  cache anyway: the fallback off Apple Silicon is still Piper.
+  cache anyway: Piper is still the last-resort fallback.
+- **Cloud first.** Video work runs in claude.ai cloud containers unless Mike
+  says to use his Mac. `bash cloud-setup.sh` in manim-videos sets one up and
+  links each video's `cache/` into `/mnt/project-files/cloud-cache`, so voiced
+  draft lines survive the container. Keep one long-lived cloud thread per video
+  so the setup is paid once.
 - **Audio placement is checked against the scene clock**, not by correlating
   the bell against the mix. Speech underneath drags the correlation peak by
   hundreds of milliseconds.
