@@ -274,6 +274,13 @@ into 40 seconds of narration; see `Footage` and `footage_to` in its main.py.
   fitted to the time until the next cue: sped up to fit, **never slowed
   down**; a span shorter than its line plays at normal speed and holds its
   last frame.
+- **Never slow footage by stretching its frames**, not even by a factor that
+  looks small. Footage at half speed is 15 fps of held frames and reads as
+  choppy (Mike, 2026-12-03, a cube solve slowed to fill a longer line: "don't
+  just naively time stretch ... we want to maintain high frame rate"). When a
+  clip has to run longer, make more frames: re-capture or re-render it slower
+  (a captured diagram's own timing, a recording's playback speed), or hold a
+  still and start the clip later. Sped up is fine; it only drops frames.
 - **When a step needs to be seen, let the footage set the time.** Split the
   narration block there, play the span at a watchable speed (3x for placing
   calculator bounds), and start the next block when it's done. Mike asked for
