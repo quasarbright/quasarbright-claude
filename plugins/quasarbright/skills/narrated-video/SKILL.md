@@ -292,7 +292,9 @@ into 40 seconds of narration; see `Footage` and `footage_to` in its main.py.
 
 To land a word or term ("octic", the leading term 11x^8): a backdrop in the
 background color at 0.85 opacity fades up while the word (or a copy lifted out
-of the formula) grows to center, about 0.6s. If the line ends there, don't
+of the formula) fades in with it, about 0.6s. A word on its own fades in
+rather than growing, in a sleek sans title font (Mike, 2026-12-03; the taste
+store's `video` lessons say which). If the line ends there, don't
 fade it out on its own; leave it up and let the next scene's opening take the
 screen, with the backdrop held until that's done so what's behind it never
 shows through. Fading it out and then the next scene in read as "jumpy".
@@ -305,6 +307,20 @@ fully out, then in.
 Render `-ql` while iterating, `-qm` to send Mike. He asked for `qm` by default;
 `qh` only when he says so. Send the file from `media/`, never a copy in the
 video directory.
+
+**Run the jump check on every render before sending it**: `python3
+../video-review/jumpcheck.py <render>.mp4 --out <scratch>/jumps`, then look at
+each flagged before/after pair. A `pop` or `flash` that isn't on purpose gets
+eased (crossfade, fade, draw-in), never left as a one-frame swap; that includes
+label changes (Mike, 2026-12-03: "avoid jumpy stuff in animations"). The video
+review's Grant owns this.
+
+**Render with `--disable_caching` when captured footage changed.** manim reuses
+a cached partial movie when an animation's hash matches, and footage that
+updates frame by frame from `content/` only enters the hash through its first
+frame. A re-captured shot whose first frame didn't change (a cut that draws in
+later) renders from the old clip. This sent Mike lines that started thick and
+jumped to thin.
 
 **Look at every scene you changed before he does.** Step through its frames,
 mid-animation included, and check them against the `video` lessons in the taste

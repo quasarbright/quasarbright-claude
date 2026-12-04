@@ -94,6 +94,26 @@ video (project memory). Give paths, not summaries, so the reviewer reads the rea
 4. Sort the findings yourself (below). Merge duplicates across reviewers and say which reviewers
    raised them.
 
+## Jumps: Grant owns them
+
+Mike, 2026-12-03: "as a general principle let's try to avoid jumpy stuff in animations". Something
+that changes in one frame while everything around it is calm reads as a glitch: a line jumping from
+thick to thin, a highlight switching on, a label swapped for another, an object replaced by one at a
+different angle. Stills miss these, so Grant's review of any render starts with a program:
+
+```sh
+python3 jumpcheck.py render.mp4 --out <scratch>/jumps
+```
+
+(`jumpcheck.py` sits next to this file.) It compares each frame with the one before and flags
+frames where the changed share of the picture spikes above both neighbors, labeled `cut` (most of
+the picture: a scene cut), `flash` (back to how it was within a few frames) or `pop` (a local
+change in one frame), and saves a before/after pair for each. Grant looks at every pair and reports
+each `pop` and `flash` that isn't on purpose (a gag flash is) as must-fix, with its timestamp. The
+fix is easing: a crossfade, a fade, a grow, a draw-in, never a swap. Discrete steps that are the
+point (a puzzle stepping up a size) can stay, but say so. The builder runs the same check before
+sending any render (the `narrated-video` skill, "Verifying").
+
 ## Sorting
 
 The reviewers suggest; you decide. Check each finding against the reviewers' learned preferences and
