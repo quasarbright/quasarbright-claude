@@ -121,8 +121,15 @@ looks at every pair and decides each one:
   the video, `<seconds or a-b range> <reason>`. Pass it with `--accept`; accepted flags print with
   their reason and don't fail. Re-judge the file when the render changes, since times move.
 - **Not on purpose:** must-fix, with its timestamp and region. The fix is easing: a crossfade, a
-  fade, a draw-in, never a swap. Label swaps, counters ticking and count dots lighting up get a
-  short crossfade (about 0.2 s) unless the snap is the point.
+  fade, a draw-in, never a swap.
+
+A flag is a prompt to look, not a verdict. Many one-frame changes are fine and stay as they are:
+the checker should flag them, and the reviewer marks them intended (Mike, 2026-12-03, on piece
+numbers changing as a turn ends: "the index labels weren't a problem. I just think that our
+algorithm ... should flag that as a jump. And then you should see that jump and then say, okay,
+that's actually fine, and mark it as intended"). Numbers changing, count dots lighting and labels
+swapping on a word are usually in this group. Don't smooth something Mike hasn't called jumpy
+just because it was flagged.
 
 Exit status is 1 while any non-cut flag is unaccepted. Scene cuts are listed and pass. It was
 checked red-green against every jump Mike has flagged (`tools/jumpcheck-cases.md`): add each new one
