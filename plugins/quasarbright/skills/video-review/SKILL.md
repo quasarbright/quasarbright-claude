@@ -19,6 +19,10 @@ Fletcher; a script or wording change gets the script-stage reviewers that touch 
 Mike carries one line from each reviewer that ran. (A rendered face-turning icosahedron went out
 with black blocks and no visible hook because no reviewer saw it.)
 
+Skipping a reviewer is the exception, with one rule (Mike, 2026-12-04): "only time to skip is if
+something has nothing to do with them or an edit wouldn't change their feedback". If you skip one,
+say which and which half of that rule applies.
+
 ## The reviewers
 
 Each one is a persona in Mike's live taste store (domain `video`; the `persona` skill): its job,

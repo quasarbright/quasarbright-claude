@@ -15,7 +15,8 @@ Reference implementation: `2026/hector-salamanca/`. Shared machinery:
 Run the `video-review` panel by default on everything before Mike sees it: the script and every
 script or wording change, each storyboard, and every draft render (each reviewer that applies at
 that stage, fixes made first, one line per reviewer in your report). Never send a render no
-reviewer has seen.
+reviewer has seen. The only time to skip a reviewer, in Mike's words: "only time to skip is if
+something has nothing to do with them or an edit wouldn't change their feedback".
 
 ## The three files
 
