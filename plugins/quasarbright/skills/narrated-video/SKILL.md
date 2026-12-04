@@ -308,6 +308,16 @@ Render `-ql` while iterating, `-qm` to send Mike. He asked for `qm` by default;
 `qh` only when he says so. Send the file from `media/`, never a copy in the
 video directory.
 
+**Look at every new visual before sending, against what its line says.** The jump check
+only finds pops. Pull stills at each new visual and its key moments (the start, mid-motion, the
+end state) with ffmpeg, look at each one, and write next to it the claim its script line or note
+makes ("the hook on the corners is visible", "the extra pieces black out"). Send only when every
+still shows its claim plainly. If you notice yourself explaining a flaw away ("the black holes
+are how a mid-turn looks"), that's a reason to fix it, not to send it. Never stand in for a
+real-world object (a physical puzzle, a product, a person) with a model you built: use a labeled
+placeholder until the real footage exists (Mike, 2026-12-03, on a rendered fake face-turning
+icosahedron with black blocks and no visible hook: "did you even fucking look at it?").
+
 **Run the jump check on every render before sending it**: `python3
 tools/jumpcheck.py <render>.mp4 --out <scratch>/jumps` from the manim-videos
 root, with `--accept jumps/<render>.txt` when the video has one, then look at each flagged
