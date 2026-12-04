@@ -309,8 +309,8 @@ Render `-ql` while iterating, `-qm` to send Mike. He asked for `qm` by default;
 video directory.
 
 **Run the jump check on every render before sending it**: `python3
-../video-review/jumpcheck.py <render>.mp4 --out <scratch>/jumps`, then look at
-each flagged before/after pair. A `pop` or `flash` that isn't on purpose gets
+tools/jumpcheck.py <render>.mp4 --out <scratch>/jumps` from the manim-videos
+root, then look at each flagged before/after pair. A `pop` or `flash` that isn't on purpose gets
 eased (crossfade, fade, draw-in), never left as a one-frame swap; that includes
 label changes (Mike, 2026-12-03: "avoid jumpy stuff in animations"). The video
 review's Grant owns this.

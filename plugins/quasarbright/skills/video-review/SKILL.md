@@ -102,13 +102,16 @@ thick to thin, a highlight switching on, a label swapped for another, an object 
 different angle. Stills miss these, so Grant's review of any render starts with a program:
 
 ```sh
-python3 jumpcheck.py render.mp4 --out <scratch>/jumps
+python3 tools/jumpcheck.py render.mp4 --out <scratch>/jumps   # from the manim-videos root
 ```
 
-(`jumpcheck.py` sits next to this file.) It compares each frame with the one before and flags
-frames where the changed share of the picture spikes above both neighbors, labeled `cut` (most of
-the picture: a scene cut), `flash` (back to how it was within a few frames) or `pop` (a local
-change in one frame), and saves a before/after pair for each. Grant looks at every pair and reports
+It tracks each part of the frame against its own usual motion and flags a part that changes in one
+frame and then stops: `cut` (a scene cut), `flash` (back within a few frames), `pop` (the thing to
+look at), `text` (a caption, number or count dot changing: listed, not failed) and `stutter`
+(footage moving only on some frames). It saves a before/after pair with the jumped tiles outlined,
+and exits 1 when there's a pop, flash or stutter. It was checked red-green against every jump Mike
+has flagged (`tools/jumpcheck-cases.md`): add each new one he catches there, and fix the checker
+if it misses it. Grant looks at every pair and reports
 each `pop` and `flash` that isn't on purpose (a gag flash is) as must-fix, with its timestamp. The
 fix is easing: a crossfade, a fade, a grow, a draw-in, never a swap. Discrete steps that are the
 point (a puzzle stepping up a size) can stay, but say so. The builder runs the same check before
