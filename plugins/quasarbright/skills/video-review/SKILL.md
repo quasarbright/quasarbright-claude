@@ -107,14 +107,26 @@ python3 tools/jumpcheck.py render.mp4 --out <scratch>/jumps   # from the manim-v
 
 It tracks each part of the frame against its own usual motion and flags a part that changes in one
 frame and then stops: `cut` (a scene cut), `flash` (back within a few frames), `pop` (the thing to
-look at), `text` (a caption, number or count dot changing: listed, not failed) and `stutter`
-(footage moving only on some frames). It saves a before/after pair with the jumped tiles outlined,
-and exits 1 when there's a pop, flash or stutter. It was checked red-green against every jump Mike
-has flagged (`tools/jumpcheck-cases.md`): add each new one he catches there, and fix the checker
-if it misses it. Grant looks at every pair and reports
-each `pop` and `flash` that isn't on purpose (a gag flash is) as must-fix, with its timestamp. The
-fix is easing: a crossfade, a fade, a grow, a draw-in, never a swap. Discrete steps that are the
-point (a puzzle stepping up a size) can stay, but say so. The builder runs the same check before
+look at), `text` (a pop in gray-on-gray tiles: a caption, number or count dot) and `stutter`
+(footage moving only on some frames). Every flag says where it is ("middle right (x 75-81%, y
+33-44%)") and `--out` saves a before/after pair with the jumped tiles outlined.
+
+**Nothing is suppressed** (Mike, 2026-12-03, about index numbers changing as a turn ends: "it flags
+the part of the image that's jumpy, and then you can choose whether that should be jumpy or not.
+But we shouldn't just suppress that"). Text, counters and one-tile jumps fail like any pop. Grant
+looks at every pair and decides each one:
+
+- **On purpose** (a gag flash, a live numeric readout, a size step that is the shot, a cut sweeping
+  fast across a small face): one line in the render's accept file, `jumps/<render>.txt` next to
+  the video, `<seconds or a-b range> <reason>`. Pass it with `--accept`; accepted flags print with
+  their reason and don't fail. Re-judge the file when the render changes, since times move.
+- **Not on purpose:** must-fix, with its timestamp and region. The fix is easing: a crossfade, a
+  fade, a draw-in, never a swap. Label swaps, counters ticking and count dots lighting up get a
+  short crossfade (about 0.2 s) unless the snap is the point.
+
+Exit status is 1 while any non-cut flag is unaccepted. Scene cuts are listed and pass. It was
+checked red-green against every jump Mike has flagged (`tools/jumpcheck-cases.md`): add each new one
+he catches there, and fix the checker if it misses it. The builder runs the same check before
 sending any render (the `narrated-video` skill, "Verifying").
 
 ## Sorting
