@@ -1,6 +1,6 @@
 ---
 name: video-review
-description: Review one of Mike's (quasarbright) YouTube videos with a panel of reviewers (fact check, clarity, entertainment, pacing, hook and packaging, script vs screen, visual polish) at the script stage or on a draft render. Each reviewer keeps a long-term file of what Mike wants in his live taste store, so they learn across videos. Use whenever Mike asks for a script or video review, before recording the real voiceover, and before final render.
+description: Review one of Mike's (quasarbright) YouTube videos with a panel of reviewers (fact check, clarity, entertainment, pacing, hook and packaging, script vs screen, visual polish) at the script stage or on a draft render. Each reviewer keeps a long-term file of what Mike wants in his live taste store, so they learn across videos. Run it by default, without being asked, on everything a reviewer applies to before Mike sees it: every draft render, storyboard, new visual, script edit and wording change; and before recording the real voiceover and the final render.
 ---
 
 # Video review
@@ -8,6 +8,16 @@ description: Review one of Mike's (quasarbright) YouTube videos with a panel of 
 Mike writes his scripts himself and directs the animation. These reviewers find what a viewer or a
 comment section would find, before the video is out. The hard calls (what the video is, what's
 funny, what to cut) stay his. You run the panel, sort what comes back, and show him the result.
+
+## By default, on everything
+
+The panel isn't an on-request step (Mike, 2026-12-03: "we should be running the reviewer
+personas for like everything they're applicable for"). Before anything goes to Mike, every
+reviewer whose column below applies to it reviews it, and you fix what they find first: a chunk
+render gets Grant (with stills of each new visual and the jump check), Annie, Ben, Quentin and
+Fletcher; a script or wording change gets the script-stage reviewers that touch it. The report to
+Mike carries one line from each reviewer that ran. (A rendered face-turning icosahedron went out
+with black blocks and no visible hook because no reviewer saw it.)
 
 ## The reviewers
 

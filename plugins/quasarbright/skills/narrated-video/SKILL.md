@@ -12,8 +12,10 @@ recording and the placeholder art by real images, and no scene code changes.
 Reference implementation: `2026/hector-salamanca/`. Shared machinery:
 `narration/`. Read both before starting a new one.
 
-Review the script with the `video-review` skill before building, and each draft
-render after, running only the reviewers that apply at that stage.
+Run the `video-review` panel by default on everything before Mike sees it: the script and every
+script or wording change, each storyboard, and every draft render (each reviewer that applies at
+that stage, fixes made first, one line per reviewer in your report). Never send a render no
+reviewer has seen.
 
 ## The three files
 
