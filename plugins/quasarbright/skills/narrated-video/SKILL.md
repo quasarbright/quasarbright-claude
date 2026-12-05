@@ -56,8 +56,17 @@ Transcribe as *spoken*, not as typed — if the script says "wouldn't no", write
    `voice()` runs in every scene. Read the alignment report after a change:
    a cue word listed as "not heard" has lost its anchor, so spell it as it's
    spoken in `script.py`.
-4. Add blocks to `script.py` as scenes get built. `ORDER` must match what Mike
-   will read aloud, in order — the master recording is aligned against it.
+4. **Voice the whole script up front**, before its scenes exist (Mike, 2026-12-05:
+   the cloned voice is the speed bottleneck, "we might as well always do that").
+   As soon as the script is written, put every remaining paragraph in `script.py`
+   as its own block, in `ORDER`, and run `python tools/prevoice.py <video dir>`
+   in the background while animating: `draft_master` caches each block on its
+   words (bookmarks don't count), so bookmarks added later cost nothing and an
+   edited line re-voices only its own block. Keep blocks paragraph-sized for
+   that reason. Push the voice cache right after (`tools/voice-sync.sh push`),
+   and don't push the new blocks before their voice, or the next render on the
+   other machine voices them all again. `ORDER` must match what Mike will read
+   aloud, in order: the master recording is aligned against it.
 
 ## Timing rules
 
