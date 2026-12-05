@@ -19,6 +19,14 @@ Fletcher; a script or wording change gets the script-stage reviewers that touch 
 Mike carries one line from each reviewer that ran. (A rendered face-turning icosahedron went out
 with black blocks and no visible hook because no reviewer saw it.)
 
+**Machine checks catch what eyes skip.** A reviewer reading a few stills misses defects that
+are true of every frame but obvious to Mike at a glance: five puzzles drawn over each other in a
+row got past the panel (2026-12-05). Anything that can be checked by geometry or numbers gets a
+check that runs on every render without being asked: overlapping objects, things off the edge of
+the frame, jumps between frames, and frames that repeat (a dropped frame per animation step made
+footage stutter in every chunk). The reviewers then look at what the checks flag, plus the
+crowdedest frame of each scene, which Grant's stills must include.
+
 Skipping a reviewer is the exception, with one rule (Mike, 2026-12-04): "only time to skip is if
 something has nothing to do with them or an edit wouldn't change their feedback". If you skip one,
 say which and which half of that rule applies.
