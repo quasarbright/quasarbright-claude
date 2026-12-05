@@ -125,3 +125,7 @@ the skills, published with `quasarbright:update-plugin`. A choice made for one p
 rejection during a brainstorm, stays in that project's docs or memory. Technical gotchas go in
 memories. If he corrects something a lesson already covers, the line wasn't strong enough to
 prevent the miss, so sharpen it (a new lesson superseding the old one).
+
+Don't overfit a correction (Mike, 2026-12-05). Fix the case he pointed at, but take from it only
+what generalizes: the root cause, phrased as a principle. Don't stretch his suggestion past what
+he asked, or turn a fix for one example into a rule for every case.

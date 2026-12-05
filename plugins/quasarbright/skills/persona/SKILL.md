@@ -161,7 +161,14 @@ session) records it in the same turn:
    `ffmpeg -v error -y -i in.png -vf "scale='if(gte(iw,ih),min(512,iw),-2)':'if(gte(iw,ih),-2,min(512,ih))'" -c:v libwebp -quality 82 -frames:v 1 out.webp`,
    upload it (`Artifact` publish with the store's `url`, `asset: true`, the file or `file_paths`)
    and put the asset id in `image`. When the fix lands, upload it and update `after`.
-2. **A lesson, if there is one**, as a new record (superseding the line it sharpens, if a lesson
+2. **A lesson, if there is one, and only at the level it generalizes.** Don't overfit (Mike,
+   2026-12-05: "make sure you don't overfit and be too on the nose with my corrections ... I might
+   not want to do the dramatic title boom ever again"; "try to extract general lessons and root
+   cause issues"). Most verdicts are about one example: they stay an example with no lesson. Ask
+   what the root cause was (why the thing missed, not what fixed it) and whether he'd want it on a
+   different project; if not, or you can't tell, write no lesson. A lesson names the principle,
+   not this case's specifics (no exact numbers, colors or effects unless those really are the
+   rule), and never turns a one-time creative choice into a standing preference. Write it as a new record (superseding the line it sharpens, if a lesson
    already covered this and failed to prevent it). Put its id in the example's `lesson`. A
    preference about one persona's own job ("I do that on purpose", "ends with downtime for the end
    card") is a lesson with that `persona` set.
