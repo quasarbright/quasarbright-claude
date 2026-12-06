@@ -67,6 +67,14 @@ Transcribe as *spoken*, not as typed — if the script says "wouldn't no", write
    and don't push the new blocks before their voice, or the next render on the
    other machine voices them all again. `ORDER` must match what Mike will read
    aloud, in order: the master recording is aligned against it.
+5. **Work ahead while Mike reviews** (Mike, 2026-12-06: "Perfect yes" to this plan).
+   When a video is animated piece by piece, use any time spent waiting on him to
+   rough out every remaining piece: layout, timing and scene code, with no
+   expensive filming or polish. Fully film, review and check only the next two
+   pieces after the newest one he's reviewing, and hold them until he asks for
+   them. His notes always come first, then earlier pieces before later ones. Keep
+   settings that cut across pieces (turn speed, sizes, colors, fades) in one shared
+   place, so a change he asks for later applies everywhere and costs only a re-render.
 
 ## Timing rules
 
