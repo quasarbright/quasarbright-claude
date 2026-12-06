@@ -390,12 +390,12 @@ a confident wrong conclusion here:
   thread runs in a claude.ai cloud container (`bash cloud-setup.sh` in
   manim-videos sets one up; keep one long-lived thread per video so setup is
   paid once). Filming, renders and draft voicing go wherever the Mac is up
-  (Mike: "we want Mac for anything gpu. Rendering and even voice"), and the
-  machine is picked by code, not memory: run them through the repo's
-  `tools/heavy.py film|render|voice`, which sends the job to the Mac's worker
-  when its heartbeat is fresh and runs it in the cloud otherwise, and says
-  which machine ran it. Push before calling it. If a repo has no such router
-  yet, check whether the Mac is reachable before every heavy step. (A cloud
+  (Mike: "we want Mac for anything gpu. Rendering and even voice"). The
+  thread checks whether the Mac is reachable (its Remote Control link) before
+  every heavy step and sends the step there when it is, push first, results
+  coming back through the shared cache; cloud only when it isn't. No
+  background service on the Mac: it stays awake only while plugged in, and
+  nothing should keep it awake off the charger. (A cloud
   thread once filmed on CPU for 20 minutes while the Mac sat idle.)
 - **Audio placement is checked against the scene clock**, not by correlating
   the bell against the mix. Speech underneath drags the correlation peak by
