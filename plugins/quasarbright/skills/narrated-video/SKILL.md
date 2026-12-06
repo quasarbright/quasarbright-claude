@@ -386,11 +386,17 @@ a confident wrong conclusion here:
   — the audio the render actually used — never from a fresh synthesis. The
   default draft is now seeded Qwen, which repeats exactly, but read from the
   cache anyway: Piper is still the last-resort fallback.
-- **Cloud first.** Video work runs in claude.ai cloud containers unless Mike
-  says to use his Mac. `bash cloud-setup.sh` in manim-videos sets one up and
-  links each video's `cache/` into `/mnt/project-files/cloud-cache`, so voiced
-  draft lines survive the container. Keep one long-lived cloud thread per video
-  so the setup is paid once.
+- **Threads live in the cloud; GPU work goes to the Mac when it's on.** The
+  thread runs in a claude.ai cloud container (`bash cloud-setup.sh` in
+  manim-videos sets one up; keep one long-lived thread per video so setup is
+  paid once). Filming, renders and draft voicing go wherever the Mac is up
+  (Mike: "we want Mac for anything gpu. Rendering and even voice"), and the
+  machine is picked by code, not memory: run them through the repo's
+  `tools/heavy.py film|render|voice`, which sends the job to the Mac's worker
+  when its heartbeat is fresh and runs it in the cloud otherwise, and says
+  which machine ran it. Push before calling it. If a repo has no such router
+  yet, check whether the Mac is reachable before every heavy step. (A cloud
+  thread once filmed on CPU for 20 minutes while the Mac sat idle.)
 - **Audio placement is checked against the scene clock**, not by correlating
   the bell against the mix. Speech underneath drags the correlation peak by
   hundreds of milliseconds.
