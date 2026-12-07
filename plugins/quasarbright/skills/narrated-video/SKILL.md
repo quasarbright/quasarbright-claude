@@ -347,6 +347,15 @@ purpose gets eased (crossfade, fade, draw-in), never left as a one-frame swap; t
 label changes (Mike, 2026-12-03: "avoid jumpy stuff in animations"). One that is on purpose goes
 in the accept file with its reason. The video review's Grant owns this.
 
+**Filmed puzzle moves are checked before filming, and footage is checked before rendering.**
+Every scripted turn is played on the real puzzle model first, and capture refuses a shot whose
+moves don't do what its "expect" says or whose turning layer faces away from the camera (Mike,
+2026-12-07: "we should not have turns happening on the rear ... I don't want to see this
+anymore"; a sledgehammer case had been filmed from a state no cube can reach). A render refuses
+footage filmed from an older shot entry, cue or rig: a stale clip put a turn 1.2 s out of step
+with the clip it took over from, and Mike saw it as a jump. Re-keying footage after a rig edit
+takes only frames proven to come from the old rig, never whatever is on disk.
+
 **Render with `--disable_caching` when captured footage changed.** manim reuses
 a cached partial movie when an animation's hash matches, and footage that
 updates frame by frame from `content/` only enters the hash through its first
