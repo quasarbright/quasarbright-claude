@@ -15,7 +15,7 @@ The panel isn't an on-request step (Mike, 2026-12-03: "we should be running the 
 personas for like everything they're applicable for"). Before anything goes to Mike, every
 reviewer whose column below applies to it reviews it, and you fix what they find first: a chunk
 render gets Grant (with stills of each new visual and the jump check), Annie, Ben, Quentin and
-Fletcher; a script or wording change gets the script-stage reviewers that touch it. The report to
+Fletcher, plus Peter when it has camera work; a script or wording change gets the script-stage reviewers that touch it. The report to
 Mike carries one line from each reviewer that ran. (A rendered face-turning icosahedron went out
 with black blocks and no visible hook because no reviewer saw it.)
 
@@ -46,8 +46,18 @@ long-term memory, shared live by every session and machine.
 | Hook and packaging | Hooky | `video-hook` | **blind** | yes |  |  |
 | Script vs screen | Annie | `video-script-screen` | informed | yes, once `>` notes exist | yes | yes |
 | Visual polish | Grant | `video-visual-polish` | informed |  | yes | yes |
+| Cinematography | Peter | `video-cinematography` | informed |  | yes | yes, only with camera work |
 
 Refer to each reviewer by its name (the persona skill's Names table), in the report too.
+
+**Peter, the cinematographer,** owns framing and camera work, and runs only when a render or
+storyboard has some: a filmed puzzle's view, an angle, a zoom or pan, a camera move (Mike,
+2026-12-07: "only when there is camera work"). Framing makes the parts being talked about the
+focus and easy to see, never hidden (Mike: "framing is a general weakness of yours"). Per shot, at
+the moment each part is named or moves, Peter asks: is it facing the camera, large on screen and
+unobstructed? Is the turning layer on the side we see? Would another angle show the idea more
+plainly (a corner head on, an edge facing us, the target slot in front)? He reads stills at those
+moments, not only at rest, and his findings say which way to turn the view and roughly how far.
 
 Before a run, build each reviewer's file from the store: export `personas`, `log`, and `lessons`
 where `domain == video` with `ArtifactData` `query` and `out_dir`, then
