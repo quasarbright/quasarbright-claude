@@ -43,17 +43,25 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
 3. **Obey the directions.** Put the take number for each block he asked about in
    `<take>.cleanup/choices.json`, then run again with `--choose <take>.cleanup/choices.json`. If a
    direction can't be expressed as a take choice, do the edit in code or tell him.
-4. **Spot-check the fixes.** `labels-clean.txt` marks every deleted click or breath and every thump
+4. **Check every splice before anyone hears it.** Read "Splices moved" and "Words lost at
+   splices" in the report (the clean is re-transcribed by default; `--no-verify` skips it). Every
+   line marked "listen" is an edge still in sound: judge it against the raw before sending, and
+   check each lost word in the raw and the clean. A hand edit (your own list of spans instead of
+   the take picker) goes through the same `settle_spans` and `lost_words` calls: never splice by
+   Whisper's word times alone. They are often 0.2 s off, so a cut at "the quietest point before
+   the next word" can land in a "t" closure inside the word or keep a breath (Mike, 2026-12-06:
+   "sledgehammer clean literally starts with a breath", "3D spliced clean literally loses words").
+5. **Spot-check the fixes.** `labels-clean.txt` marks every deleted click or breath and every thump
    fix on the cleaned file, and `labels-raw.txt` marks every keep and cut on the raw take.
    He imports them in Audacity (File > Import > Labels). Before calling the clean finished, listen
    to a few plosive fixes on the real recording: plosives only show up on a real voice, never in
    the draft.
-5. **Report to him.** Every listening test sends three clips of the same spot: his raw, his own edit
+6. **Report to him.** Every listening test sends three clips of the same spot: his raw, his own edit
    when there is one, and yours (Mike, 2026-11-26: "you should include the raw for comparison").
    Then say in a few lines what you obeyed, any ad-lib you cut that he might want
    back, any line that was never recorded, and the counts of fixes. Attach `clean.wav` or a short
    excerpt, not the whole report.
-6. **Hand it on.** `clean.wav` is the master recording that `narrated-video`'s
+7. **Hand it on.** `clean.wav` is the master recording that `narrated-video`'s
    `MasterRecordingService` aligns to. Mastering (loudness) happens later, on the finished render.
 
 ## What it does, and the defaults
@@ -62,6 +70,8 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
 |---|---|---|
 | Takes | last full read of each line; jumps of more than about 300 script words cost much more | every retake cut he made kept the last read; a common phrase repeated in a recap shouldn't look like a retake |
 | Splices | butt splice at the quietest point of the pause, keeping up to 0.25 s lead-in and 0.3 s tail, 3 ms fades | his splices are butt splices; the fades stop a join from clicking |
+| Splice edges | each edge settles into real silence (within 5 dB of the room's floor for 40 ms); an edge in sound moves outward up to 0.8 s, but a start never moves back over a whole word that isn't kept; then an unvoiced breath (80 ms or more, energy under 4 kHz) set off from the word by silence is cut off | Whisper's word times can't say where a word ends. Red-green tests: `narration/testdata/` (the sledgehammer breath and "self-intersection") |
+| Lost words | the clean is re-transcribed and every kept raw word must be heard where the splice put it (a word missing its last syllable counts as lost) | a clipped word is what a viewer hears first |
 | Noise Gate | threshold −40 dBFS (peak), reduction −35 dB, attack 10 ms, hold 50 ms, decay 100 ms | fitted to his polynomials wet track: 0.2 dB mean error per 10 ms frame, 0.5 dB on frames it turns down. This is his expander step and takes out the faint breaths between phrases |
 | Clicks and breaths before a word | deleted (60 dB down, whole spectrum) when a burst of 30 ms or less over −65 dBFS sits alone in a pause, within 0.35 s before the word | the thin vertical strips left of a word; he deleted 11 in polynomials after the gate, this finds 7 plus 1 he left in. He never managed to fix clicks inside words by hand; the next two rows do |
 | Clicks inside speech | over 2 kHz capped at the voice's own level around the strip, where 10 to 18 kHz jumps 15 dB over its 60 ms median for 40 ms or less while the voice carries on around it | the tall thin strips over a vowel; about 19 a minute on the macros raw, 2 on clean polynomials. A "t" or "k" has silence before it and is left alone |
@@ -79,10 +89,10 @@ Mike approved the results on 2026-11-26 ("you did better than me on some"), with
 - **Faint clicks right at a word onset.** He still hears one on "the bits" (macros raw, about
   105.9 s) after the faint-click pass. A click that lands on the first glottal pulse of a word is
   not separated from the voice by either click detector.
-- **Loud breaths open the gate.** A breath that peaks over −40 dBFS (macros raw 8.6 to 9.5 s)
-  crosses the threshold, so the gate opens partway through it with an abrupt start. It needs its
-  own breath detector (broadband hiss, no harmonics, before a word), not a lower threshold, which
-  would also eat quiet word endings.
+- **Loud breaths inside a kept span still open the gate.** A breath that peaks over −40 dBFS
+  (macros raw 8.6 to 9.5 s) crosses the threshold, so the gate opens partway through it. Breaths
+  at a splice edge are now cut off (`settle_cut`); one between two sentences of the same read
+  isn't yet. The same unvoiced-and-set-off test would find them.
 
 Tell him about these when you hand over a clean, and fix them the way "Changing it" says.
 

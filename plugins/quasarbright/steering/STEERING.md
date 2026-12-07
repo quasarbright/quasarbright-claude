@@ -15,6 +15,14 @@ the current task, just fix the task; only lasting lessons go into the plugin.
 A correction about taste (what looks, plays or reads good to him) is a lesson for the live taste
 store instead, recorded in the same turn with no publish (the `persona` skill).
 
+**A big mistake gets fixed at its source, not just in the task** (Mike, 2026-12-07: "when a big
+overall mistake like this is made the fix should make it into the skill ... not just sound, but every
+skill"). When something goes wrong in a way that would happen again on the next run (a step that
+silently produced bad output, a check that wasn't there), fix the current work and, in the same
+turn and without being asked, fix the skill, tool or code that let it through, with a test where
+one can be written (a red-green test built from the real failing case). This holds for every skill
+and every project. Say in one line where the fix went.
+
 ## Pushing
 
 Never open pull requests. Push directly when the work is ready, following the per-project rule in
