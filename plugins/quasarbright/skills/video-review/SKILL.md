@@ -14,8 +14,8 @@ funny, what to cut) stay his. You run the panel, sort what comes back, and show 
 The panel isn't an on-request step (Mike, 2026-12-03: "we should be running the reviewer
 personas for like everything they're applicable for"). Before anything goes to Mike, every
 reviewer whose column below applies to it reviews it, and you fix what they find first: a chunk
-render gets Grant (with stills of each new visual and the jump check), Annie, Ben, Quentin and
-Fletcher, plus Peter when it has camera work; a script or wording change gets the script-stage reviewers that touch it. The report to
+render gets Skippy (with stills of each new visual and the jump check), Annie, Ben, Quentin and
+Fletcher, plus Grant when it has camera work; a script or wording change gets the script-stage reviewers that touch it. The report to
 Mike carries one line from each reviewer that ran. (A rendered face-turning icosahedron went out
 with black blocks and no visible hook because no reviewer saw it.)
 
@@ -25,7 +25,7 @@ row got past the panel (2026-12-05). Anything that can be checked by geometry or
 check that runs on every render without being asked: overlapping objects, things off the edge of
 the frame, jumps between frames, and frames that repeat (a dropped frame per animation step made
 footage stutter in every chunk). The reviewers then look at what the checks flag, plus the
-crowdedest frame of each scene, which Grant's stills must include.
+crowdedest frame of each scene, which Skippy's stills must include.
 
 Skipping a reviewer is the exception, with one rule (Mike, 2026-12-04): "only time to skip is if
 something has nothing to do with them or an edit wouldn't change their feedback". If you skip one,
@@ -45,17 +45,17 @@ long-term memory, shared live by every session and machine.
 | Pacing | Fletcher | `video-pacing` | informed | yes |  | yes |
 | Hook and packaging | Hooky | `video-hook` | **blind** | yes |  |  |
 | Script vs screen | Annie | `video-script-screen` | informed | yes, once `>` notes exist | yes | yes |
-| Visual polish | Grant | `video-visual-polish` | informed |  | yes | yes |
-| Cinematography | Peter | `video-cinematography` | informed |  | yes | yes, only with camera work |
+| Visual polish | Skippy | `video-visual-polish` | informed |  | yes | yes |
+| Cinematography | Grant | `video-cinematography` | informed |  | yes | yes, only with camera work |
 
-Refer to each reviewer by its name (the persona skill's Names table), in the report too.
+Refer to each reviewer by its name (the persona skill's Names table), in the report too. (Mike renamed them 2026-12-07: visual polish was Grant and is now Skippy; Grant is the cinematographer.)
 
-**Peter, the cinematographer,** owns framing and camera work, and runs only when a render or
+**Grant, the cinematographer,** owns framing and camera work, and runs only when a render or
 storyboard has some (Mike, 2026-12-07: "only when there is camera work"). Camera work is 3D and
 2D: a filmed object's view and angle, and also zooms, pans, emphasis, gallery compositions and the
 general layout of what's on screen (Mike: "Camera work can be 2D btw"). Framing makes the parts being talked about the
 focus and easy to see, never hidden (Mike: "framing is a general weakness of yours"). Per shot, at
-the moment each part is named or moves, Peter asks: is it facing the camera, large on screen and
+the moment each part is named or moves, Grant asks: is it facing the camera, large on screen and
 unobstructed? Is the turning layer on the side we see? Would another angle show the idea more
 plainly (a corner head on, an edge facing us, the target slot in front)? He reads stills at those
 moments, not only at rest, and his findings say which way to turn the view and roughly how far.
@@ -112,7 +112,7 @@ video (project memory). Give paths, not summaries, so the reviewer reads the rea
    > on what works best, so it doesn't get cut. Don't edit any files.
 
    Blind reviewers get only their file text, the material path and that paragraph.
-3. **A storyboard run** (the `narrated-video` skill, "Storyboard before animating") is Grant and
+3. **A storyboard run** (the `narrated-video` skill, "Storyboard before animating") is Skippy and
    Annie only. Before judging, each reads the 5 to 8 closest `video` examples with pictures (the
    `persona` skill, "A review"). Their prompt replaces the paragraph above with:
 
@@ -127,12 +127,12 @@ video (project memory). Give paths, not summaries, so the reviewer reads the rea
 4. Sort the findings yourself (below). Merge duplicates across reviewers and say which reviewers
    raised them.
 
-## Jumps: Grant owns them
+## Jumps: Skippy owns them
 
 Mike, 2026-12-03: "as a general principle let's try to avoid jumpy stuff in animations". Something
 that changes in one frame while everything around it is calm reads as a glitch: a line jumping from
 thick to thin, a highlight switching on, a label swapped for another, an object replaced by one at a
-different angle. Stills miss these, so Grant's review of any render starts with a program:
+different angle. Stills miss these, so Skippy's review of any render starts with a program:
 
 ```sh
 python3 tools/jumpcheck.py render.mp4 --out <scratch>/jumps   # from the manim-videos root
@@ -146,7 +146,7 @@ look at), `text` (a pop in gray-on-gray tiles: a caption, number or count dot) a
 
 **Nothing is suppressed** (Mike, 2026-12-03, about index numbers changing as a turn ends: "it flags
 the part of the image that's jumpy, and then you can choose whether that should be jumpy or not.
-But we shouldn't just suppress that"). Text, counters and one-tile jumps fail like any pop. Grant
+But we shouldn't just suppress that"). Text, counters and one-tile jumps fail like any pop. Skippy
 looks at every pair and decides each one:
 
 - **On purpose** (a gag flash, a live numeric readout, a size step that is the shot, a cut sweeping
@@ -199,7 +199,7 @@ This is what makes the panel get better. After Mike reacts to a review:
   frame at the moment he means (`ffmpeg -ss <t> -i render.mp4 -frames:v 1 frame.png`, then the
   persona skill's 512px webp step). Kinds: `palette`, `title card`, `diagram`, `code animation`,
   `transition`, `scene layout`, `storyboard`. A storyboard pick he later rejects or corrects is a
-  miss for Grant and Annie.
+  miss for Skippy and Annie.
 - **Add a log line** for each reviewer you touched: date, video, what changed.
 
 All of this goes in the store, live, with no plugin publish (the `persona` skill, "When Mike gives

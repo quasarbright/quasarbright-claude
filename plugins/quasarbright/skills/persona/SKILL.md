@@ -30,8 +30,8 @@ title, its brief's filename and how other sessions refer to it all use this name
 | Video pacing | Fletcher | `video-pacing` |
 | Video hook and packaging | Hooky | `video-hook` |
 | Video script vs screen | Annie | `video-script-screen` |
-| Video visual polish | Grant | `video-visual-polish` |
-| Video cinematography: framing, angles, camera moves | Peter | `video-cinematography` |
+| Video visual polish | Skippy | `video-visual-polish` |
+| Video cinematography: framing, angles, camera moves | Grant | `video-cinematography` |
 | Blind playtester (fresh every time, not in the store) | Darby | none |
 
 - **A role is one persona, however many projects run it.** Two projects that each want a UI/UX

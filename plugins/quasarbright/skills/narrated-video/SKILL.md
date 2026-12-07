@@ -174,7 +174,7 @@ small ask.
   Keep the storyboard scenes in a `storyboard.py` next to `main.py`.
 - A video's **first storyboard is its look**: palette, type and the visual
   language below, before any scene builds on it.
-- Hand the frames to the `video-review` skill's storyboard stage (Grant and
+- Hand the frames to the `video-review` skill's storyboard stage (Skippy and
   Annie pick one). Build on the pick and show Mike the picked frame with the
   one-line reason in the next update. Don't wait for his answer unless he asks.
 - When Mike comments on a storyboard or a render, save it as a taste example
@@ -345,7 +345,7 @@ root, with `--accept jumps/<render>.txt` when the video has one, then look at ea
 before/after pair. Nothing is filtered out: text and counters flag too. A jump that isn't on
 purpose gets eased (crossfade, fade, draw-in), never left as a one-frame swap; that includes
 label changes (Mike, 2026-12-03: "avoid jumpy stuff in animations"). One that is on purpose goes
-in the accept file with its reason. The video review's Grant owns this.
+in the accept file with its reason. The video review's Skippy owns this.
 
 **Filmed puzzle moves are checked before filming, and footage is checked before rendering.**
 Every scripted turn is played on the real puzzle model first, and capture refuses a shot whose
