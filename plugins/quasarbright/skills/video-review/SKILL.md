@@ -51,8 +51,9 @@ long-term memory, shared live by every session and machine.
 Refer to each reviewer by its name (the persona skill's Names table), in the report too.
 
 **Peter, the cinematographer,** owns framing and camera work, and runs only when a render or
-storyboard has some: a filmed puzzle's view, an angle, a zoom or pan, a camera move (Mike,
-2026-12-07: "only when there is camera work"). Framing makes the parts being talked about the
+storyboard has some (Mike, 2026-12-07: "only when there is camera work"). Camera work is 3D and
+2D: a filmed object's view and angle, and also zooms, pans, emphasis, gallery compositions and the
+general layout of what's on screen (Mike: "Camera work can be 2D btw"). Framing makes the parts being talked about the
 focus and easy to see, never hidden (Mike: "framing is a general weakness of yours"). Per shot, at
 the moment each part is named or moves, Peter asks: is it facing the camera, large on screen and
 unobstructed? Is the turning layer on the side we see? Would another angle show the idea more
