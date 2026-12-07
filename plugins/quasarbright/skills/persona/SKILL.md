@@ -78,6 +78,11 @@ mechanic, balance, copy, joke, script line, title, ...).
   one, write `{retired: true, supersedes: [id], text: why}`. A lesson is active when no other record
   supersedes it and it isn't a retirement. Persona documents and an example's `after` are the only
   updates, always with `if_version`. Never delete examples or assets unless Mike asks.
+  `supersedes` is always a list, even for one id: a plain string breaks the gallery page's code.
+- **The newest ruling wins.** When Mike rules one way and later the other, he changed his mind,
+  and that's normal (Mike, 2026-12-07: "sometimes a taste lesson is recorded, and then I change my
+  mind. That's not, like, an issue. Whatever is newest should win out"). Whoever records the newer
+  ruling writes it superseding the older lesson, and nobody asks him about the older one again.
 - **New ids are `<domain or persona>-<YYYYMMDD>-<slug>`**, examples `<date>-<project>-<slug>`.
   Write new documents with `set` and no `if_version`: if the id exists, the write fails and you
   pick another slug instead of overwriting someone's record.
@@ -202,8 +207,19 @@ A weekly run (a routine) keeps the store short enough to read: for each domain,
 1. Export its lessons and examples, and read new comments Mike left on the gallery
    (`ArtifactComments`).
 2. Merge duplicates: one new record carrying the best wording, superseding both.
-3. List contradictions (two active lessons that disagree, or a lesson his recent verdicts go
-   against) and ask Mike which holds, with the example ids. Don't pick for him.
+3. Settle contradictions between two active lessons:
+   - **A newer ruling against an older one** (or his recent verdicts against an older lesson): the
+     newest wins. Write a record superseding the older lesson (folding in anything of it that still
+     holds) and don't ask him. Mention it in the summary only if it changes how a persona works.
+   - **Two lessons that only look opposed** often cover different cases: wiggle-and-grow is for
+     text and the light-and-dim sweep is for parts of a puzzle; workers do exactly what they're
+     told while the foremen over them act on their own. Read each lesson's source and examples
+     first. Where they show the cases differ, sharpen both lessons' scope with superseding records
+     and don't ask.
+   - Ask Mike only when neither settles it (same case, and no clear order between the rulings),
+     with the lesson and example ids. Don't pick for him.
+   - Check every lesson's `supersedes` is a list; rewrite one stored as a plain string in place
+     as a one-item list (a format repair, not a change of meaning).
 4. Read each persona's misses since the last tidy. A run of misses on one kind means a lesson is
    missing or too weak: write or sharpen it.
 5. Check `perf` against the thresholds above.
