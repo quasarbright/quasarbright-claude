@@ -66,8 +66,29 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
    Then say in a few lines what you obeyed, any ad-lib you cut that he might want
    back, any line that was never recorded, and the counts of fixes. Attach `clean.wav` or a short
    excerpt, not the whole report.
-7. **Hand it on.** `clean.wav` is the master recording that `narrated-video`'s
-   `MasterRecordingService` aligns to. Mastering (loudness) happens later, on the finished render.
+7. **Build the shipped master with `narration.master`, from a committed edit list.** Once the
+   takes are picked (or for any hand edit), write the edit as `[[raw_start, raw_end, label], ...]`
+   in playing order (an optional 4th item `{"fade_out": 0.035}` eases out an end cut mid-phrase)
+   and commit it with the video, so any machine rebuilds the master from the take:
+   `.venv/bin/python -m narration.master <take> <spans.json> <out.flac> --script <video>/script.py
+   --transcript <whole-take words> --transcript <40 s windows words> --accept <accept.txt>`.
+   It refuses to build on: a span that runs backwards, is under 0.1 s or replays raw audio; a
+   master not exactly as long as its spans; an edge on sound or inside a word (a gap shorter than a
+   pause, like the "p" closure before the "s" of "shapes"), measured on the raw take; script words
+   no Whisper run heard; and restarts or false starts set off by a pause. Give it two Whisper runs
+   (`transcribe_windows` and the whole take): each run hallucinates somewhere different (a windowed
+   run once heard "Okay, now back to number 89" over 13 s of a script line). A flag a person has
+   listened to goes in the accept file, one line each, with the reason. Never ship `--draft`.
+   (2026-12-07: an edit built by hand ran one span backwards and silently lost 15.6 s of narration.)
+8. **Fresh ears before anyone hears it.** A subagent with none of your reasoning gets the raw take,
+   the master, the edit list, the script and the transcripts, and checks every join: Whisper on a
+   short master clip across it (6-12 s; long clips hallucinate) and on the raw that was cut away,
+   levels and the 4-12 kHz band either side, plus a coverage pass of the whole master. Brief it with
+   Mike's rules (said, stopped, said again is a retake: keep only the later take; no clipped word
+   starts or ends; no clicks, breaths or half syllables at joins). Fix its must-fixes, rebuild,
+   and only then send anything.
+9. **Hand it on.** The master is what `narrated-video`'s `MasterRecordingService` aligns to.
+   Mastering (loudness) happens later, on the finished render.
 
 ## What it does, and the defaults
 
