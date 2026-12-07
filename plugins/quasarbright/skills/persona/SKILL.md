@@ -32,6 +32,7 @@ title, its brief's filename and how other sessions refer to it all use this name
 | Video script vs screen | Annie | `video-script-screen` |
 | Video visual polish | Skippy | `video-visual-polish` |
 | Video cinematography: framing, angles, camera moves | Grant | `video-cinematography` |
+| Video sound: takes, splices, cleanup, effects, mix (does the work and reviews it) | Soundman | `video-sound` |
 | Blind playtester (fresh every time, not in the store) | Darby | none |
 
 - **A role is one persona, however many projects run it.** Two projects that each want a UI/UX

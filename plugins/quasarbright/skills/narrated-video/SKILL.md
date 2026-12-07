@@ -415,6 +415,10 @@ a confident wrong conclusion here:
 
 ## Real voice
 
+All audio here (takes, splices, effects, the mix) is Soundman's (`video-review`,
+"Soundman owns the audio"): he does it and has a fresh Soundman subagent listen to every
+splice and effect in each render before it goes to Mike.
+
 Mike reads the whole script in one continuous take and drops the file into the
 video's `content/`. Clean it first with the `voiceover-cleanup` skill (retakes,
 his spoken notes, gate, breaths, clicks, plosives), then point `MASTER` at the
@@ -557,6 +561,9 @@ on. Verify by measuring the block wavs the render used, the same way as the
 edges above.
 
 ## Mix the effects against the voice before mastering
+
+An effect also ends with the visual it belongs to: a title's boom fades out as its text leaves
+(Mike, 2026-12-07). Soundman checks both on every render.
 
 A sound effect arrives at whatever level it was uploaded at, which has nothing
 to do with the recording. Two of the three in the uncomputable video measured

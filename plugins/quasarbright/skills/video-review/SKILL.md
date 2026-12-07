@@ -15,7 +15,7 @@ The panel isn't an on-request step (Mike, 2026-12-03: "we should be running the 
 personas for like everything they're applicable for"). Before anything goes to Mike, every
 reviewer whose column below applies to it reviews it, and you fix what they find first: a chunk
 render gets Skippy (with stills of each new visual and the jump check), Annie, Ben, Quentin and
-Fletcher, plus Grant when it has camera work; a script or wording change gets the script-stage reviewers that touch it. The report to
+Fletcher, plus Grant when it has camera work and Soundman's own listening pass; a script or wording change gets the script-stage reviewers that touch it. The report to
 Mike carries one line from each reviewer that ran. (A rendered face-turning icosahedron went out
 with black blocks and no visible hook because no reviewer saw it.)
 
@@ -47,8 +47,18 @@ long-term memory, shared live by every session and machine.
 | Script vs screen | Annie | `video-script-screen` | informed | yes, once `>` notes exist | yes | yes |
 | Visual polish | Skippy | `video-visual-polish` | informed |  | yes | yes |
 | Cinematography | Grant | `video-cinematography` | informed |  | yes | yes, only with camera work |
+| Sound | Soundman | `video-sound` | informed |  |  | yes, every render with audio |
 
 Refer to each reviewer by its name (the persona skill's Names table), in the report too. (Mike renamed them 2026-12-07: visual polish was Grant and is now Skippy; Grant is the cinematographer.)
+
+**Soundman owns the audio** (Mike, 2026-12-07): picking takes and cutting retakes, splices,
+cleanup, sound effects and the mix. Unlike the others he is a doer: whoever works on a video's
+audio works as Soundman. He then reviews his own work adversarially with a fresh Soundman subagent
+that has his store file and none of the reasoning, and listens to every splice and every sound
+effect in the render (short clips around each, plus a windowed transcript of the voice read
+against the script for leftover retakes and clipped words). Its findings get fixed before the
+render goes to Mike. (Two splice misses in one day: a half-read retake left in, and the "s" of
+"shapes" cut off.)
 
 **Grant, the cinematographer,** owns framing and camera work, and runs only when a render or
 storyboard has some (Mike, 2026-12-07: "only when there is camera work"). Camera work is 3D and

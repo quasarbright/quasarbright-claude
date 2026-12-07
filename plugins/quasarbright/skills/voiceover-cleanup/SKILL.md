@@ -11,6 +11,11 @@ By hand he then cut the retakes, ran Audacity's Noise Gate, spectrally deleted t
 mouth clicks the gate let through, and pulled the lows off plosives. This skill does all of it and
 leaves him a report to skim instead of an hour in a spectrogram.
 
+This is Soundman's work (the `persona` skill's Names table, `video-sound`): read his store file
+first, and before handing a clean on, have a fresh Soundman subagent listen to every splice
+(`video-review`, "Soundman owns the audio"). Restarts mean the later take wins, and no splice may
+clip a word's start or end, including an "s" after a stop consonant's silent closure.
+
 The tool is `narration/cleanup.py` in the manim-videos repo. Its module docstring has the
 measurements behind every default; read it before changing a number.
 
