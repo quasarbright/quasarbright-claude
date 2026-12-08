@@ -462,6 +462,11 @@ what he *says*, not what the script types: "Stephen" not "Steven", "one
 question per character" not "1", "three things" not "3". `script.md` keeps his
 spelling; `script.py` is the spoken form.
 
+**The reading copy he records from never splits a sentence across two numbered lines.** Blocks in
+`script.py` can end mid-sentence (a cut lands on a comma), but the numbered reading copy joins
+them back into whole sentences, or he reads a line break as a full stop and has to retake it
+(Mike, 2026-12-08, recording the final take).
+
 ### Splicing a re-recorded line
 
 Have him record the missing lines in one file, in script order, same setup.
