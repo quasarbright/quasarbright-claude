@@ -354,7 +354,19 @@ moves don't do what its "expect" says or whose turning layer faces away from the
 anymore"; a sledgehammer case had been filmed from a state no cube can reach). A render refuses
 footage filmed from an older shot entry, cue or rig: a stale clip put a turn 1.2 s out of step
 with the clip it took over from, and Mike saw it as a jump. Re-keying footage after a rig edit
-takes only frames proven to come from the old rig, never whatever is on disk.
+takes only frames proven to come from the old rig, never whatever is on disk. A cache key says
+what frames should be, not what they are: frames blessed by an unverified re-key keep their key
+through every later one. So spot-check footage against a fresh film of a frame or two per shot
+(mid-turn), and replace the cached copy when a re-film fixes it (Mike, 2026-12-08, on rear turns
+that came from stale frames: "come on man").
+
+**No turn starts right before a cut, and a gallery never freezes.** A shot that leaves the screen
+(cut, fade or the scene ending) while a turn is under way, or a moment before one starts, looks
+like a mistake (Mike, 2026-12-08: "you start a turn right before cutting away which looks bad.
+don't do that in general"). In a gallery or table with no single focus, every puzzle keeps
+turning and spinning until it leaves: footage that runs out of frames on screen sits frozen (Mike:
+"they should just keep turning and rotating"). Have every render log both, the way it logs
+overlaps, and fix each one before review: end the turn first, or film the shot long enough.
 
 **Render with `--disable_caching` when captured footage changed.** manim reuses
 a cached partial movie when an animation's hash matches, and footage that
