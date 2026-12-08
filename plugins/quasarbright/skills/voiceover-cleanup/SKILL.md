@@ -48,6 +48,12 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
      script (script.md, script.py and any reading copy) matches what he said;
    - answer every line in the notes file after its dash ("obeyed: kept take 1", "script changed:
      ...", "cut: retake chatter") and fill in `sent:` with where you posted the list. Commit it.
+   **Wording too.** Mike changes words as he reads and expects the script to follow, announced or
+   not. Once the edit list exists, run `narration.notes` again with `--spans <spans.json>`: it adds a
+   `[wording]` line for every place the master's words differ from the script (heard by both
+   Whisper runs). Answer each "script changed" (after the script owner updates script.md,
+   script.py and the reading copy) or "slip". (2026-12-08: only his announced edits from the
+   12-06 take reached the script, so he read the old wording again for the final take.)
    `narration.master --notes <file>` refuses to build until every note found in the take has an
    answered line and `sent:` is filled in; the accept file can't wave this through. (2026-12-08:
    the notes in the throwaway take were never listed back to him: "make sure my spoken notes get
