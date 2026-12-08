@@ -75,7 +75,8 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
    It refuses to build on: a span that runs backwards, is under 0.1 s or replays raw audio; a
    master not exactly as long as its spans; an edge on sound or inside a word (a gap shorter than a
    pause, like the "p" closure before the "s" of "shapes"), measured on the raw take; script words
-   no Whisper run heard; and restarts or false starts set off by a pause. Give it two Whisper runs
+   no Whisper run heard; restarts or false starts set off by a pause; and a breath-like sound still
+   in a pause after cleaning (`pause_leftovers`). Give it two Whisper runs
    (`transcribe_windows` and the whole take): each run hallucinates somewhere different (a windowed
    run once heard "Okay, now back to number 89" over 13 s of a script line). A flag a person has
    listened to goes in the accept file, one line each, with the reason. Never ship `--draft`.
@@ -85,7 +86,12 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
    short master clip across it (6-12 s; long clips hallucinate) and on the raw that was cut away,
    levels and the 4-12 kHz band either side, plus a coverage pass of the whole master. Brief it with
    Mike's rules (said, stopped, said again is a retake: keep only the later take; no clipped word
-   starts or ends; no clicks, breaths or half syllables at joins). Fix its must-fixes, rebuild,
+   starts or ends; no clicks, breaths or half syllables at joins, and none at speech starts or
+   between sentences either). It checks the pauses as well as the joins: every region the
+   cleanup changed (diff the master against a build without the pause passes) for lost sound at
+   word edges, and a sweep for breaths and clicks still left at speech starts and between
+   sentences. (2026-12-08: the review only looked at joins, so breaths inside kept spans and a lip
+   smack opening a title card reached Mike: "are you even cleaning?") Fix its must-fixes, rebuild,
    and only then send anything.
 9. **Hand it on.** The master is what `narrated-video`'s `MasterRecordingService` aligns to.
    Mastering (loudness) happens later, on the finished render.
@@ -102,6 +108,8 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
 | Clicks and breaths before a word | deleted (60 dB down, whole spectrum) when a burst of 30 ms or less over −65 dBFS sits alone in a pause, within 0.35 s before the word | the thin vertical strips left of a word; he deleted 11 in polynomials after the gate, this finds 7 plus 1 he left in. He never managed to fix clicks inside words by hand; the next two rows do |
 | Clicks inside speech | over 2 kHz capped at the voice's own level around the strip, where 10 to 18 kHz jumps 15 dB over its 60 ms median for 40 ms or less while the voice carries on around it | the tall thin strips over a vowel; about 19 a minute on the macros raw, 2 on clean polynomials. A "t" or "k" has silence before it and is left alone |
 | Faint clicks inside speech | the same cap, where 8 to 14 kHz on a 1 ms envelope (read every 0.25 ms) jumps 18 dB, lasts 4 ms or less, beats every other spike within 13 ms by 6 dB, and voice carries on around it | ticks too quiet for 5 ms blocks, hidden between the glottal pulses. The "the bits" click at 105.93 s on the macros raw; about 12 a minute there, 1 on polynomials |
+| Pauses | every pause between words (Whisper gap of 0.15 s or more, or a punctuation mark) is emptied, 60 dB down with 30 ms fades, between the real word edges found in the audio: a laxly tracked pitch, words carried on through any sound over −40 dBFS or an "s" over −45 dBFS across dips up to 0.15 s, 0.10 s kept after a word and 0.12 s before one (an "f", "h" or "th" comes before the voice). A pause with 3 pitched frames in a row (a word Whisper missed) is left alone and reported | before 2026-12-08 breaths were only cut at splice edges, and every breath inside a kept span reached Mike. A first version with a strict pitch tracker and fixed tails ate "shapes", "respect", final and initial "s"; those spots are tests now. A breath joined straight onto a word with no dip stays: cutting it risks the word |
+| Lone noises | any sound with 30 ms of real silence (−60 dBFS) on both sides, no 3-frame run of voice or loud "s", and not within 0.2 s after speech (a stop's release), deleted | dry-mouth clicks between words, wherever Whisper's times say they are |
 | Plosives | lows under 150 Hz cut by their excess (up to 30 dB) where they jump 15 dB over the 200 Hz to 1 kHz band at −45 dBFS or louder, for the pop only | never a high-pass on the whole take: Mike found his own macros low cut took too much. Fires 0 times on the MV7+ polynomials take, about 14 a minute on macros |
 | Thumps | under 60 Hz down 25 dB where the sub-40 Hz band jumps 15 dB over its 200 ms median, above −60 dBFS | all of his "plosive" fixes in polynomials were this; finds 7 of 8, and a false hit can't touch the voice |
 | High-pass | off (`--highpass 80` to turn on) | the plosive fix is targeted instead. Mike thinks the MV7+ 75 Hz filter is on but isn't sure: ask him the next time a vocal take comes in |
@@ -115,10 +123,9 @@ Mike approved the results on 2026-11-26 ("you did better than me on some"), with
 - **Faint clicks right at a word onset.** He still hears one on "the bits" (macros raw, about
   105.9 s) after the faint-click pass. A click that lands on the first glottal pulse of a word is
   not separated from the voice by either click detector.
-- **Loud breaths inside a kept span still open the gate.** A breath that peaks over −40 dBFS
-  (macros raw 8.6 to 9.5 s) crosses the threshold, so the gate opens partway through it. Breaths
-  at a splice edge are now cut off (`settle_cut`); one between two sentences of the same read
-  isn't yet. The same unvoiced-and-set-off test would find them.
+- **A breath joined straight onto a word stays.** Breaths in pauses and lone noises are cut
+  (`pause_noises`, `lone_noises`), but one that runs on from a word with no dip in level can't be
+  told from the word's own end safely. About one a minute on the CRC take, mostly −38 to −52 dBFS.
 
 Tell him about these when you hand over a clean, and fix them the way "Changing it" says.
 
