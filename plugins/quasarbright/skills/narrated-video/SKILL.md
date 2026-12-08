@@ -368,12 +368,29 @@ turning and spinning until it leaves: footage that runs out of frames on screen 
 "they should just keep turning and rotating"). Have every render log both, the way it logs
 overlaps, and fix each one before review: end the turn first, or film the shot long enough.
 
-**Render with `--disable_caching` when captured footage changed.** manim reuses
-a cached partial movie when an animation's hash matches, and footage that
-updates frame by frame from `content/` only enters the hash through its first
-frame. A re-captured shot whose first frame didn't change (a cut that draws in
-later) renders from the old clip. This sent Mike lines that started thick and
-jumped to thin.
+**Cache renders, but make the cache see the footage** (Mike, 2026-12-08, approving the
+speed-ups: "Why do renders use disable caching?"). manim names each play call's partial movie by
+a hash of the scene's objects, and footage that updates frame by frame from `content/` only enters
+that hash as file paths, so a re-filmed shot renders from the old clip (lines that started thick
+and jumped to thin, a while back). Instead of `--disable_caching`, fold each playing shot's capture
+key into the hash (manim-videos CRC `main.py`, `_cache_hash_with_footage`), keep anything that holds
+the scene out of hashed globals (a module-typed holder: manim skips modules), round clocks the
+updaters advance, and render with `PYTHONHASHSEED=0` (dict order in manim's config otherwise
+changes the hash every run). Keep each piece's `--media_dir` the same between runs so its partial
+movies are reused. A hash that differs run to run only costs time; a stale hit costs a wrong
+frame, so test both: the same render twice reuses, a changed `.key` re-renders.
+
+**Split long renders into pieces, and pipeline them.** Render pieces in parallel and upload,
+review and send each the moment it's done, never after the whole batch (Mike: "Surely some of
+them are finished being rendered and are being reviewed, right?"; manim-videos `heavy.py
+pieces-now`). When every piece is in, also send one joined full-length video, so he can judge how
+the sections flow into each other.
+
+**A timing-only check renders at `-ql`.** Cue checks, overlaps logs and pacing need no
+detail; use `-qm` only for what reviewers look at, and 4K only for the final.
+
+**Film at one capture scale everywhere.** A scale override is part of every shot's key, so a
+machine with its own override films shots no other machine can reuse; the worker drops it.
 
 **Look at every scene you changed before he does.** Step through its frames,
 mid-animation included, and check them against the `video` lessons in the taste
@@ -564,8 +581,8 @@ final "trees".
 Mike's most repeated timing note, in the uncomputable video and again in
 polynomial-zeros. Three causes stacked, all in the same direction:
 
-1. **Cached waits** desync the audio (see the cache note above). Fixed by
-   `config.disable_caching = True`.
+1. **Cached waits** desynced the audio in older videos (see the cache note above): a cache
+   that doesn't see the footage or the voice is worse than none.
 2. **Whisper's word starts run early mid-phrase.** `onset_after` only fixes
    starts that drifted into a pause. Measured over 125 mid-phrase cues: a
    median 65ms early, a third more than 100ms; "degree" got the start of the
