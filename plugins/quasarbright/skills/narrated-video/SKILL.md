@@ -418,6 +418,21 @@ a confident wrong conclusion here:
   background service on the Mac: it stays awake only while plugged in, and
   nothing should keep it awake off the charger. (A cloud
   thread once filmed on CPU for 20 minutes while the Mac sat idle.)
+- **A step on the Mac never waits on the Mac.** Mike: "If the MacBook went
+  offline, then the cloud should have picked it up automatically ... And vice
+  versa. When it goes online, shit should move over to it." Send heavy steps
+  through the repo's router (manim-videos `tools/heavy.py`): over Remote
+  Control, start its worker on the Mac (`heavy.py worker --idle-exit 1800`),
+  then run the step from the cloud thread with `heavy.py <step> ...` in the
+  background. The worker writes a heartbeat to the shared cache. When it isn't
+  taken within 2 minutes, or the heartbeat goes stale mid-step, the cloud
+  runs the step itself from the last pushed state. Before you end a turn with
+  a step out, schedule a check-in (`send_later`, about 10 minutes) that
+  re-runs the same command: job ids are a hash of commit and step, so it
+  reattaches to the job or its result instead of queueing twice. Each new
+  step checks the Mac again, so work moves back once it wakes. Never hand a
+  step to the Mac in plain words and end the turn without a check-in: a cue
+  pass once sat 5 hours on a Mac that had gone to sleep.
 - **Audio placement is checked against the scene clock**, not by correlating
   the bell against the mix. Speech underneath drags the correlation peak by
   hundreds of milliseconds.
