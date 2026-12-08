@@ -407,43 +407,59 @@ a confident wrong conclusion here:
   — the audio the render actually used — never from a fresh synthesis. The
   default draft is now seeded Qwen, which repeats exactly, but read from the
   cache anyway: Piper is still the last-resort fallback.
-- **Threads live in the cloud; GPU work goes to the Mac when it's on.** The
+- **Threads live in the cloud; GPU work goes to the PC, then the Mac.** The
   thread runs in a claude.ai cloud container (`bash cloud-setup.sh` in
   manim-videos sets one up; keep one long-lived thread per video so setup is
-  paid once). Filming, renders and draft voicing go wherever the Mac is up
-  (Mike: "we want Mac for anything gpu. Rendering and even voice"). The
-  thread checks whether the Mac is reachable (its Remote Control link) before
-  every heavy step and sends the step there when it is, push first, results
-  coming back through the shared cache; cloud only when it isn't. No
-  background service on the Mac: it stays awake only while plugged in, and
-  nothing should keep it awake off the charger. (A cloud
-  thread once filmed on CPU for 20 minutes while the Mac sat idle.)
-- **A step on the Mac never waits on the Mac.** Mike: "If the MacBook went
+  paid once). Filming, renders and draft voicing go to a GPU machine, in this
+  order (Mike, 2026-12-08: "PC first, fallback to Mac, fallback to cloud"):
+  his Windows gaming PC (RTX 4070 Ti, always on), then the Mac, then the cloud.
+  Each is reached through its own Remote Control link. The thread checks the
+  links before every heavy step and sends the step to the first connected one
+  (`heavy.py pick pc=<0|1> mac=<0|1>` says which), push first, results coming
+  back through the shared cache. No background service on either machine.
+  Mike games on the PC and closes the Claude app to do it, which kills a
+  running step (tested: the GPU idles within 10 s); that's wanted, and the
+  failover below moves the step on. (A cloud thread once filmed on CPU for 20
+  minutes while the Mac sat idle.) On the PC the command is the same, run from
+  `C:\Users\mthun\GitHub\manim-videos` as
+  `.venv\Scripts\python tools\heavy.py run <job> <step>`.
+- **A step on a GPU machine never waits on it.** Mike: "If the MacBook went
   offline, then the cloud should have picked it up automatically ... And vice
   versa. When it goes online, shit should move over to it", and "make sure
-  that you rerun it every time the Mac wakes up after sleeping". Through the
-  repo's router (manim-videos `tools/heavy.py`; its docstring has the steps):
-  - Before every heavy step, push, then check the Mac's Remote Control link.
-    Connected: send it the step as `heavy.py run <job> <step>`, with the job
-    id from `heavy.py job <step>`. Parked or offline: run it in the cloud.
+  that you rerun it every time the Mac wakes up after sleeping". Everything
+  below applies to the PC and the Mac alike ("the Mac" in heavy.py's
+  docstring means whichever has the job). Through the repo's router
+  (manim-videos `tools/heavy.py`; its docstring has the steps):
+  - Before every heavy step, push, then check the PC's and the Mac's Remote
+    Control links. Send the step to the first connected one as `heavy.py run
+    <job> <step>`, with the job id from `heavy.py job <step>`. Neither
+    connected: run it in the cloud. A step already running on the Mac stays
+    there when the PC comes back; only new steps go to the PC.
+  - Failover goes down the list: a dead job on the PC gets `heavy/cancel/<job>`
+    and goes to the Mac as `<job>-mac` (a cancelled id never runs again), or to
+    the cloud when the Mac isn't connected. One machine per job id: `run`
+    claims it, and a second machine handed the same id refuses it.
+  - Waking up never starts work. The standing "back" message (below) only
+    gets a reply; when both machines wake at once, the next step still goes to
+    the PC, because the thread picks, not the machines.
   - Send jobs over Remote Control, never through a file in the shared
     OneDrive. The Mac's OneDrive client can see cloud uploads an hour late.
-  - On the Mac, `run` heartbeats to the shared cache. It stops itself when
-    it wakes from sleep mid-step, or when the cloud has taken the job.
-  - Before ending a turn with a step on the Mac, schedule a check-in
+  - On the machine, `run` heartbeats to the shared cache. It stops itself
+    when it wakes from sleep mid-step, or when the cloud has taken the job.
+    The PC writes beats into its synced OneDrive folder (no rclone there
+    yet), so `watch` gives them the folder's 10 minutes.
+  - Before ending a turn with a step on a machine, schedule a check-in
     (`send_later`, about 10 minutes). At each one, run `heavy.py watch
     <job>` and look at the link. If the heartbeat is dead or the link is
-    parked, run the step in the cloud from the last pushed commit and mark
-    the job cancelled.
-  - Whenever the link goes parked (the Mac slept or went offline), queue
-    one standing message on it: "Mac back: reply with `git log -1` and
-    whether any heavy.py job is still running". Remote Control delivers
-    queued messages when the Mac wakes, so the reply wakes the thread. At
-    that point, send the next step, or whatever is still pending, to the
-    Mac. Queue it again each time the link goes parked.
-  - When the Mac comes back (that reply, or the coordinator says so), the
-    next step goes there.
-  - Never hand the Mac a step in plain words and end the turn without a
+    parked, mark the job cancelled and fail it over down the list.
+  - Whenever a link goes parked (the machine slept, went offline, or Mike
+    closed the app on the PC), queue one standing message on it: "PC back"
+    or "Mac back": "reply with `git log -1` and whether any heavy.py job is
+    still running. Don't start anything." Remote Control delivers queued
+    messages when the machine comes back, so the reply wakes the thread. At
+    that point, pick again: pending and new steps go to the highest machine
+    that's up. Queue it again each time the link goes parked.
+  - Never hand a machine a step in plain words and end the turn without a
     check-in: a cue pass once sat 5 hours on a Mac that had gone to sleep.
 - **Audio placement is checked against the scene clock**, not by correlating
   the bell against the mix. Speech underneath drags the correlation peak by
