@@ -435,8 +435,14 @@ a confident wrong conclusion here:
     <job>` and look at the link. If the heartbeat is dead or the link is
     parked, run the step in the cloud from the last pushed commit and mark
     the job cancelled.
-  - When the Mac comes back (the link reconnects, or the coordinator says
-    so), the next step goes there.
+  - Whenever the link goes parked (the Mac slept or went offline), queue
+    one standing message on it: "Mac back: reply with `git log -1` and
+    whether any heavy.py job is still running". Remote Control delivers
+    queued messages when the Mac wakes, so the reply wakes the thread. At
+    that point, send the next step, or whatever is still pending, to the
+    Mac. Queue it again each time the link goes parked.
+  - When the Mac comes back (that reply, or the coordinator says so), the
+    next step goes there.
   - Never hand the Mac a step in plain words and end the turn without a
     check-in: a cue pass once sat 5 hours on a Mac that had gone to sleep.
 - **Audio placement is checked against the scene clock**, not by correlating
