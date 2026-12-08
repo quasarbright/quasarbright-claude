@@ -34,7 +34,26 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
    script can also be his Obsidian note (`.md`: code blocks, `>` notes and headings are skipped)
    or plain text. The first run transcribes the take verbatim, with false starts kept, into
    `<take>.whisper-small-verbatim.json` next to it, and reuses that file after.
-2. **Read `<take>.cleanup/report.md`, all of it.** That is where your judgment goes:
+2. **List his spoken notes, every take, before anything else.** Mike talks to the editor while he
+   records: take choices ("use the first take"), wording changes he makes as he reads ("I'm going to
+   reword number 88", then the new wording), visual ideas ("when I say 4D, show a rotating
+   hypercube"), memes, asides. Run `.venv/bin/python -m narration.notes <take> --script
+   <video>/script.py --transcript <whole-take words> --transcript <40 s windows words> --out
+   <video>/voice/spoken-notes.md`: it lists every off-script phrase of 3 or more words or with a cue
+   word, from every Whisper run (each run drops different words). Read the transcript around each
+   one, then:
+   - post the whole list to Mike in plain words, grouped (take choices, wording changes, visual
+     notes, asides), right away;
+   - send every wording change and visual note to whoever owns the script and animation, so the
+     script (script.md, script.py and any reading copy) matches what he said;
+   - answer every line in the notes file after its dash ("obeyed: kept take 1", "script changed:
+     ...", "cut: retake chatter") and fill in `sent:` with where you posted the list. Commit it.
+   `narration.master --notes <file>` refuses to build until every note found in the take has an
+   answered line and `sent:` is filled in; the accept file can't wave this through. (2026-12-08:
+   the notes in the throwaway take were never listed back to him: "make sure my spoken notes get
+   back to you and update the script ... also prevent this from recurring".) The report also opens
+   with a "Spoken notes" section.
+3. **Read `<take>.cleanup/report.md`, all of it.** That is where your judgment goes:
    - **Everything cut** lists the earlier takes, false starts and anything said off script. Look
      for directions to the editor. "Use the first take", "that one was better" and "keep that" all
      name a take; "cut that" or "redo that" confirm the default. Also look for ad-libs worth
@@ -45,10 +64,10 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
      breath. Check that none of them is a note to the editor.
    - **Script words never heard** are usually Whisper's misses, and their audio stays. A whole
      line missing means he didn't record it. Tell him which line.
-3. **Obey the directions.** Put the take number for each block he asked about in
+4. **Obey the directions.** Put the take number for each block he asked about in
    `<take>.cleanup/choices.json`, then run again with `--choose <take>.cleanup/choices.json`. If a
    direction can't be expressed as a take choice, do the edit in code or tell him.
-4. **Check every splice before anyone hears it.** Read "Splices moved" and "Words lost at
+5. **Check every splice before anyone hears it.** Read "Splices moved" and "Words lost at
    splices" in the report (the clean is re-transcribed by default; `--no-verify` skips it). Every
    line marked "listen" is an edge still in sound: judge it against the raw before sending, and
    check each lost word in the raw and the clean. A hand edit (your own list of spans instead of
@@ -56,22 +75,22 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
    Whisper's word times alone. They are often 0.2 s off, so a cut at "the quietest point before
    the next word" can land in a "t" closure inside the word or keep a breath (Mike, 2026-12-06:
    "sledgehammer clean literally starts with a breath", "3D spliced clean literally loses words").
-5. **Spot-check the fixes.** `labels-clean.txt` marks every deleted click or breath and every thump
+6. **Spot-check the fixes.** `labels-clean.txt` marks every deleted click or breath and every thump
    fix on the cleaned file, and `labels-raw.txt` marks every keep and cut on the raw take.
    He imports them in Audacity (File > Import > Labels). Before calling the clean finished, listen
    to a few plosive fixes on the real recording: plosives only show up on a real voice, never in
    the draft.
-6. **Report to him.** Every listening test sends three clips of the same spot: his raw, his own edit
+7. **Report to him.** Every listening test sends three clips of the same spot: his raw, his own edit
    when there is one, and yours (Mike, 2026-11-26: "you should include the raw for comparison").
    Then say in a few lines what you obeyed, any ad-lib you cut that he might want
    back, any line that was never recorded, and the counts of fixes. Attach `clean.wav` or a short
    excerpt, not the whole report.
-7. **Build the shipped master with `narration.master`, from a committed edit list.** Once the
+8. **Build the shipped master with `narration.master`, from a committed edit list.** Once the
    takes are picked (or for any hand edit), write the edit as `[[raw_start, raw_end, label], ...]`
    in playing order (an optional 4th item `{"fade_out": 0.035}` eases out an end cut mid-phrase)
    and commit it with the video, so any machine rebuilds the master from the take:
    `.venv/bin/python -m narration.master <take> <spans.json> <out.flac> --script <video>/script.py
-   --transcript <whole-take words> --transcript <40 s windows words> --accept <accept.txt>`.
+   --transcript <whole-take words> --transcript <40 s windows words> --accept <accept.txt> --notes <video>/voice/spoken-notes.md`.
    It refuses to build on: a span that runs backwards, is under 0.1 s or replays raw audio; a
    master not exactly as long as its spans; an edge on sound or inside a word (a gap shorter than a
    pause, like the "p" closure before the "s" of "shapes"), measured on the raw take; script words
@@ -81,7 +100,7 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
    run once heard "Okay, now back to number 89" over 13 s of a script line). A flag a person has
    listened to goes in the accept file, one line each, with the reason. Never ship `--draft`.
    (2026-12-07: an edit built by hand ran one span backwards and silently lost 15.6 s of narration.)
-8. **Fresh ears before anyone hears it.** A subagent with none of your reasoning gets the raw take,
+9. **Fresh ears before anyone hears it.** A subagent with none of your reasoning gets the raw take,
    the master, the edit list, the script and the transcripts, and checks every join: Whisper on a
    short master clip across it (6-12 s; long clips hallucinate) and on the raw that was cut away,
    levels and the 4-12 kHz band either side, plus a coverage pass of the whole master. Brief it with
@@ -93,7 +112,7 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
    sentences. (2026-12-08: the review only looked at joins, so breaths inside kept spans and a lip
    smack opening a title card reached Mike: "are you even cleaning?") Fix its must-fixes, rebuild,
    and only then send anything.
-9. **Hand it on.** The master is what `narrated-video`'s `MasterRecordingService` aligns to.
+10. **Hand it on.** The master is what `narrated-video`'s `MasterRecordingService` aligns to.
    Mastering (loudness) happens later, on the finished render.
 
 ## What it does, and the defaults
