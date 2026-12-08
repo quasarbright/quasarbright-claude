@@ -59,7 +59,14 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
    **Wording too.** Mike changes words as he reads and expects the script to follow, announced or
    not. Once the edit list exists, run `narration.notes` again with `--spans <spans.json>`: it adds a
    `[wording]` line for every place the master's words differ from the script (heard by both
-   Whisper runs). Answer each "script changed" (after the script owner updates script.md,
+   Whisper runs, or any two of three). A `[slip?]` line is a meaning word of the script he didn't
+   say ("corner" read for "center", a clause dropped): quote both versions to Mike and ask "slip
+   to re-record, or keep what you said?"; only his answer, written "Mike: ...", clears it.
+   Mishearings of names, numbers in digits and contractions aren't flagged. (2026-12-08: a
+   "corner"/"center" swap was answered "script changed" by us and reached the video: "That's
+   something that you should have caught.") Patch takes he records later go after the main take
+   in one combined take (2 s apart), tone-matched to the main take by long-term spectrum against
+   his earlier read of the same words, so one edit list covers them. Otherwise answer each "script changed" (after the script owner updates script.md,
    script.py and the reading copy) or "slip". (2026-12-08: only his announced edits from the
    12-06 take reached the script, so he read the old wording again for the final take.)
    `narration.master --notes <file>` refuses to build until every note found in the take has an
