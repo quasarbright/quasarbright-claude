@@ -48,6 +48,14 @@ out of an .aup3 without Audacity: it is SQLite, see `sampleblocks` and the binar
      script (script.md, script.py and any reading copy) matches what he said;
    - answer every line in the notes file after its dash ("obeyed: kept take 1", "script changed:
      ...", "cut: retake chatter") and fill in `sent:` with where you posted the list. Commit it.
+   **Speech no Whisper run heard.** A note only shows up if some run wrote its words down, so
+   `narration.notes` (given the take's path) also adds an `[unheard]` line for every stretch that
+   is voiced (above -42 dBFS) with no word from any run over it. Listen to each (or re-transcribe it
+   alone, boosted, with no prompt) and answer it like a note; the master build needs those answered
+   too. If Mike says he said something and no run has it, make a third transcription of the whole
+   take with no prompt before telling him it isn't there, and ask whether he said it while not
+   recording or in a message instead. (2026-12-08: Mike remembered a footnote note in the final
+   take; three runs and this check agreed it wasn't in the file.)
    **Wording too.** Mike changes words as he reads and expects the script to follow, announced or
    not. Once the edit list exists, run `narration.notes` again with `--spans <spans.json>`: it adds a
    `[wording]` line for every place the master's words differ from the script (heard by both
