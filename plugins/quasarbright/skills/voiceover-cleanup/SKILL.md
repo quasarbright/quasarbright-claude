@@ -182,3 +182,13 @@ case in the report and labels, fix the rule in `cleanup.py`, add a test to
 against a new hand-edited project, compare its tracks sample by sample: the cut track is exact
 copies of raw spans, so matching 32-sample hashes recovers every splice, and the wet track lines
 up with the cut track by cross-correlation of 0.5 s chunks.
+
+## Loudness, before any master leaves you
+
+A master from `narration.master` is cleaned, not mastered: the CRC one sat at -25 LUFS and Mike
+heard the render as "very quiet" (2026-12-09). Before handing a master on, bring it to about -14
+LUFS integrated with true peak at most -1 dBTP, using a linear chain: a gentle expander, about 3.5:1
+compression above -30 dBFS, makeup gain, and a peak limiter (the CRC chain is in its
+`voice/loudness.sh`). Measure with `ffmpeg -i f -af ebur128=peak=true -f null -`. Never use
+dynamic loudnorm, which pumps. Tell the video side to apply no extra gain to the voice and to
+check that the final mix lands near -14 LUFS.
