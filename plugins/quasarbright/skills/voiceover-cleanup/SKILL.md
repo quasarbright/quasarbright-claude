@@ -186,9 +186,16 @@ up with the cut track by cross-correlation of 0.5 s chunks.
 ## Loudness, before any master leaves you
 
 A master from `narration.master` is cleaned, not mastered: the CRC one sat at -25 LUFS and Mike
-heard the render as "very quiet" (2026-12-09). Before handing a master on, bring it to about -14
-LUFS integrated with true peak at most -1 dBTP, using a linear chain: a gentle expander, about 3.5:1
-compression above -30 dBFS, makeup gain, and a peak limiter (the CRC chain is in its
-`voice/loudness.sh`). Measure with `ffmpeg -i f -af ebur128=peak=true -f null -`. Never use
-dynamic loudnorm, which pumps. Tell the video side to apply no extra gain to the voice and to
-check that the final mix lands near -14 LUFS.
+heard the render as "very quiet" (2026-12-09). Before handing a master on, run
+`python -m narration.loudness master.flac mastered.flac`: gain to -16 LUFS integrated and a
+lookahead limiter for the peaks (true peak at most -1 dBTP), nothing else. It exits 1 when the result
+lost more than 30% of the take's speech dynamics or changed its tone above 8 kHz.
+
+The goal is the cleaned take with the volume turned up. A gate or expander, fast compression and
+a de-esser all failed that: the first CRC boost (gate, 3.5:1 at 4/70 ms, +20 dB) cut the level spread
+to a third and lifted hiss and breaths, and Mike said "the audio quality went to shit ... when i
+listen to the original recording and turn my computer volume up it sounds fine". The audio-doc
+compressor (3:1, 10/100 ms) still pumped syllable by syllable. Don't push past -16 to reach
+YouTube's -14: Mike's loud phrase openings sit 10 to 15 dB over his median speech, so every extra dB
+means heavy limiting, and YouTube never turns quiet uploads up anyway. Tell the video side to apply
+no extra gain or processing to the voice and to check that the mix lands near the master's level.
