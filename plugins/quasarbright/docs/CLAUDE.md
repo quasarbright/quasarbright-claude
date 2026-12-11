@@ -102,6 +102,9 @@ described under "Lessons from his verdicts" in `WORKING.md`.
 - Always include the attribution footer (name → site root `/`, not a fixed path).
 - AI projects use the shared OpenRouter key component (`quasarbright:openrouter-key`, `?api-key=` support).
 - Dark theme by default; re-theme only for a thematic reason, via CSS token overrides.
+- **Multiplayer games connect through Trystero over Nostr relays, never PeerJS**, with a patient
+  join. Read `MULTIPLAYER.md` (next to this file, on demand) before building or changing any
+  peer-to-peer networking: it's what gets players through office wifi.
 - Don't publish to the portfolio or deploy without Mike's go-ahead. Don't push new public repos without asking.
 - **Demo UI work with screenshots.** Whenever you build or change something visible, take screenshots
   of it in the states that show the change (staged with real data, mobile too when layout changed)
