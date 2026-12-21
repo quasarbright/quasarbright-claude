@@ -104,11 +104,14 @@ measured. A blank cell means it isn't done.
    model bridge (`cloud-first.md`, step 3), or Mike's Mac when it's online; never fake it.
 9. Run the `ux-review` skill. A fresh subagent, without your reasoning, plays with it in a
    browser, judges it against `TASTE.md` and the UI lessons, and compares it with sibling
-   variants and projects. You decide which findings are real: fix those, drop the ones that are
-   clearly the reviewer misunderstanding, and ask him about anything you're unsure of. If the
+   variants and projects. Sort its findings into fix, drop or ask him (its step 3). If the
    project has a UI/UX persona (below), it reviews the change and the screenshots too. Then demo.
    Mocks get this review too, every option, before they go out: a mock he picks becomes the build,
    so a flaw in it is a flaw he'd have to point out.
+
+**No known defect ships.** Every finding (yours, tests', Darby's, reviewers') goes on one open list
+and leaves it only fixed and re-checked, dropped with a reason, or as a question only he can
+decide. Show nothing while it has items, so no defect reaches him as a footnote.
 
 Tests pass before every push.
 
