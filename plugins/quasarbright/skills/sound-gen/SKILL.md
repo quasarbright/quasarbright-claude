@@ -9,9 +9,11 @@ Sound effects start hand-made (`../../steering/rules/sound-handmade-first.md`). 
 Mike has rejected two hand-made rounds of the same sound, or when he asks for a generated one.
 
 **Tested 2026-12-21** (six door sounds for a puzzle game): it works with the shared key. Each call
-took about 19 seconds and the real cost was 0.001 to 0.0012 USD for a short effect, well under the
-listed rate. The shortest output was about 0.44 to 0.52 seconds even when asked for less, so trim
-it yourself. Bracketed prompts with "no speech, no music, no background" gave no speech in all six
+took about 19 seconds and cost 0.001 to 0.006 USD (it bills the length it returns, which can run
+longer than asked: 0.26 to 1.8 seconds for "very short" prompts). Trim it yourself: cut around
+the loudest transient rather than just stripping leading silence, since the hit can sit late.
+Generated effects tend to come out noisy and scrape-y; for short, quick game sounds that must match
+each other, synthesizing one kit in code may fit better. Bracketed prompts with "no speech, no music, no background" gave no speech in all six
 (checked by spectrogram).
 
 ## The API
