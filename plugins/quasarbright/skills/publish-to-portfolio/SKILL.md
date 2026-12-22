@@ -19,7 +19,8 @@ Ask/confirm what's missing:
   use a `-web` suffix like `g2048-web`, `solitaire-web`). A duplicate id also makes the step-4.5 deploy
   watch fire on the old card.
 - `title`, `description` — **end-user framing**, plain and specific (what it does / is),
-  not how it's built. One or two sentences.
+  not how it's built. As short as it can be: if a few words plus the title explain it, stop there
+  (he cut a two-sentence draft for a well-known game down to four words).
 - `creationDate` — today (`YYYY-MM-DD`).
 - `tags` — reuse Mike's existing vocabulary (survey current `projects.yaml`: e.g. `web game ai
   visualization physics generative image webcam llm utility mobile-friendly funny interactive`).
