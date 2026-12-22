@@ -19,12 +19,26 @@ if (!id) {
   process.exit(1);
 }
 const outDir = path.resolve(process.argv[3] || path.join(os.tmpdir(), 'portfolio-preview'));
-const portfolio = path.join(os.homedir(), 'GitHub', 'portfolio');
+// The repos are siblings in ~/GitHub on the laptop and in /home/user in a cloud session.
+const github = [path.join(os.homedir(), 'GitHub'), '/home/user'].find((d) => fs.existsSync(path.join(d, 'portfolio')));
+if (!github) throw new Error('no portfolio repo in ~/GitHub or /home/user');
+const portfolio = path.join(github, 'portfolio');
+
+// Use the installed `projection`, or a built copy of the sibling repo.
+function build(out) {
+  const local = path.join(github, 'projection', 'bin', 'projection.js');
+  const args = ['build', '--output', out], opts = { cwd: portfolio, stdio: 'ignore' };
+  try { execFileSync('projection', args, opts); } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    if (!fs.existsSync(path.join(github, 'projection', 'lib', 'cli'))) throw new Error('no projection command: run `npm ci && npx tsc && npm run copy-templates` in the projection repo first');
+    execFileSync('node', [local, ...args], opts);
+  }
+}
 
 // Playwright isn't installed in the portfolio; borrow a sibling project's copy (pinned 1.63.0,
 // which matches the browsers on disk).
 function loadPlaywright() {
-  const github = path.join(os.homedir(), 'GitHub');
+  if (github === '/home/user') return require('playwright'); // preinstalled in the cloud
   for (const dir of fs.readdirSync(github)) {
     const pkg = path.join(github, dir, 'node_modules', 'playwright');
     try {
@@ -52,7 +66,7 @@ function serve(root) {
 
 (async () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-build-'));
-  execFileSync('projection', ['build', '--output', site], { cwd: portfolio, stdio: 'ignore' });
+  build(site);
   fs.mkdirSync(outDir, { recursive: true });
 
   const server = await serve(site);
