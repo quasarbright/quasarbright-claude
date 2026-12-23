@@ -1,6 +1,6 @@
 ---
 name: update-plugin
-description: Change Mike's quasarbright plugin itself (its skills, docs, steering, push policy or hooks), publish the change, reinstall it locally and tell every other running session and project thread. Use whenever a quasarbright skill or doc needs editing, including on your own initiative after Mike corrects something a skill covers.
+description: Change Mike's quasarbright plugin itself (its skills, docs, steering, push policy or hooks), publish the change, reinstall it locally and tell every other running session, project thread and project coordinator. Use whenever a quasarbright skill or doc needs editing, including on your own initiative after Mike corrects something a skill covers.
 ---
 
 # Updating the quasarbright plugin
@@ -64,12 +64,33 @@ skill, using whatever messaging tools this session has:
 - Other Claude sessions on the laptop or in the cloud (for example `ListAgents` + `SendMessage`, or
   the remote session tools' `list_sessions` + `send_message`).
 - Other threads in the current project (`list_threads` + `message_thread`), when running in a project.
+- The coordinators of all Mike's other projects, on every update (next section).
 
 Skip sessions that are finished or clearly unrelated. The message says, in two or three lines:
 which skill or doc changed, what's different, the new version, and to run the two commands above
 and re-read the changed file before using that skill again. A recipient should not edit the plugin
 in response unless it has its own lesson to add.
 
+### The other projects' coordinators
+
+Mike, 2026-12-23: every time the plugin is updated, message all of the other project coordinators.
+Every pushed version counts, small ones too, and no project is skipped as unrelated. If one piece
+of work pushes several versions, one message after the last push covers them.
+
+- **Only a coordinator can reach other projects.** It finds each project's coordinator with
+  `resolve_project_session` and messages it with `send_message`. To a thread, other projects read
+  as not found, so a thread sends its own coordinator the finished text with `message_coordinator`
+  and asks it to send that to every other project.
+- **The project where the update was made messages every other project directly.** Don't ask one
+  project to pass it to another.
+- **The text ends with what to do with it:** "Tell your own running threads that use this. Don't
+  send it on to other projects." A coordinator that receives it does just that, so the news doesn't
+  loop.
+- **A session outside any project** that can't reach the coordinators says so to Mike, with the
+  text ready for him to paste into a project chat.
+- Report which projects were reached and which weren't. Never say they were told before the sends
+  came back.
+
 ## Then
 
-Tell Mike in one line what changed and which sessions you notified.
+Tell Mike in one line what changed and which sessions and projects you notified.

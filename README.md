@@ -84,7 +84,8 @@ lesson belongs in the plugin. In short:
    `claude plugin validate .`, commit and push to `master` (no PR).
 2. Reinstall: `claude plugin marketplace update quasarbright-claude` then
    `claude plugin update quasarbright@quasarbright-claude`, or let auto-update pick it up.
-3. Message the other running sessions and project threads about the change.
+3. Message the other running sessions, this project's threads and the coordinators of all Mike's other
+   projects about the change.
 
 The installed plugin is a cached copy. Edits to it get overwritten on update, so make changes in
 this repo. `project-ideas` appends to `liked-ideas.md` and `rejected-ideas.md`, and the
