@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Scaffold a new on-brand web project for Mike (quasarbright) — wires the shared cohesion lib (footer, about-modal, control panels, OpenRouter runtime), the dark theme, and a distinctive per-project identity via the frontend-design skill. Use whenever Mike wants to start building a new web project/sketch/tool. Does NOT deploy or publish (separate skills).
+description: Scaffold a new on-brand web project for Mike (quasarbright) — wires the shared cohesion lib (footer, control panels, OpenRouter runtime), the dark theme, and a distinctive per-project identity via the frontend-design skill. Use whenever Mike wants to start building a new web project/sketch/tool. Does NOT deploy or publish (separate skills).
 ---
 
 # New project scaffold
@@ -74,9 +74,6 @@ This doubles as the moment to confirm naming/slug/lane if still open.
 <body>
   <!-- content: a centered .page for tools, or a fullscreen <canvas> for sims -->
 
-  <!-- explain how the whole thing works, with live diagrams running the real code (see about-modal.md) -->
-  <about-modal label="about"><h2 class="title">…</h2><p class="intro">…</p>…</about-modal>
-
   <!-- sims: <control-panel floating title="…"> …controls… </control-panel> + <div class="control-bar">…</div> -->
 
   <mike-footer></mike-footer>            <!-- normal page: footer at bottom -->
@@ -86,15 +83,21 @@ This doubles as the moment to confirm naming/slug/lane if still open.
 ```
 
 Component/CSS reference (all read the tokens): `<control-panel [floating] [collapsed] title>`,
-`<about-modal label>`, `<mike-footer [overlay]>`, `<openrouter-key>`; classes `.page .panel .btn
+`<about-modal label>` (only when Mike asks, see 4.5), `<mike-footer [overlay]>`, `<openrouter-key>`; classes `.page .panel .btn
 .btn-primary .control .control-head .dropzone .control-bar .readout .section-label .title`, and the
 editor tool rail `.tool-rail [.phone-split] > .tool-group > button.tool[.is-active]` (see `../../docs/DESIGN.md`
 "Editor layout"). See the kitchen-sink at `sketches/index.html` and the fullscreen demo at
 `sketches/sim.html`.
 
-## 4.5. The about modal
+## 4.5. No about modal unless Mike asks
 
-Every project gets an about modal that makes a reader actually understand how the whole thing
+Don't add an about modal, or an "about" or "?" button, by default (Mike, 2026-12-23). The page has to
+explain itself without one: hint lines, tooltips and an empty state that says what to do first. If a
+project seems to need a longer explanation, ask him in one line and leave it out until he says yes.
+Projects that already have one keep it until he says otherwise. The attribution footer is still
+required.
+
+When he does ask for one, it should make a reader actually understand how the whole thing
 works: ideas built up in order, plain words before names, and a small live diagram for each idea
 that runs the project's real code. **The gold standard is `sketches/draw-maze/` and
 `sketches/fireflies/`**: read both about modals before writing one. Follow

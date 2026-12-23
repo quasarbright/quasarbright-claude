@@ -1,5 +1,8 @@
 # About modals: explain how the whole thing works
 
+**Only for a project where Mike asked for one.** Projects don't get an about modal by default (Mike,
+2026-12-23).
+
 The about modal is where someone who just played with the project finds out *why it does what it
 does*. The bar: after reading it, they could explain the mechanism to a friend, and it feels like
 something they could have come up with themselves.

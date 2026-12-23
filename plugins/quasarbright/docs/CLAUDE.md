@@ -100,6 +100,7 @@ described under "Lessons from his verdicts" in `WORKING.md`.
 ## Hard rules
 - **No p5js** for new projects.
 - Always include the attribution footer (name → site root `/`, not a fixed path).
+- No about modal by default. Add one only when Mike asks for it on that project.
 - AI projects use the shared OpenRouter key component (`quasarbright:openrouter-key`, `?api-key=` support).
 - Dark theme by default; re-theme only for a thematic reason, via CSS token overrides.
 - **Multiplayer games connect through Trystero over Nostr relays, never PeerJS**, with a patient

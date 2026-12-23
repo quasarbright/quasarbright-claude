@@ -182,7 +182,9 @@ in different places."
 - Every modal has an **X close button (top-right)**, plus Esc and backdrop-click to close.
 - Dark `--panel` scrollable dialog over a **dimmed** page, generous padding, `--radius`.
 
-### About modal
+### About modal (only when Mike asks for one)
+- **Off by default.** New projects get no about modal and no `about` or `?` button. Existing ones stay
+  until he says otherwise. The rest of this section is for a project where he asked for one.
 - Trigger: an `about` button (bottom control bar on sims, or near the title on tools).
 - **The standard:** a reader should come away actually understanding how the whole thing works.
   Ideas built up in order, each with a small **live diagram that runs the project's real code**.
@@ -260,10 +262,8 @@ canvas with it (draw, place, grow, erase). It's in the shared lib: `.tool-rail` 
 - **Simple one-shot actions can be rail buttons**, in their own group (download is an icon at the
   bottom of snowflake-studio's rail). A bottom bar suits actions tied to the project's flow (draw-
   maze's play / show solution / share).
-- **Chrome follows what the project offers.** Normally an editor still gets its about modal and
-  any settings that improve the experience. Snowflake-studio is the unusual case with none: it
-  wasn't interesting under the hood, it was self-explanatory, and no controls made it better. Only
-  strip a project that bare when all three are true.
+- **Chrome follows what the project offers.** Keep the settings that improve the experience and drop
+  the rest. Snowflake-studio has none, because it explains itself and no controls made it better.
 - **On phones** the rail stays on the left, smaller. When nothing else needs the bottom of the
   screen, add `.phone-split`: the tools become one horizontal row centered at the bottom, and the
   other groups (history, download) a row top right, level with the title (shrink the title to
