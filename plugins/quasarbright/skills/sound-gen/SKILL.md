@@ -42,6 +42,21 @@ judge by measurement (below) and let Mike pick.
 
 ## Before showing it
 
+**Run `prep.py` on every sound first, and send nothing it marks BAD.** Mike rejected most of a batch as
+"bass earblast": the files were matched on overall loudness, so the ones that were mostly low rumble got
+boosted until the rumble boomed.
+
+- `python3 -I prep.py out.mp3 raw.mp3 --ref <a sound he already likes>` cuts the lows, trims, fades, matches
+  loudness to the reference, then measures the finished mp3: at most 15% of its energy below 250 Hz, peak
+  at most 0.8. Pass `--from` and `--to` in seconds to pick the part, and raise `--hp` when it's still BAD.
+- `python3 -I prep.py --check <files>` measures without changing anything, and `--test` runs its own test.
+- Don't add overtones or distortion to make a hum audible on a phone; it makes the boom worse. Ask for a
+  thinner sound instead ("thin and light, no bass" in the prompt works).
+- Look at the loudness over time as well. One prompt can return two hits, or a click before the part you
+  want: cut to one hit, or split them (a press and a release).
+- In a game or page, render the sounds that can land together, all at once, through the real output chain
+  (an OfflineAudioContext) and check that the peak stays under 1.
+
 Claude can't hear, so check what can be measured: trim leading and trailing silence (about -50 dBFS; pydub isn't installed in cloud sessions, so use ffmpeg's
 `silenceremove`, `areverse` to trim the tail the same way, `volume` and `afade`), fade the ends a few milliseconds so there's no click, match loudness to the project's
 other sounds, and check the length. Look at a waveform or spectrogram for speech-like structure
