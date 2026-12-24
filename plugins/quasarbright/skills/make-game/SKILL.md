@@ -24,6 +24,11 @@ of the mechanics that a player discovers.
 3. **Before adding a mechanic,** look for a trick the existing ones already allow, and check that
    waiting or repeating one move doesn't beat it.
 4. **Test two rules against each other by building both,** next to each other, and playing them.
+5. **Prove the smallest loop is fun before building around it.** One round first, then money,
+   progression or scale. Try a new loop on a level that already exists before making anything new.
+6. **A big restyle starts as a clickable mock** with a short tour of every screen, so Mike can give
+   all their notes at once. Playtest again after it's built: once a game looks finished, rough rules
+   read as bugs.
 
 ## The ideas list
 
@@ -31,6 +36,11 @@ Keep one file in the repo (`TODO.md`, or `docs/ideas.md` when it grows) with eve
 two, under Now, Next, Maybe and Dropped. Dropped ideas keep a one-line reason so nobody pitches them
 again. "Write it down" and "P1" mean this list, not a build. Mike wants a list like this for every
 project, not only games.
+
+A game that keeps growing also gets a **decision log** (`docs/decisions.md`): a numbered entry per
+real decision, with the question, the options, what Mike picked in their words, why, and the
+evidence. Never rewrite an old entry; the new one says which it replaces. Check it before proposing
+something, since it may have been tried.
 
 ## Tricks
 
@@ -88,7 +98,9 @@ link. It lets Mike look over everything at once and lets you check a change ever
   apart from the drawing so these run in a second. A failing rule test means the rules changed: only
   edit it if Mike decided that. Break the code on purpose once to see each test fail.
 - **Measure balance** by playing headless with simple scripted players, then leave slack, since real
-  people play less cleanly.
+  people play less cleanly. Rerun it when a rule or the starting layout changes.
+- **Check that each purchase or upgrade changes the result.** If a third worker adds nothing, something
+  else is the bottleneck and there's no decision to make. Fix that before tuning prices.
 - **For timing and dexterity,** script a clumsy player (early and late presses, uneven frame rates)
   and make sure every jump or window works at human precision.
 
@@ -97,6 +109,8 @@ link. It lets Mike look over everything at once and lets you check a change ever
 - Give the game a dev switch (`?dev`) that shows a "copy state and moves" button, plus a tool that
   replays the paste. A longer game keeps a play log instead. When Mike says something odd happened,
   read that before asking them.
+- A game with a long run gets a link that starts at a later stage with everything in place, so Mike
+  can try the late game without playing up to it.
 - Dev tools stay hidden from players and are easy to take out.
 
 ## Playtests
@@ -106,6 +120,14 @@ link. It lets Mike look over everything at once and lets you check a change ever
   or bored.
 - Say plainly that it was an AI playtester. Real players beat it: when Mike or someone they watched
   plays, write down what they said in their words, and trust it over your difficulty guess.
+- **Scripted players and blind playtesters find different things.** Scripts say whether the numbers
+  work, a playtester says whether the game explains itself. When scripts say easy and the playtester
+  says hard, look for a missing or wrong signal before changing numbers.
+- Browser automation adds seconds to every action, so compare with Mike's own pace before changing a
+  time limit. If anything in the game was faked for the test (a model's replies, another player),
+  say so.
+- Write down praise as said, about the moment it was said about. "That was fun" about one round
+  isn't a reason to build the game around it.
 - When a player gets stuck, first ask what the level assumed they knew.
 
 ## Working examples to copy
@@ -123,4 +145,4 @@ In the `sketches` repo unless it says otherwise.
 | Balance runs, play logs | clanker-tycoon's `tools/balance.mjs`, `tools/playlog.mjs` |
 | Clumsy scripted player | `perspectivent/course.test.mjs` |
 | Copy and replay a run | `time-combinator/dev.js`, `tools/moves.mjs` |
-| Ideas list | clanker-tycoon's `docs/ideas.md` |
+| Ideas list, decision log | clanker-tycoon's `docs/ideas.md`, `docs/decisions.md` |
