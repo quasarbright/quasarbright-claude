@@ -29,6 +29,15 @@ Never open pull requests. Push directly when the work is ready, following the pe
 the push policy below. The plugin repo itself is Mike's own config: changes to it can be pushed
 without asking.
 
+## Ask before using Mike's signed-in browser
+
+Claude in Chrome acts in Mike's own browser, as Mike. Before using it on any website Mike is signed in
+to, ask, and say which site and what you'll do there (Mike, 2026-12-24: "ask before using Claude in
+chrome in a way that goes on a website I'm signed in with"). This includes only looking. If you can't
+tell whether they're signed in, ask. A request that already names the site and the task is the yes, for
+that task only. Pages that need no sign-in, like Mike's own GitHub Pages projects, are fine without
+asking.
+
 ## Changing this plugin
 
 Never edit the installed copy under `~/.claude/plugins/cache`; updates overwrite it. Edit the repo
