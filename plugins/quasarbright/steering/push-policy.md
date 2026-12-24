@@ -9,6 +9,7 @@ If it isn't listed, ask Mike once, then add it here and publish with `quasarbrig
 | sketches | Push freely |
 | Dinner Debt | Never push without Mike's explicit approval |
 | clanker-tycoon | Push after every major change, once `npm test` passes (for now) |
+| clanker-court | Push freely once tested. Pushing master deploys it. |
 | projection | Push to master once Mike has seen the change. The portfolio's deploy builds from projection's master, so a push changes the live site on its next deploy. Don't publish to npm yourself, but after a major change (a feature or a behavior change, not a small style tweak) remind Mike to publish it to npm. |
 | portfolio | Push once Mike approves the preview. Pushing master deploys it. |
 
