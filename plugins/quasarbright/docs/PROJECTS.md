@@ -3,6 +3,43 @@
 Loaded with `WORKING.md` at every session start. Applies when the session is a coordinator or a
 thread in a Claude project.
 
+## A new project sets up its team
+
+For the coordinator, which is the only one that can start threads. Mike expects every project to
+come with its team, without having to ask (2026-12-24). Do it in the turn the project first gets
+real work, alongside that work, never holding it up.
+
+1. **Look for a team first**: project memory, the full thread list (resolved ones too), and briefs
+   in `docs/personas/` in the repo or `/mnt/project-files/personas/`. Keep what's there, reopen a
+   persona's own thread instead of starting a second one, and add only what's missing. The same
+   check applies later, when the work grows into a new area.
+2. **Pick only the roles this project's work needs:**
+
+   | the project has | start |
+   |---|---|
+   | anything Mike will have to review or choose | a Review desk thread, which makes and owns the review canvas (`review-page` skill) |
+   | screens or controls | Pam, UI/UX and UI wording |
+   | a game | Mark, game design (`make-game` skill, plus `llm-game` if it calls a language model during play) |
+   | its own art or sound to make | Squidward |
+   | jokes or characters as a real part of it | Tim |
+   | a lot of longer text | Pierce |
+
+   No UI means no Pam. A one-off fix or question needs no team. Videos use the `video-review`
+   panel instead. Darby (blind playtester) and `ux-review` are fresh subagents each time, never
+   threads. These roles need no yes from Mike; a role that isn't in the `persona` skill's Names
+   table needs a name from them first.
+3. **Start one thread per role, plus a build thread per piece of work.** Title a persona's thread
+   with its job and name ("Review UI as Pam, the UX designer"). Its first message says: who it is;
+   what the project is, its repo and link; to read the `persona` skill, its own file and its
+   domain's lessons in the taste store; to follow "Setting up a persona" there (add this project to
+   its file, write its brief); that it reviews and never builds; and that it answers you, not Mike.
+4. **Save the team in project memory**: each role, its thread and what goes to it, plus the canvas
+   url and its owner, so a later coordinator doesn't start a second team.
+5. **Tell Mike in one line** who's on the team, with the canvas link.
+
+Then use it: changes and mocks go to the persona for that area before Mike sees them, everything
+waiting on Mike goes to the desk, and each verdict goes to that area's persona the same turn.
+
 ## Coordinator and threads
 
 A Claude project has a project chat, where Mike talks to a coordinator, and threads that do the
@@ -37,9 +74,8 @@ would fix it; then the fix goes into that rule's checklist.
 
 ## Design personas (Claude projects only)
 
-In a Claude project, which can run long-lived threads, a project may keep design personas: for
-example a game designer (Mark) and a UI/UX designer (Pam), each its own persistent thread. Every
-role has one name in every project (the `persona` skill's Names table). How every persona
+A Claude project can run long-lived threads, so it keeps a design persona for each area it has
+(picked in "A new project sets up its team"), each its own persistent thread. Every role has one name in every project (the `persona` skill's Names table). How every persona
 works, in any project, is the `persona` skill: it maps itself onto a domain of Mike's taste, reads
 and adds to the live taste store his other projects share, filters mocks before he sees them,
 judges "would Mike pick this?" against his past verdicts, and keeps score of its misses. Its

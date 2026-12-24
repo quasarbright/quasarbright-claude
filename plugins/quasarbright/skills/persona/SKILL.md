@@ -136,7 +136,9 @@ mechanic, balance, copy, joke, script line, title, ...).
 ## Setting up a persona
 
 A persona is a reviewer with a memory: a long-lived thread in a Claude project (a game designer, a
-UI/UX designer) or a reviewer that a skill spawns (the `video-review` panel).
+UI/UX designer) or a reviewer that a skill spawns (the `video-review` panel). In a Claude project
+the coordinator starts the ones the work needs when the project begins, without being asked
+(`../../docs/PROJECTS.md`, "A new project sets up its team").
 
 1. **Name it** with its role's standard name (Names, above). If its role is already a persona in
    another project, it is that persona: reuse the document and skip to step 3.

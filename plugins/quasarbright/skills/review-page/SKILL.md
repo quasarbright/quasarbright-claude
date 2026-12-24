@@ -29,6 +29,8 @@ finds a better layout, change this skill in the same turn and publish with `quas
   `/mnt/project-files/review/<item id>/` and send the desk a note with full background, through the
   coordinator. Outside a project, or in a project without a desk, the coordinator (or the one
   session doing the work) owns it the same way.
+- In a new project the coordinator starts the desk along with the rest of the team
+  (`../../docs/PROJECTS.md`, "A new project sets up its team"), and the desk makes the canvas.
 - Save the canvas `url` and its owner in project memory.
 - The desk does no design or build work. It lays out items, reads and routes comments, and moves
   rows to Done.
