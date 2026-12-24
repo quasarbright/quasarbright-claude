@@ -5,16 +5,18 @@ description: Extra guidance for Mike's (quasarbright) games that call a language
 
 # Games that use a language model while you play
 
-Read `make-game` first. This adds what's different when a model is part of the game. "Mike" marks
-Mike's own rulings. The rest is what the games do, or what measuring them showed. Lines marked
-*(our reading)* haven't been tested in a game yet.
+Read `make-game` first. This adds what's different when a model is part of the game.
+
+It comes from **only two games**: Clanker Tycoon (you write orders for robots) and Clanker Court (you
+question AI witnesses). So treat it as things to consider, not rules. Sections headed "Only if"
+come from one of them: skip those when your game isn't like that. "Mike" marks what Mike said,
+mostly about one of those games. *(our reading)* marks what hasn't been tried in either.
 
 ## Is it a good idea for a model game?
 
 - **The player does something clever** (Mike): persuade, instruct, question, manage, find a hidden rule.
   Mike has turned down every idea where you mostly watch AIs do things.
-- **What the player writes has to matter.** If any sentence gives about the same result, typing is a chore. Mike on what's fun in
-  Clanker Tycoon: "over time, you get better at giving good instructions."
+- **What the player writes has to matter.** If any sentence gives about the same result, typing is a chore.
 - **No live crowds of model characters** (Mike): models are too slow. Turn-based, one on one, or
   characters that run on their own between calls all work.
 
@@ -28,13 +30,14 @@ Mike's own rulings. The rest is what the games do, or what measuring them showed
   something code can run (a small program, a plan, a list of steps), then wake it for messages and
   surprises. Clanker Tycoon's robots run a compiled program and only sometimes think. If they need to
   be smarter, improve what gets compiled before adding calls.
-- **For generated programs, use a small subset of a language models already write well,** run it in
-  your own interpreter with only the actions you allow, and cap its steps. In a test, a JavaScript
-  subset got 24 of 24 tasks right and a small Lisp 19 of 24.
+- **If the model writes programs,** use a small subset of a language models already write well, run it
+  in your own interpreter with only the actions you allow, and cap its steps.
 - **Random choices happen in code** *(our reading)*. If half the defendants should be innocent, flip
   the coin in code and tell the model the answer. Asking it to be random gives you its habits.
 
-## Characters who follow orders
+## Only if the player gives characters orders
+
+From Clanker Tycoon.
 
 - **Clear instructions get done, every time** (Mike). Comedy comes from their voices and from orders that
   really are vague. Making them mishear or fumble was "completely useless", not funny.
@@ -53,9 +56,10 @@ Mike's own rulings. The rest is what the games do, or what measuring them showed
   Never a canned error. Tell the model what the character *can't* do, too. If it only knows about
   the allowed actions, it quietly leaves out the rest.
 - **One conversation per character** (Mike), with no separate boxes for orders and chat.
-- Don't show the player the generated code (Mike).
 
-## Characters who know things
+## Only if characters know things the player doesn't
+
+From Clanker Court.
 
 - **Keep a secret by not sending it.** Build one true story, then give each character a brief with only
   what they could know. Court's witnesses never receive the full story, and the police write the
@@ -69,7 +73,9 @@ Mike's own rulings. The rest is what the games do, or what measuring them showed
 - Whoever decides the outcome sees only what happened in play, as Court's jury does. Reveal the truth
   at the end, so the player can compare.
 
-## Judges and opponents
+## Only if the model judges or plays against you
+
+From Clanker Court.
 
 - **Give a judge narrow tests and a default,** one line per rule saying when it applies and when it
   doesn't, plus what to do when unsure. A judge told only to "be fair" is unpredictable.
@@ -84,41 +90,33 @@ Mike's own rulings. The rest is what the games do, or what measuring them showed
 - Give each character a short persona and a length limit, and ask for spoken words only: no stage
   directions, name prefix or markdown. Strip those in code as well. With only a name and a job, a
   model talks like an assistant writing a report.
-- Jokes come from the game's own mechanics (Mike; the `humor` lessons in the store). Workplace-style
-  personas made the replies funnier without changing what the robots did.
-  Write few jokes and let Mike pick, since most of a batch gets turned down.
+- For jokes, read the `humor` lessons in the store.
 
 ## Every answer gets checked
 
 1. **Ask for a strict shape** (a JSON schema where the provider has one), with a field for "I can't,
    because…" so a problem isn't forced into a normal answer.
 2. **Check it in code:** it parses, uses only allowed choices, stays inside what was asked.
-3. **Try it out where you can.** Clanker Tycoon plays a new program for 40 game seconds on a private
-   copy of the floor. That catches the valid program that never gets anything done, which was about 1 in
-   10 and which prompting didn't fix. When a bad one gets
-   through anyway, add it as a test.
+3. **If the answer is a plan or program, try it out** in a private copy of the game. That catches the
+   valid one that never gets anything done, which prompting alone didn't fix in Clanker Tycoon. When a
+   bad one gets through anyway, add it as a test.
 4. **One repair, with the problem spelled out.** Then a fallback in the character's voice.
-5. **Watch for "nothing is happening" while playing.** Several characters can each be fine and still be
-   stuck together.
+5. **If characters act on their own, watch for nothing happening.** Each can be fine and all of them
+   still be stuck together.
 
-A failed call must never strand the game. Give every call a time limit (check for one, neither game's
-browser code has it), keep the state, say what went wrong, and offer Try again
-for that same step.
+A failed call must never strand the game. Give every call a time limit, keep the state, say what went
+wrong, and offer Try again for that same step.
 
 ## Waiting and cost
 
-- **A call takes seconds** (about 2 without thinking, 5 with it, in our 2026-11 tests). Turn thinking
-  off where you can, and never call while the player is still typing.
+- **A call takes seconds.** Measure it. Turn the model's thinking off where you can.
 - **Say who is doing what,** in words: "The jury is deliberating", "Pip is thinking". Use one sign for
-  it everywhere. No typing dots, which look like talking (Mike).
-- **Don't freeze the game while a character thinks** (Mike: "really bad for the pacing"). In a
-  real-time game they keep working. A round that needs everyone's
-  answer first can hold its Start button and say who it's waiting for. The player gets a plain pause they can type during. Typing is
-  slow too, so leave time for it.
+  it everywhere.
+- **Only if it's real-time:** don't freeze the game while a character thinks (Mike, on Clanker Tycoon:
+  "really bad for the pacing"). Typing is slow, so give the player a pause they can type during.
 - **Run independent calls at the same time,** a few at once. Do long setup before the player is waiting
   on it where possible.
-- **Talking to a character is always answered.** If calls need a limit, limit what characters start on
-  their own, and show it as part of the game.
+- If calls need a limit, limit what characters start on their own before limiting the player.
 - Send only the recent conversation plus the current state, not the whole history. Give a judge of the
   whole game the full record.
 
@@ -130,8 +128,8 @@ for that same step.
   key, stored in the browser, shared by all of Mike's sites. Clanker Tycoon also has "Sign in with
   OpenRouter" (`src/openrouter-auth.js`), which Mike liked. Never log the key.
 - **Choose a model by running the game's real prompts through several** and counting right answers, time
-  and cost. Run each task several times: with three runs, one difference we saw was mostly noise. Look up current models and prices,
-  since they change. Check a free model's daily limit against one real session.
+  and cost. Run each task many times, since small differences are often noise. Look up
+  current models, prices and daily limits, since they change.
 
 ## Testing
 
@@ -141,10 +139,8 @@ for that same step.
 - **Log every call:** prompt, answer, time, cost, and which moment of play it belongs to. When Mike says a
   character did something odd, read that first.
 - **Keep a small set of prompts that once went wrong** and run each several times after changing a prompt.
-  Prompt rules are worth measuring: five short writing rules took good programs from 29 of 40 to 38 of 40.
-- Things to try: a vague order, a contradictory one, one the character can't do, a silly but clear one
-  ("walk in circles" should just happen), praise, an insult, nothing at all, a very long message, and
-  an attempt to trick the model.
+- Things to type: something vague, contradictory, impossible, silly but clear, off topic, nothing at
+  all, very long, and an attempt to trick the model.
 
 ## Working examples to copy
 

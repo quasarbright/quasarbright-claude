@@ -123,11 +123,12 @@ skill says how to read and add to it. Whoever handles a verdict records it there
 through the area's persona where the project has one. No plugin publish is needed for that.
 
 How to work with him, reviews and mocks are process, not taste: those lessons go in this file and
-the skills, published with `quasarbright:update-plugin`. A choice made for one project, or a
-rejection during a brainstorm, stays in that project's docs or memory. Technical gotchas go in
+the skills (`quasarbright:update-plugin`). A rejection during a brainstorm stays in that project's
+notes. Technical gotchas go in
 memories. If he corrects something a lesson already covers, the line wasn't strong enough to
 prevent the miss, so sharpen it (a new lesson superseding the old one).
 
-Don't overfit a correction (Mike, 2026-12-05). Fix the case he pointed at, but take from it only
-what generalizes: the root cause, phrased as a principle. Don't stretch his suggestion past what
-he asked, or turn a fix for one example into a rule for every case.
+**Don't overfit any lesson,** in any area (Mike, 2026-12-24: "Don't overfit lessons that may not
+apply to other projects. This is universal"). What one project taught stays in its own notes, unless
+Mike states it as general or a different project needs it too. If it fits one kind of project, name
+the kind. Fix the case he pointed at, and share only the root cause, never a rule from one example.

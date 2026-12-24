@@ -96,8 +96,10 @@ mechanic, balance, copy, joke, script line, title, ...).
   pick another slug instead of overwriting someone's record.
 - **Batch** several writes in one `ArtifactData` `batch` (up to 50).
 - **Write lessons as defaults with the example that taught them**, in plain words, his words quoted
-  where they carry the point. Only general lessons go here. A choice for one project stays in that
-  project's docs or brief.
+  where they carry the point. Only general lessons go here. What one project taught stays in that
+  project's docs or brief, even when it worked well there, until Mike states it as general or a
+  different project needs it too. A lesson for one kind of project opens by naming the kind
+  (`../../docs/WORKING.md`, "Don't overfit any lesson"). The weekly tidy retires ones that slipped in.
 - Never republish the gallery page from a session that hasn't read it (`Artifact` `read`).
 
 ### Reading it
