@@ -128,7 +128,7 @@ notes. Technical gotchas go in
 memories. If he corrects something a lesson already covers, the line wasn't strong enough to
 prevent the miss, so sharpen it (a new lesson superseding the old one).
 
-**Don't overfit any lesson,** in any area (Mike, 2026-12-24: "Don't overfit lessons that may not
-apply to other projects. This is universal"). What one project taught stays in its own notes, unless
-Mike states it as general or a different project needs it too. If it fits one kind of project, name
-the kind. Fix the case he pointed at, and share only the root cause, never a rule from one example.
+**Don't overfit any lesson, but do share it** (Mike, 2026-12-24), in every area, so the next project
+can apply what fits. You judge what's general. State that plainly. Mark the rest as one project's
+example: where it's from, why it worked there (or that nobody knows), and what kind of project it may
+suit. Never make one example a rule for all. Fix the case he pointed at, then find the root cause.

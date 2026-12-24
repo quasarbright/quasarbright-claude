@@ -8,7 +8,8 @@ description: Extra guidance for Mike's (quasarbright) games that call a language
 Read `make-game` first. This adds what's different when a model is part of the game.
 
 It comes from **only two games**: Clanker Tycoon (you write orders for robots) and Clanker Court (you
-question AI witnesses). So treat it as things to consider, not rules. Sections headed "Only if"
+question AI witnesses). So treat it as things to consider, not rules, and check that the
+reason holds for your game. Sections headed "Only if"
 come from one of them: skip those when your game isn't like that. "Mike" marks what Mike said,
 mostly about one of those games. *(our reading)* marks what hasn't been tried in either.
 
@@ -141,6 +142,25 @@ wrong, and offer Try again for that same step.
 - **Keep a small set of prompts that once went wrong** and run each several times after changing a prompt.
 - Things to type: something vague, contradictory, impossible, silly but clear, off topic, nothing at
   all, very long, and an attempt to trick the model.
+
+## What worked in Clanker Tycoon, and why
+
+Examples to weigh, not rules. That game has robots who follow written orders in real time, on a small,
+fast model.
+
+- **Programs in a JavaScript subset:** 24 of 24 tasks right, against 19 of 24 for a small Lisp. The Lisp
+  versions often repeated the work once per case and lost a step. Why the model does that isn't known.
+- **Five short writing rules in the prompt** took good programs from 29 of 40 to 38 of 40, at no cost in
+  time. They targeted mistakes already counted in the logs, like doing a coworker's part.
+- **A 40-second dry run** caught programs that never get anything done, about 1 in 10. It works because the
+  game can be simulated in milliseconds, so checking costs nothing.
+- **Talking is always free and answered.** Only thinking a robot starts by itself uses a small budget, so
+  calls are limited without ever ignoring the player.
+- **No typing dots for thinking.** Players also saw real chat there, so dots read as talking.
+- **The generated code is never shown** (Mike), so it can get more complex without the player having to
+  follow it. A game about programming would want the opposite.
+- **Few jokes, picked by Mike.** Most of each batch was turned down. The ones that landed were about the
+  game's own mechanics.
 
 ## Working examples to copy
 

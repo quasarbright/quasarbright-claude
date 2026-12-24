@@ -96,10 +96,15 @@ mechanic, balance, copy, joke, script line, title, ...).
   pick another slug instead of overwriting someone's record.
 - **Batch** several writes in one `ArtifactData` `batch` (up to 50).
 - **Write lessons as defaults with the example that taught them**, in plain words, his words quoted
-  where they carry the point. Only general lessons go here. What one project taught stays in that
-  project's docs or brief, even when it worked well there, until Mike states it as general or a
-  different project needs it too. A lesson for one kind of project opens by naming the kind
-  (`../../docs/WORKING.md`, "Don't overfit any lesson"). The weekly tidy retires ones that slipped in.
+  where they carry the point. You judge whether it's general (Mike, 2026-12-24: "The whole point
+  of this is learning between different projects"). One that has only been seen in one project can still
+  go in, as an example: open it with "One project so far (name):" ("One game so far" for games), then
+  say what happened, why it worked there, and what kind of project it may suit. If the reason isn't
+  known, say that; mark a guess as a guess. A choice that only makes sense inside its project (a name, a number, a story detail) stays
+  in that project's docs or brief.
+- **Reading them:** apply the lessons that fit your project. For a "so far" lesson, check that the reason
+  it worked there holds for yours. When it does and it works again, write a new record that names both
+  projects, superseding the old one.
 - Never republish the gallery page from a session that hasn't read it (`Artifact` `read`).
 
 ### Reading it
@@ -183,7 +188,8 @@ session) records it in the same turn:
    not want to do the dramatic title boom ever again"; "try to extract general lessons and root
    cause issues"). Most verdicts are about one example: they stay an example with no lesson. Ask
    what the root cause was (why the thing missed, not what fixed it) and whether he'd want it on a
-   different project; if not, or you can't tell, write no lesson. A lesson names the principle,
+   different project; if not, write no lesson. If you can't tell, write it as a "One project so far"
+   lesson ("Writing to it", above). A lesson names the principle,
    not this case's specifics (no exact numbers, colors or effects unless those really are the
    rule), and never turns a one-time creative choice into a standing preference. Write it as a new record (superseding the line it sharpens, if a lesson
    already covered this and failed to prevent it). Put its id in the example's `lesson`. A

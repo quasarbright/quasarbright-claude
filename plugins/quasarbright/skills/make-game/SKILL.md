@@ -117,6 +117,31 @@ link. It lets Mike look over everything at once and lets you check a change ever
 - **Trust what testers struggled with, not the fix they suggest.** Find the cause first, and look for
   a change to the layout or the rule before adding a hint. Don't tell the next tester what changed.
 
+## Habits seen in one game so far
+
+Examples to weigh, not rules. All are from Clanker Tycoon, a management game built over weeks by several
+sessions. Use one when the reason it worked there holds for your game.
+
+- **Prove the smallest loop before building around it.** One shift, then one quarter on an existing
+  floor, came before any progression. It worked because problems were cheap to find: the first
+  measurement showed a third worker added nothing. Suits games with layers of money or progression.
+- **Check that each purchase changes the result.** That same measurement: the supply belt was the
+  bottleneck, so hiring wasn't a real decision until the belt was faster. Suits games with an economy.
+- **A big restyle starts as a clickable mock** with a tour of every screen. Mike loved it, gave all the
+  notes at once, and approved the build after one more round. Suits a restyle of many screens. For one
+  screen, ordinary mocks are enough.
+- **Playtest again after a restyle.** Five odd rules only read as bugs once the game looked finished.
+- **Keep a decision log** (`docs/decisions.md`): the question, options, what Mike picked in their words,
+  why, and the evidence. Old entries stay, and new ones say what they replace. It helped because sessions
+  change over and rulings were often reversed. Too much for a small game.
+- **A link that starts at a late stage,** because Mike doesn't have the patience to play up to it each time.
+  Asked for, not built yet. Suits long runs.
+- **When scripts say easy and the playtester says hard, look at the signals first.** Robots kept old
+  orders without saying so and a stuck one said "Working". Fixing that was enough to leave the numbers
+  alone. Suits games where things run on their own.
+- **Write down praise as said.** Mike called one moment fun, it was recorded as "the fun", and Mike
+  corrected it: "It could get annoying."
+
 ## Working examples to copy
 
 In the `sketches` repo unless it says otherwise.
@@ -132,4 +157,4 @@ In the `sketches` repo unless it says otherwise.
 | Balance runs, play logs | clanker-tycoon's `tools/balance.mjs`, `tools/playlog.mjs` |
 | Clumsy scripted player | `perspectivent/course.test.mjs` |
 | Copy and replay a run | `time-combinator/dev.js`, `tools/moves.mjs` |
-| Ideas list | clanker-tycoon's `docs/ideas.md` |
+| Ideas list, decision log | clanker-tycoon's `docs/ideas.md`, `docs/decisions.md` |

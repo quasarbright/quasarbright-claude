@@ -29,9 +29,10 @@ grows or a new always-on file is added, put it in its own hook entry and check w
 1. Make the edit. Skills and docs are general: they apply to all of Mike's projects, so write
    the general process or lesson and leave out the project it came from (its names, assets and
    one-off problems). Project specifics go in memory. (Mike, 2026-11-22: the new image-gen skill
-   was full of werewolf-game details.) Leaving out the names isn't enough: before adding a rule, ask
-   which other project would need it. If you can't name one, it goes in that project's notes. If only
-   one kind of project would, name the kind (`../../docs/WORKING.md`, "Don't overfit any lesson").
+   was full of werewolf-game details.) Before adding a rule, ask which other project would need it. If it has only been seen in
+   one project but could help others, add it as an example with its context instead of a rule: where
+   it's from, why it worked there, and what it may suit (`../../docs/WORKING.md`, "Don't overfit any
+   lesson"). This repo is public, so name only public projects.
    Keep paths relative to the skill (`../../docs/TASTE.md`), never `/Users/...`.
    Never write a dollar sign directly followed by a digit in a SKILL.md, including this sentence's
    own examples. When a skill is invoked with arguments, dollar-digit is replaced by an argument
