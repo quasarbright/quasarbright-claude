@@ -14,6 +14,7 @@ plugins/quasarbright/
     deploy/                            deploy a project to GitHub Pages
     explain/                           how I explain complicated things
     make-background/                   ?background variant of a visual project
+    make-game/                         how to work on a game: tricks, levels, gyms, playtests
     narrated-video/                    manim videos timed to a voiceover
     new-project/                       scaffold an on-brand web project
     project-ideas/                     brainstorming, with liked/rejected idea logs

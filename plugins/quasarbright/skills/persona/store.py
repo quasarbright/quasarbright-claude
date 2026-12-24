@@ -8,12 +8,36 @@ Export first with ArtifactData (query or list with out_dir=<dir>), which writes
   python3 -I store.py persona <dir> PERSONA_ID                     a persona's file as markdown
   python3 -I store.py misses  <dir> [--persona ID]                 examples the persona got wrong
 
+Where the tool only offers as_file (it saves one text file instead of a folder), give that file in
+place of <dir>. That works for `lessons`.
+
 Active lessons are the ones no other record supersedes and that aren't retirements.
 """
 import glob, json, os, sys
 
 
+# Older game-design lessons used many topic names for the same things. Records are never edited, so
+# they're filed under today's names (skills/persona/SKILL.md) when printed.
+GAME_TOPICS = {
+    'mechanics': 'Mechanics and tricks', 'scope': 'Mechanics and tricks', 'Rules and systems': 'Mechanics and tricks',
+    'puzzles': 'Levels and puzzles', 'levels': 'Levels and puzzles', 'Level design': 'Levels and puzzles',
+    'Puzzle design': 'Levels and puzzles', 'difficulty': 'Difficulty and pacing',
+    'Difficulty pacing': 'Difficulty and pacing', 'Pacing and difficulty': 'Difficulty and pacing',
+    'Balance': 'Difficulty and pacing', 'feedback': 'Feedback and feel', 'Keeping it a game': 'Shape of the game',
+    'Shape of a run': 'Shape of the game', 'physical machines': 'Simulation',
+}
+
+
+def topic_of(r):
+    t = r.get('topic')
+    return GAME_TOPICS.get(t, t) if r.get('domain') == 'game-design' else t
+
+
 def load(d, coll):
+    if os.path.isfile(d):  # one text file with a document per line, as db_query's as_file saves it
+        with open(d) as fh:
+            rows = [json.loads(line) for line in fh if line.strip().startswith('{')]
+        return [r['data'] for r in rows if r.get('data')] if coll == 'lessons' else []
     out = []
     for f in sorted(glob.glob(os.path.join(d, coll, '*.json'))):
         with open(f) as fh:
@@ -39,11 +63,13 @@ def opt(args, name):
 
 def lessons_md(rows, h='##'):
     lines, topic = [], object()
-    for r in sorted(rows, key=lambda r: (r.get('topic') or '', r.get('createdAt') or '')):
-        if r.get('topic') != topic:
-            topic = r.get('topic')
+    for r in sorted(rows, key=lambda r: (topic_of(r) or '', r.get('createdAt') or '')):
+        if topic_of(r) != topic:
+            topic = topic_of(r)
             lines.append(f"\n{h} {topic or 'General'}\n")
         text = r['text'].replace('\n', '\n  ')
+        if r.get('title') and not text.startswith('**'):
+            text = f"**{r['title']}.** {text}"
         lines.append(f"- {text}  `[{r['id']}]`")
     return '\n'.join(lines).strip() + '\n'
 

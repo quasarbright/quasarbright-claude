@@ -20,7 +20,7 @@ title, its brief's filename and how other sessions refer to it all use this name
 | role | name | store persona id |
 |---|---|---|
 | UI/UX designer, including UI wording (labels, buttons, hints, errors) | Pam | `pam` |
-| Game designer | Mark | `mark` |
+| Game designer, for every kind of game (named after Mark Brown of Game Maker's Toolkit, but not them: never speak as them) | Mark | `mark` |
 | Art and sound designer | Squidward | `rosa` |
 | Humor: jokes, character lines, flavor text (domain `humor`) | Tim | none yet |
 | Writer for longer text: about modals, descriptions, READMEs, blog posts (domain `writing`) | Pierce | none yet |
@@ -85,6 +85,12 @@ mechanic, balance, copy, joke, script line, title, ...).
   and that's normal (Mike, 2026-12-07: "sometimes a taste lesson is recorded, and then I change my
   mind. That's not, like, an issue. Whatever is newest should win out"). Whoever records the newer
   ruling writes it superseding the older lesson, and nobody asks him about the older one again.
+- **Lessons from outside sources lose to Mike's own.** Ids starting `gmtk-` are digested from Game Maker's
+  Toolkit videos. They never supersede one of Mike's lessons, however new they are, and where the
+  two disagree, Mike's wins.
+- **`game-design` topics:** Mechanics and tricks, Levels and puzzles, Teaching without words,
+  Difficulty and pacing, Choices and economy, Fairness and control, Feedback and feel, Shape of the
+  game, Simulation. Use one of these; `store.py` files older topic names under them.
 - **New ids are `<domain or persona>-<YYYYMMDD>-<slug>`**, examples `<date>-<project>-<slug>`.
   Write new documents with `set` and no `if_version`: if the id exists, the write fails and you
   pick another slug instead of overwriting someone's record.
@@ -100,7 +106,8 @@ mechanic, balance, copy, joke, script line, title, ...).
 
 1. Export: `ArtifactData` `query` with `out_dir` set to a scratch folder, for example
    `lessons` where `domain == ui` (limit 1000), or `personas`, `log`, `examples`. Files land in
-   `<dir>/<collection>/<id>.json`.
+   `<dir>/<collection>/<id>.json`. Where the tools are `db_query` and `db_get` instead, pass
+   `as_file: true`; it saves one text file, which `store.py lessons` takes in place of `<dir>`.
 2. `python3 -I store.py lessons <dir> --domain ui` prints the active lessons by topic.
    `persona <dir> <id>` prints a persona's file (role, what it looks for, its own learned
    preferences, log), including what's under ids merged into it. `misses <dir> --persona <id>` lists its misses.
@@ -108,7 +115,8 @@ mechanic, balance, copy, joke, script line, title, ...).
 ## Who reads what
 
 - **Any session building in a domain** reads that domain's active lessons first: UI before building
-  a screen (with `docs/DESIGN.md`), art before drawing, game design before proposing mechanics,
+  a screen (with `docs/DESIGN.md`), art before drawing, game design before proposing mechanics
+  or levels (with the `make-game` skill),
   UI (topic Wording) before labels, buttons and other UI text, humor before jokes or character lines,
   writing before about modals, descriptions and other longer text. The `TASTE.md` principles load at every start anyway.
 - **A persona** reads its own file, its domain's lessons, and the 5 to 8 closest examples at every

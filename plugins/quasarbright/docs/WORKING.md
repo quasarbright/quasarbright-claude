@@ -31,9 +31,8 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
   picks one against his past verdicts (the `persona` skill, "A review"). He sees it next to the
   current screen as an approval, or a pick if two real directions are close. Exact small asks skip
   this. Before building in an area, read its lessons from the taste store (`persona` skill).
-- **Games: mechanics first, flavor later.** Settle the mechanics (rules, progression, balance)
-  before adding story, personality and flavor. Those come in a later polish phase, once the
-  mechanics have stopped changing.
+- **Games: read the `make-game` skill first.** Mechanics come before art, story and flavor, with just
+  enough polish to not get in the way.
 
 - **Keep the issue in the loop.** When work starts on a project that has a GitHub issue, comment
   on the issue that it's in progress. Once it's published anywhere (Pages, a branch, the
