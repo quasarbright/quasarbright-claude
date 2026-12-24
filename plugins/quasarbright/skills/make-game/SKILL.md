@@ -38,6 +38,8 @@ project, not only games.
 
 - **Keep a list of tricks,** in Mike's names where they named them, with the level or situation that
   teaches each one. Add to it the day a trick turns up.
+- **Look for them on purpose too:** make a table of every piece against every piece and play each pair
+  in an empty room. An empty square is a pair nobody has tried.
 - **Look for tricks all the time:** in intended solutions, in playtesters' odd solutions, in bugs,
   and in things that happen by accident while playing and not solving anything. When Mike says "huh,
   that's interesting" about something in play, it's probably a trick.
@@ -63,9 +65,10 @@ project, not only games.
    out proves nothing.
 5. A search doesn't say whether a level is good. A level can pass every check and still be an old
    level plus a chore, or play itself. That takes the lessons and a playtest.
-6. The same check finds levels: change small rooms at random, keep the ones that pass, then simplify
+6. Once a level works, rebuild it clean from its one idea. Levels found by fiddling keep leftovers.
+7. The same check finds levels: change small rooms at random, keep the ones that pass, then simplify
    by hand.
-7. After changing a rule, run every level's stored solution and the searches again.
+8. After changing a rule, run every level's stored solution and the searches again.
 
 ## A gym or gallery
 
@@ -111,6 +114,8 @@ link. It lets Mike look over everything at once and lets you check a change ever
 - Browser automation adds seconds to every action, so don't change a time limit on its word alone. If
   anything in the game was faked for the test, say so.
 - When a player gets stuck, first ask what the level assumed they knew.
+- **Trust what testers struggled with, not the fix they suggest.** Find the cause first, and look for
+  a change to the layout or the rule before adding a hint. Don't tell the next tester what changed.
 
 ## Working examples to copy
 
