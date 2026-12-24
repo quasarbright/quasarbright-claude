@@ -12,6 +12,8 @@ holds proposals to them.
 Everything here applies to every game unless it says **puzzle games**. Set up each tool when the
 game first needs it. A one-evening toy may only need the ideas list and a playtest.
 
+A game that calls a language model while you play also needs the `llm-game` skill.
+
 **Two words Mike uses.** A *mechanic* is something you have to implement. A *trick* is a consequence
 of the mechanics that a player discovers.
 

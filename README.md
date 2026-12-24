@@ -15,6 +15,7 @@ plugins/quasarbright/
     explain/                           how I explain complicated things
     make-background/                   ?background variant of a visual project
     make-game/                         how to work on a game: tricks, levels, gyms, playtests
+    llm-game/                          extra rules for games that call a language model
     narrated-video/                    manim videos timed to a voiceover
     new-project/                       scaffold an on-brand web project
     project-ideas/                     brainstorming, with liked/rejected idea logs

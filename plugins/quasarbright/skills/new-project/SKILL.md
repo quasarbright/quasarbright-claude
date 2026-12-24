@@ -108,6 +108,7 @@ code actually does.
 
 ## 5. AI projects (OpenRouter)
 
+- For a game, read the `llm-game` skill too.
 - Put `<openrouter-key></openrouter-key>` in the project's settings modal, alongside a **per-project
   model selector** (model is per-project; the key is shared site-wide via localStorage).
 - Make LLM calls with the shared wrapper: `openrouterChat({ model, messages, onToken })` — it injects

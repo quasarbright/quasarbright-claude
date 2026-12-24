@@ -52,6 +52,7 @@ The meat is the **environment + the genes + the behavior**. Capability must **em
 - **No realtime LLM swarms** — LLMs are too slow for realtime NPCs (e.g. a live heist with agents walking around). Works for **async/turn-based** (tycoon, factory/business) or **1v1 / low-tempo** (persuasion, customer service).
 - Winners lean on **persuasion** (talk AIs into something, ideally absurd/funny) or **management depth** (build/optimize a system) or **exploiting hidden rules** (prompt injection).
 - He wants real gameplay depth — not idle "watch the slop" experiences.
+- Once one gets built, the `llm-game` skill has what the earlier ones taught us.
 
 ## How to run the brainstorm (the style that's working)
 
