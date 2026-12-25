@@ -116,6 +116,8 @@ link. It lets Mike look over everything at once and lets you check a change ever
 - **Pin the rules.** One tiny test per rule of the game, named with a plain sentence. Keep the rules
   apart from the drawing so these run in a second. A failing rule test means the rules changed: only
   edit it if Mike decided that. Break the code on purpose once to see each test fail.
+- **Graph new animations** with the `smooth-motion` skill before filming a clip of them. It catches choppy
+  timing, not bad poses.
 - **Measure balance** by playing headless with simple scripted players, then leave slack, since real
   people play less cleanly. Rerun it when a rule or the starting layout changes.
 - **For timing and dexterity,** script a clumsy player (early and late presses, uneven frame rates)

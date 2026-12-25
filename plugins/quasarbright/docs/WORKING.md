@@ -80,7 +80,7 @@ measured. A blank cell means it isn't done.
    range.
    Fill every row, tray and list that grows to its largest realistic count, and measure sibling
    edges in the browser (the UI lesson "Everything in a row is the same height").
-3. Look at mid-animation frames, not only rest states.
+3. Look at mid-animation frames too. Anything that moves gets the `smooth-motion` check.
 4. Screenshot new controls in their hover, active and disabled states, at every size in
    `ux-review`'s table (desktop, phone, iPhone Duo folded and unfolded both ways; on mobile, Chrome's
    shorter size first, then Safari's, since he uses Chrome), and on a wide screen when layout changed. Send each screenshot or mock as its own full-resolution

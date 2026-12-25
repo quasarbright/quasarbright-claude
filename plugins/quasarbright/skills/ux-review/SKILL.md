@@ -61,7 +61,8 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > check runs at Chrome's size first and Safari's second: Chrome's tab strip and toolbars leave
 > less height. Use an iOS Chrome user agent (it contains `CriOS`) for the Chrome runs. Screenshot every
 > state you reach, and capture frames over time for anything that moves (mid-drag, mid-animation,
-> zoom). Look at every screenshot.
+> zoom). Look at every screenshot. If a movement looks choppy or jumps, graph it with
+> `<plugin skills>/smooth-motion/SKILL.md`.
 >
 > | Name | Chrome (test first) | Safari (second) | Notes |
 > |---|---|---|---|
