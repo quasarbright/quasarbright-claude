@@ -19,6 +19,7 @@ doesn't need it yet. A game with sounds needs the sound board, and one with seve
 or effects needs the gym.
 
 A game that calls a language model while you play also needs the `llm-game` skill.
+A game with guards or anyone to hide from also needs `stealth.md`, next to this file.
 
 **Two words Mike uses.** A *mechanic* is something you have to implement. A *trick* is a consequence
 of the mechanics that a player discovers.
