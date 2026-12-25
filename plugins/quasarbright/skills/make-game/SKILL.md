@@ -138,7 +138,7 @@ copy", lists common ones.
 
 ## Playtests
 
-- After a meaningful change, run the blind playtester (Darby; `../../docs/WORKING.md`, "Before you
+- After a meaningful change, or once per batch in a project, run the blind playtester (Darby; `../../docs/WORKING.md`, "Before you
   show it"). Ask for difficulty and fun out of 5, what they tried first, and where they got stuck
   or bored.
 - Say plainly that it was an AI playtester. Real players beat it: when Mike or someone they watched

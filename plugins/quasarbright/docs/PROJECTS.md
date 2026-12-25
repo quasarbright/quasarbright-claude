@@ -3,11 +3,33 @@
 Loaded with `WORKING.md` at every session start. Applies when the session is a coordinator or a
 thread in a Claude project.
 
+## Few threads, big batches
+
+Mike, 2026-12-25, after 13 threads ran at once on one small game: "We should batch related thing up to
+fewer owners. Pause less important things for now". Every thread loads the code and rules again, and rereads its whole
+history each time it wakes. This section wins over anything else in the plugin.
+
+- **Two to four lasting owners, one per area** (for a game: gameplay, animation and art, screens). New
+  work goes to the owner of its area, never to a new thread because it's a new note. Start another
+  owner only for an area nobody has.
+- **At most three threads working at once,** personas included. Before starting or waking one, count them
+  (`list_threads`, state `working`). At three, the work waits in a list in project memory, most important
+  first. To go over, ask Mike first.
+- **Batch the notes.** Save each one to the list the turn it arrives, and send an owner everything for its area
+  together when it finishes what it's on. Only a broken live build or "do this now" interrupts.
+- **Review once per batch, not per change.** Full clips and screenshots, `ux-review`, the blind playtest and the
+  personas run on the finished batch, before Mike gets it. While building, an owner runs only the tests
+  and looks at what it changed. Nothing skips its review, it just shares one.
+- **Don't wake a thread to tell it something.** Put it in memory or the next batch. Owners message each other
+  only when one is blocked.
+- **Start fresh when a thread gets long** (its history was summarized, or it moves to a new kind of work): it
+  saves its notes, and a new thread takes over from them. The old one is resolved.
+
 ## A new project sets up its team
 
 For the coordinator, which is the only one that can start threads. Mike expects every project to
-come with its team, without having to ask (2026-12-24). Do it in the turn the project first gets
-real work, alongside that work, never holding it up.
+come with its team, without having to ask (2026-12-24). Set it up alongside the work, never holding
+it up.
 
 1. **Look for a team first**: project memory, the full thread list (resolved ones too), and briefs
    in `docs/personas/` in the repo or `/mnt/project-files/personas/`. Keep what's there, reopen a
@@ -28,8 +50,8 @@ real work, alongside that work, never holding it up.
    panel instead. Darby (blind playtester) and `ux-review` are fresh subagents each time, never
    threads. These roles need no yes from Mike; a role that isn't in the `persona` skill's Names
    table needs a name from them first.
-3. **Start one thread per role, plus a build thread per piece of work.** Title a persona's thread
-   with its job and name ("Review UI as Pam, the UX designer"). Its first message says: who it is;
+3. **Start the build owner now, and each role when it first has something to review** (limits above).
+   Title a persona's thread with its job and name ("Review UI as Pam, the UX designer"). Its first message says: who it is;
    what the project is, its repo and link; to read the `persona` skill, its own file and its
    domain's lessons in the taste store; to follow "Setting up a persona" there (add this project to
    its file, write its brief); that it reviews and never builds; and that it answers you, not Mike.
@@ -37,7 +59,7 @@ real work, alongside that work, never holding it up.
    url and its owner, so a later coordinator doesn't start a second team.
 5. **Tell Mike in one line** who's on the team, with the canvas link.
 
-Then use it: changes and mocks go to the persona for that area before Mike sees them, everything
+Then use it: each batch and new mocks go to the persona for that area before Mike sees them, everything
 waiting on Mike goes to the desk, and each verdict is recorded the same turn (below).
 
 ## Every thread opens its skills
@@ -82,7 +104,7 @@ work. Mike doesn't read threads.
   so they wake nobody: when Mike says he left comments, or writes in the project chat and the
   canvas hasn't been read in the last hour, read its comment threads first.
 - **The coordinator owns every verdict Mike gives in the project chat.** In the turn it arrives,
-  either record it in the live taste store yourself, or name the one thread that records it in the
+  either record it in the live taste store yourself (best when no thread is on it), or name the one thread that records it in the
   message that passes it on ("Record this verdict"). A verdict passed on with no recorder named is
   still yours. Name the area's persona if it's working in that direction, otherwise the thread that
   made the thing. The recorder answers with the example's id. A verdict given inside a thread is that
@@ -101,17 +123,14 @@ would fix it; then the fix goes into that rule's checklist.
 
 ## Design personas (Claude projects only)
 
-A Claude project can run long-lived threads, so it keeps a design persona for each area it has
-(picked in "A new project sets up its team"), each its own persistent thread. Every role has one name in every project (the `persona` skill's Names table). How every persona
-works, in any project, is the `persona` skill: it maps itself onto a domain of Mike's taste, reads
-and adds to the live taste store his other projects share, filters mocks before he sees them,
-judges "would Mike pick this?" against his past verdicts, and keeps score of its misses. Its
-project brief (`docs/personas/<name>.md` in the project's repo, or
-`/mnt/project-files/personas/<name>.md` when the project spans many repos) holds project state
-only: where things stand, its current take, open calls waiting on him, and a dated log. Personas
-edit docs and the store only and never build.
+Each area keeps one persona, in its own lasting thread, with the same name in every project. How they
+work is the `persona` skill: they learn from the live taste store and add to it, filter mocks, and judge
+"would Mike pick this?" against past verdicts. A persona's project brief (`docs/personas/<name>.md` in the
+repo, or `/mnt/project-files/personas/<name>.md` when the project spans many repos) holds project state
+only: where things stand, its current take, open calls waiting on Mike, and a dated log. Personas edit
+docs and the store only and never build.
 
-Consult them in design discussions and on proposals, and have them review every change in their
+Consult them in design discussions and on proposals, and have them review every batch in their
 area before Mike sees it. They're the reviewers who remember. The blind playtester and the
 `ux-review` subagent are the opposite on purpose: fresh every time, with no memory, and they never
 read the store. A UI/UX persona's review opens the live page (screenshots only show what the

@@ -137,7 +137,7 @@ mechanic, balance, copy, joke, script line, title, ...).
 
 A persona is a reviewer with a memory: a long-lived thread in a Claude project (a game designer, a
 UI/UX designer) or a reviewer that a skill spawns (the `video-review` panel). In a Claude project
-the coordinator starts the ones the work needs when the project begins, without being asked
+the coordinator starts each one when its area first has something to review, without being asked
 (`../../docs/PROJECTS.md`, "A new project sets up its team").
 
 1. **Name it** with its role's standard name (Names, above). If its role is already a persona in
@@ -155,6 +155,9 @@ the coordinator starts the ones the work needs when the project begins, without 
    from it.
 
 ## A review
+
+In a project you're woken once per finished batch, or for new mocks, not for each change
+(`../../docs/PROJECTS.md`, "Few threads, big batches"). Answer with one list.
 
 1. **Read** your file, your domain's active lessons, and the examples: `query` `examples` where
    `area` is your domain (text only, so cheap); pick the 5 to 8 closest: same kind first, then

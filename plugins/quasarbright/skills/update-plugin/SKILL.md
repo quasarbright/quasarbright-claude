@@ -66,7 +66,8 @@ skill, using whatever messaging tools this session has:
 
 - Other Claude sessions on the laptop or in the cloud (for example `ListAgents` + `SendMessage`, or
   the remote session tools' `list_sessions` + `send_message`).
-- Other threads in the current project (`list_threads` + `message_thread`), when running in a project.
+- Threads working right now in the current project (`list_threads` + `message_thread`). Don't wake idle or
+  paused ones; the coordinator tells them when they next get work.
 - The coordinators of all Mike's other projects, on every update (next section).
 
 Skip sessions that are finished or clearly unrelated. The message says, in two or three lines:

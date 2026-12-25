@@ -11,7 +11,8 @@ remember which states you tested, and you rebuild the list of siblings from memo
 without that context finds what he would.
 
 Run this after your own "Before you show it" checks in the plugin's `docs/WORKING.md` (`../../docs/WORKING.md` relative to this skill's folder) and before you send
-him screenshots. You stay in charge: the subagent reports, and you decide what to fix.
+him screenshots. In a Claude project, run it once on each finished batch, not on every change in it
+(`../../docs/PROJECTS.md`, "Few threads, big batches"). You stay in charge: the subagent reports, and you decide what to fix.
 
 ## 1. Gather the brief
 
@@ -237,7 +238,7 @@ is a general rule rather than a one-off becomes a UI lesson in the taste store (
 ## With a UI/UX persona
 
 In a Claude project that keeps a UI/UX persona (see "Design personas" in `PROJECTS.md`), send it the
-change, the live URL and the screenshots after this review, before Mike sees them. The persona
+finished batch, the live URL and the screenshots after this review, before Mike sees them. The persona
 opens the live page and does the read, contrast, controls and default-view passes itself, so a miss here gets a second chance with someone who remembers
 the project's rules. It also compares the change with the closest screenshots of Mike's past
 verdicts (the `persona` skill, "A review") and says whether he'd pick it.
