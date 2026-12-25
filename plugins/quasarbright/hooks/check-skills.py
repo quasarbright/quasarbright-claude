@@ -70,7 +70,7 @@ def check_post(call):
     if any(str(o.get('ref', '')).lower().split('?')[0].endswith(('.html', '.htm'))
            for o in outputs if isinstance(o, dict) and o.get('kind') == 'file'):
         return ("Don't send Mike an HTML file. Mike plays builds as a GitHub Pages link: use "
-                'quasarbright:deploy, and ask for the go-ahead first if this project is not on Pages yet.')
+                'quasarbright:deploy to put it there, then send the link.')
     return None
 
 

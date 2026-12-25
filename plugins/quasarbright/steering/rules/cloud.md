@@ -10,7 +10,7 @@ cloud is the default (`cloud-first.md`, next to this file).
   screenshot or mock into `/mnt/project-files/<project>/` and attach it to `post_message` with
   `attached_outputs`, one PNG per file. In a project, keep demos short: he may be reading them
   through the coordinator in the project chat. A build to play is a GitHub Pages link, never an HTML
-  file (the `deploy` skill, "When to ask").
+  file (the `deploy` skill).
 - **Local server.** Start it with the Bash tool's `run_in_background` (`python3 -m http.server
   <port>` from the served root). The detached `nohup … &` form in `new-project` is refused here,
   and `open` doesn't exist. `cutwist/.claude/serve.py` only exists if cutwist is attached.
@@ -26,6 +26,5 @@ cloud is the default (`cloud-first.md`, next to this file).
   standalone repo needs Mike to create it first. Pushes may be limited to the session's `claude/…`
   branch: if a push to `master` is refused, push the branch and tell Mike.
 - **Pushing `sketches` deploys it.** Its `master` is what Pages serves, so pushing there is a
-  deploy: follow the `deploy` skill. Ask before the first push of a new
-  sketch to `master`. After pushing, wait until the live URL serves the new files before saying
+  deploy: follow the `deploy` skill. After pushing, wait until the live URL serves the new files before saying
   it's live (push policy, "A push that deploys isn't done until it's live").
