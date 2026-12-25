@@ -98,10 +98,10 @@ measured. A blank cell means it isn't done.
    away.
 8. **Blind playtest** after a meaningful gameplay change (a game or anything played). Spawn a fresh
    subagent, Darby, in the background with a time limit (about 10 minutes). Give Mike a playable
-   link early, without waiting for it, and stop it when feedback makes its build out of date. Darby
+   link early, and stop it when feedback makes its build out of date. Darby
    gets only the URL and what a new player would know: no docs, repo, reasoning of yours or past
    playtests. It plays a real run through the visible controls and reports where it got confused,
-   stuck, bored, or did something you didn't expect. It's a new one every time, so it stays blind.
+   stuck or bored, or did the unexpected. Use a new one every time.
    Fix what it finds like the review below. If the game calls a model the session can't reach, use
    the project's model bridge (`cloud-first.md`, step 3), or Mike's Mac when it's online; never fake it.
 9. Run the `ux-review` skill. A fresh subagent, without your reasoning, plays with it in a
