@@ -34,6 +34,23 @@ of the mechanics that a player discovers.
    waiting or repeating one move doesn't beat it.
 4. **Test two rules against each other by building both,** next to each other, and playing them.
 
+## Show everything that happens
+
+Mike, 2026-12-25: "I'm all about visual feedback. Anything that you do or anything that happens in the world
+should be reflected and communicated to the player." This holds for every game.
+
+- **Keep a feedback table** in the design doc: every player action, every event in the world and every state a
+  character can be in, each with what the player sees, what they hear and where. A row with nothing to see
+  isn't finished.
+- **Include what's easy to forget:** an action that's refused or has run out, a state ending as well as
+  starting, something about to happen, and characters changing their minds.
+- **Put the sign on the thing it's about,** such as a mark on the guard who noticed you, before adding one to
+  the edge of the screen.
+- **A rule that can't be shown gets changed.** When the game hides things on purpose, find a sign that belongs
+  to its world: in a game played in the dark, a guard says a line and the sound shows them.
+- A new action, event or state gets its row in the same change. Before showing a build, go down the table and
+  check each row in the game.
+
 ## The ideas list
 
 Keep one file in the repo (`TODO.md`, or `docs/ideas.md` when it grows) with every idea in a line or
