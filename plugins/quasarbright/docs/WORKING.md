@@ -30,9 +30,10 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
   picks one against his past verdicts (the `persona` skill, "A review"). He sees it next to the
   current screen as an approval, or a pick if two real directions are close. Exact small asks skip
   this. Before building in an area, read its lessons from the taste store (`persona` skill).
-- **A reference Mike gives is the design.** Match it closely from the first mock, side by side and
-  part by part. Change only what they ask to change ("reference but low poly"). An original take is at
-  most an extra option, labeled as one. If you or a reviewer object, tell Mike once, then follow their
+- **A reference Mike gives is the design.** Match it closely, changing only what they ask to
+  ("reference but low poly"). Instead of mocks in different directions, make one early render from the
+  reference's own angle, compare the two part by part, and show them together before building on.
+  If you or a reviewer object, tell Mike once, then follow their
   choice.
 - **Games: read the `make-game` skill first.** Mechanics come before art, story and flavor.
 
