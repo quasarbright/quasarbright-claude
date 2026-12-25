@@ -104,6 +104,12 @@ link. It lets Mike look over everything at once and lets you check a change ever
 - A new device, state, effect or sound gets its scene in the same change.
 - A check opens every scene, and fails when something in the game has none.
 
+## Settings and controls
+
+Name them with the standard terms players know ("Aim Sensitivity", "Aim Assist", "Field of View"), never a
+description of your own ("Aiming speed"). Look up what well-known games call it first; `docs/DESIGN.md`, "UI
+copy", lists common ones.
+
 ## Sound
 
 - A **sound board** page plays every sound the game makes, from the game's own sound code, next to

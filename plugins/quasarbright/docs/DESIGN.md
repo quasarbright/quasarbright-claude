@@ -108,6 +108,23 @@ in different places."
 - Labels, buttons, hints and toasts use standard, short, neutral app and game wording: "Enter your
   name", "Start Game", "Main Menu", "Ready". Never chatty or explanatory ("What should people call
   you?", "Back to the start"). Buttons are Title Case. Hints are one short sentence or none.
+- **Never invent a name for something that already has one.** Settings, controls and modes use the
+  standard term: "Aim Sensitivity", not "Aiming speed" (Mike, 2026-12-25: "Use standard terminology").
+  Before writing a label, look up what two or three well-known games or apps call it (search their settings
+  or help pages) and use that. A made-up name is only for a thing no other game or app has. Names to
+  reach for first:
+
+  | for | use |
+  |---|---|
+  | how far the view turns | Mouse Sensitivity, Aim Sensitivity, Look Sensitivity |
+  | flipping up and down | Invert Look, Invert Y-Axis |
+  | help with aiming | Aim Assist |
+  | changing keys | Controls, Key Bindings, Reset to Defaults |
+  | view width | Field of View |
+  | sound | Master Volume, Music Volume, Sound Effects Volume, Mute |
+  | picture | Graphics Quality, Resolution, Fullscreen, Brightness, Motion Blur, VSync |
+  | comfort | Reduce Motion, Screen Shake, Subtitles, Color Blind Mode |
+  | menus | Resume, Restart, Settings, Main Menu, Play Again, Quit |
 - Details and examples are in the taste store's ui lessons, topic Wording (the `persona` skill).
 
 ### Attribution footer  *(the constant)*

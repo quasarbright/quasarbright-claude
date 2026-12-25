@@ -125,6 +125,9 @@ this plugin's `docs/` and `skills/` folders (`../../docs` and `..` from this ski
 > what you think it does from its label alone, including the unit and whether the number is
 > absolute or relative to something ("1 (screen size)" leaves open whether that's a ratio or a
 > size). Then use it. If your guess was wrong or you couldn't make one, the label is a finding.
+> Then list every setting, control and button label beside the standard term well-known games and
+> apps use for that same thing ("Aiming speed" → "Aim Sensitivity"; `<plugin docs>/DESIGN.md`, "UI
+> copy", has common ones; look up the rest). Every made-up name for a thing with a standard one is a finding.
 > Drag every slider from end to end and list the values where the result's structure changes: a
 > 1:1 ratio, two things the same size, 0, a named shape or lens. Each one should snap, and its
 > readout should name it. A missing snap is a finding. A control that does nothing in the current
