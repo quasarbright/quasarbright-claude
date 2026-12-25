@@ -97,12 +97,13 @@ measured. A blank cell means it isn't done.
    Reproduce his exact scene before claiming a visual fix. If you can't, ask for his settings right
    away.
 8. **Blind playtest** after a meaningful gameplay change (a game or anything played). Spawn a fresh
-   subagent, Darby, that gets only the URL and what a new player would know: no docs, no repo, no
-   reasoning of yours, no memory of past playtests. It plays a real run through the visible controls and
-   reports where it got confused, stuck, bored, or did something you didn't expect. It's a step in
-   testing, not a persona: a new one every time, so it stays blind. Fix what it finds the same way
-   as the review below. If the game calls a model the session can't reach, use the project's
-   model bridge (`cloud-first.md`, step 3), or Mike's Mac when it's online; never fake it.
+   subagent, Darby, in the background with a time limit (about 10 minutes). Give Mike a playable
+   link early, without waiting for it, and stop it when feedback makes its build out of date. Darby
+   gets only the URL and what a new player would know: no docs, repo, reasoning of yours or past
+   playtests. It plays a real run through the visible controls and reports where it got confused,
+   stuck, bored, or did something you didn't expect. It's a new one every time, so it stays blind.
+   Fix what it finds like the review below. If the game calls a model the session can't reach, use
+   the project's model bridge (`cloud-first.md`, step 3), or Mike's Mac when it's online; never fake it.
 9. Run the `ux-review` skill. A fresh subagent, without your reasoning, plays with it in a
    browser, judges it against `TASTE.md` and the UI lessons, and compares it with sibling
    variants and projects. Sort its findings into fix, drop or ask him (its step 3). If the
