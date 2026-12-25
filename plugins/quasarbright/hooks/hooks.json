@@ -44,6 +44,16 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*__post_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/check-review.py\"",
+            "timeout": 15
+          }
+        ]
       }
     ]
   }
