@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Deploy one of Mike's (quasarbright) web projects to GitHub Pages. Proposes favicon candidates if the page has none. Handles both a sketch inside the sketches monorepo (commit + push) and a standalone project (create repo, push, enable Pages, watch the build). Separate from the portfolio. Use when Mike wants to deploy/ship a project to Pages.
+description: Deploy one of Mike's (quasarbright) web projects to GitHub Pages. Covers favicon candidates, which never hold up a deploy. Handles both a sketch inside the sketches monorepo (commit + push) and a standalone project (create repo, push, enable Pages, watch the build). Separate from the portfolio. Use before any push that goes live, when a project first has something to play, and when Mike wants to deploy or ship.
 ---
 
 # Deploy to GitHub Pages
@@ -26,7 +26,8 @@ Mike's yes, so ask for that early. Listing something on the portfolio is separat
 
 If the page has no `<link rel="icon">` (or only a template default, like CRA's React atom or
 `vite.svg`), propose favicon candidates, the way `/publish-to-portfolio` proposes screenshots. **They
-don't hold up the deploy:** put it live and send the candidates after.
+don't hold up the deploy:** put it live, and send the candidates once
+the look has settled.
 1. **Look at recent ones.** Find favicons in recently changed projects
    (`grep -l 'rel="icon"' -r --include=index.html ~/GitHub`, newest first by git log) and look at
    them, blown up and at 16px. Cutwist's is the project's own object drawn in its own look, on a

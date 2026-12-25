@@ -1,21 +1,24 @@
 ---
 name: new-project
-description: Scaffold a new on-brand web project for Mike (quasarbright) — wires the shared cohesion lib (footer, control panels, OpenRouter runtime), the dark theme, and a distinctive per-project identity via the frontend-design skill. Use whenever Mike wants to start building a new web project/sketch/tool. Does NOT deploy or publish (separate skills).
+description: Scaffold a new on-brand web project for Mike (quasarbright) — wires the shared cohesion lib (footer, control panels, OpenRouter runtime), the dark theme, and a distinctive per-project identity via the frontend-design skill. Builds straight away when the ask is clear, and by default puts it on GitHub Pages for him to play. Use whenever Mike wants to start building a new web project/sketch/tool. Does NOT add it to the portfolio (separate skill).
 ---
 
 # New project scaffold
 
 Start a new web project the right way so Mike never has to re-explain the conventions. Read
-the plugin's `docs/DESIGN.md` (`../../docs/DESIGN.md` relative to this skill's folder) first. The output of this skill is a working, on-brand starting point — not a
-finished project, and never deployed/published here.
+the plugin's `docs/DESIGN.md` (`../../docs/DESIGN.md` relative to this skill's folder) first. When the ask is clear, go
+straight through: scaffold it, build what he asked for, and give him a GitHub Pages link to play.
+The portfolio is separate and never part of this skill.
 
-## 1. Decide the lane (ask if unclear)
+## 1. Decide the lane
 
 - Every project gets its **own visual identity** — there's no "throwaway" tier that skips this.
   Single `index.html`, living either in the `sketches` monorepo (`~/GitHub/sketches/<slug>/index.html`)
   or its own repo `~/GitHub/<slug>/`. Default to `sketches/`; use its **own repo** only when the
   project needs more than raw vanilla HTML+JS+CSS — a framework (React, etc.), a build step, a
-  package.json, anything that isn't a static page opened directly. Ask Mike if unsure.
+  package.json, anything that isn't a static page opened directly. If it could go either way, use
+  `sketches/` and say so; it can move later. A new public repo needs Mike's yes, and a cloud session
+  can't create one, so ask for it in one line early and keep building while you wait.
 - Also determine: **is it an AI project?** (uses OpenRouter / an LLM) → wire the shared key runtime.
 - Also determine: **is it a fullscreen canvas sim?** → use the fullscreen kit (floating panel, control
   bar, readout, footer overlay) vs. a normal centered tool page.
@@ -36,11 +39,18 @@ that's a thesis). Then apply it by **overriding CSS tokens on `:root`**
 `--font-ui --font-mono --font-display`) plus loading the chosen webfonts. The shared components
 follow the tokens automatically (see `sketches/sandpile/` for a worked example).
 
-## 3.5. Present the plan before building
+## 3.5. Say the plan, then build
 
-Before writing any code, post a short design outline and wait for a go-ahead — don't build straight
-from the frontend-design skill's internal plan. Do this every time, for every project, regardless of
-size. Keep it tight (a paragraph or two, not the skill's full brainstorm):
+When the ask is clear, don't wait for a go-ahead, even for a brand-new project. Post a short
+outline (a few sentences from the list below) that says you're building it now, and start in the
+same turn. He can redirect while you work. Pick the name, slug and lane yourself and include them.
+
+Wait for his answer only when the idea is big or ambiguous, meaning a wrong guess would throw away a
+lot of work or change what the thing is (`../../docs/WORKING.md`, "Check alignment when it matters").
+Then restate your understanding or show a few options with a recommendation, and say that you're
+waiting. A small open detail isn't a reason to wait: choose, say what you chose, and go on.
+
+What the outline can cover:
 
 - **Concept** — one line: what the thing is, and if there's a dual reading or hook, what makes it
   distinctive.
@@ -51,12 +61,10 @@ size. Keep it tight (a paragraph or two, not the skill's full brainstorm):
   display serif against a plain utility sans reads as "wild thing, calmly instrumented").
 - **Signature motif** — the one memorable element and *why* it's grounded in the subject, not
   decoration bolted on.
-- **Where** — path, and lane/slug if still open. Optionally, one or more existing projects it takes
+- **Where** — the lane, slug and the Pages link it will have. Optionally, one or more existing projects it takes
   structural or visual inspiration from (not required, but call it out when it's following one
   closely, e.g. "follows sandpile's GPU ping-pong structure and token-override approach") — naming
   several is fine if different aspects come from different places.
-
-This doubles as the moment to confirm naming/slug/lane if still open.
 
 ## 4. Scaffold (starter template)
 
@@ -116,13 +124,33 @@ code actually does.
   `window.cohesion`.
 - `?api-key=…` auto-populates and self-strips (handled by the lib on load) — for pre-keyed friend links.
 
-## 6. Serve & open when ready
+## 6. Put it on GitHub Pages for Mike to play
 
-In a cloud session, serve with the Bash tool's `run_in_background` and show Mike screenshots
-instead of opening anything (see the plugin's `steering/rules/cloud.md`).
+This is the default for every new project, and his standing go-ahead for a new sketch's first push
+(Mike, 2026-12-25). Skip it only
+when he says not to, or when the push policy (`../../steering/push-policy.md`) says that project
+needs his approval first.
 
-The first time the scaffold is in a state Mike should look at, start a local server and open it for
-him rather than asking him to open it or trying to self-verify with browser automation:
+- **Sketch (most projects):** pushing `sketches` master deploys it, and pushing there is free. Commit
+  only your own folder and push as you go, work in progress included, starting with the first version
+  that loads. It's live at `https://quasarbright.github.io/sketches/<slug>/`.
+- **Own repo:** once he has said yes to the repo, set it up with `/deploy`, Case B. If it has a build
+  step, Pages has to serve the built output, not the source.
+- **Don't hold the push for a favicon pick.** Set `theme-color`, push, and show the favicon candidates
+  from `/deploy` later, once the look has settled.
+- **Before you send him the link,** run `../../docs/WORKING.md`'s "Before you show it" and check that
+  the live URL serves your version (`/deploy`, "After deploy"). Pushing early is fine; telling him
+  to play it means it's ready.
+- **Send the Pages link itself,** never a raw githack link or a localhost address, with a line on what
+  to try first.
+- If this session can't push to master, push its branch and say so right away, so someone who can
+  push it gets it live.
+
+## 6.5. Local server, for testing
+
+Use a local server for your own checks while building. In a cloud session, start it with the Bash
+tool's `run_in_background` (see `../../steering/rules/cloud.md`). On the laptop, use the commands
+below, and `open` the page for him only when he wants to play it locally.
 
 For a **sketch in the monorepo** (imports `../shared/cohesion.*` by relative path), the server
 root must be `sketches/` itself, not the sketch's own directory — otherwise `../shared/...`
@@ -160,12 +188,11 @@ crashes a new page against an old module).
   automation both misbehave against `file://` URLs.
 - Browser automation (`mcp__claude-in-chrome__*`) is unreliable for verifying canvas/animation/timing
   behavior — tool round-trips introduce multi-second gaps that make it look like animations are
-  broken when they aren't (screenshots land at unpredictable points in a loop). Prefer serving +
-  opening for Mike to eyeball over trying to screenshot-verify a visual/timing-sensitive feature
-  yourself. Static layout/DOM checks are fine to verify with browser tools; live animation behavior
-  is not.
+  broken when they aren't (screenshots land at unpredictable points in a loop). Check motion
+  with headless Playwright instead, stepping the page's clock and looking at the frames. Static
+  layout/DOM checks are fine with browser tools.
 
-**Once that server is running for a project, leave it running.** Mike keeps using the same tab —
+**Once he's using a local server for a project, leave it running.** Mike keeps using the same tab —
 don't kill the server, start a second one on a different port, or re-run `open` after subsequent
 edits. Static assets (HTML/CSS/JS) just need a page refresh, which is his to do. Only touch the
 server again if it's actually died (check with `lsof -nP -iTCP:<port> -sTCP:LISTEN` before
@@ -175,7 +202,7 @@ assuming) or he asks you to restart it — and then restart it with the same det
 - **No p5js.** Always include `<mike-footer>`. Dark theme by default.
 - **Namespace your CSS classes** — don't reuse cohesion's reserved names (e.g. use `.plate-readout`,
   not `.readout`) or you'll inherit its styles.
-- Do not deploy or add to the portfolio here — that's `/deploy` and `/publish-to-portfolio`.
+- Do not add it to the portfolio here. That's `/publish-to-portfolio`, when Mike asks.
 - **Copy presented as Mike's speaks as him:** about modals, start screens, pitches, README text.
   Write "my" and "I" ("my 2048 AI from 2020"), never "Mike's" or "Mike wrote". The footer is the
   only place his name appears.

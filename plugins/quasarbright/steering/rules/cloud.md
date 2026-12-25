@@ -21,7 +21,7 @@ cloud is the default (`cloud-first.md`, next to this file).
   doesn't work headless, so give pages a drag-to-look fallback and test with that. Tell any
   reviewer or playtest subagent all of this in its brief.
 - **Skills that aren't installed.** `frontend-design` isn't available. Design the identity
-  yourself, following `new-project`'s "Present the plan before building" outline.
+  yourself, following `new-project`'s "Say the plan, then build" outline.
 - **GitHub.** Use the GitHub MCP tools; `gh` is only for search. You can't create repos, so a new
   standalone repo needs Mike to create it first. Pushes may be limited to the session's `claude/…`
   branch: if a push to `master` is refused, push the branch and tell Mike.

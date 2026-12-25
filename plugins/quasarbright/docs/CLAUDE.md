@@ -38,11 +38,12 @@ are the low-level rules from his past corrections. The reviewer checks against t
 Mike drives creativity/direction; automate the boring bookends. Skills:
 - `/project-ideas` — brainstorm + log taste (self-improving). Front of the pipeline.
 - (issue creation lives in that skill) — `gh issue create` for ideas he commits to.
-- `/new-project` — scaffold a project on-brand (footer, shared lib, dark theme; key component if AI).
+- `/new-project` — build a new project on-brand (footer, shared lib, dark theme; key component if AI) and
+  put it on Pages to play, usually in `sketches`.
 - build — normal session; on-brand by default thanks to `DESIGN.md`.
 - `/ux-review` — before every demo of visible work, a fresh subagent plays with it and checks it
   against `TASTE.md`, the UI lessons and its siblings; you fix what it finds.
-- `/deploy` — deploy a project **to GitHub Pages** (separate from portfolio; he may deploy to Pages without listing it on the portfolio).
+- `/deploy` — the Pages steps: favicon, repo and Pages setup, checking it's live (separate from the portfolio).
 - `/publish-to-portfolio` — draft the `projects.yaml` entry, propose screenshot candidates modeled on
   his recent ones (he picks one, or takes his own), show him the entry plus a screenshot of its card
   on the portfolio, iterate until he approves, then commit and push. Pushing the portfolio's `master`
