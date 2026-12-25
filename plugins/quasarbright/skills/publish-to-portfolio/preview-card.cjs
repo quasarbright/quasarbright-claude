@@ -5,6 +5,7 @@
 //
 // Writes <out-dir>/<id>-card.png (the card alone), <id>-context.png (the card among its
 // neighbors on desktop) and <id>-mobile.png (a full phone screen with the card in the middle).
+// A featured entry shown in the Featured strip also gets <id>-featured.png (that strip on desktop).
 // Nothing is deployed.
 
 const { execFileSync } = require('child_process');
@@ -93,6 +94,16 @@ function serve(root) {
     await page.waitForTimeout(400); // thumbnails fade in
     // Pause hover effects and the cursor so the card is at rest.
     await page.mouse.move(0, 0);
+    if (files.featured) {
+      const strip = page.locator(`img[src*="${id}."]`).first();
+      if (await page.locator(`img[src*="${id}."]`).count() > 1) {
+        await strip.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 110));
+        await page.waitForTimeout(400);
+        await page.screenshot({ path: path.join(outDir, files.featured) });
+        await card.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+        await page.waitForTimeout(400);
+      }
+    }
     if (files.screen) await page.screenshot({ path: path.join(outDir, files.screen) });
     if (files.card) await card.screenshot({ path: path.join(outDir, files.card) });
     if (files.context) {
@@ -108,14 +119,14 @@ function serve(root) {
     await page.close();
   }
 
-  await shoot({ width: 1440, height: 1000 }, { card: `${id}-card.png`, context: `${id}-context.png` });
+  await shoot({ width: 1440, height: 1000 }, { card: `${id}-card.png`, context: `${id}-context.png`, featured: `${id}-featured.png` });
   // A whole phone screen with the card in the middle, as it looks scrolling the page on a phone.
   await shoot({ width: 390, height: 844 }, { screen: `${id}-mobile.png` }, true);
 
   await browser.close();
   server.close();
   fs.rmSync(site, { recursive: true, force: true });
-  for (const f of [`${id}-card.png`, `${id}-context.png`, `${id}-mobile.png`]) console.log(path.join(outDir, f));
+  for (const f of [`${id}-card.png`, `${id}-context.png`, `${id}-mobile.png`, `${id}-featured.png`]) if (fs.existsSync(path.join(outDir, f))) console.log(path.join(outDir, f));
 })().catch((e) => {
   console.error(e.message);
   process.exit(1);

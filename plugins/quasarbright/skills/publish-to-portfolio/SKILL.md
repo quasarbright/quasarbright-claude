@@ -83,6 +83,11 @@ phone screen, emulated iPhone width with touch, scrolled so the card is in the m
 grid drops the date and tags and clamps the description to two lines). Look at them first: check the description isn't cut off badly and the thumbnail crops well
 in the card's frame.
 
+A featured entry can also land in the Featured strip, whose first slot is big and nearly square, and
+tall and narrow on small landscape screens. The script writes `<id>-featured.png` for it: look at it
+and send it too. Every slot crops to fill, so a picture with words near its left or right edge needs
+a roughly square version with the content inside the middle three quarters of its height.
+
 Send `<id>-context.png` and `<id>-mobile.png` with `SendUserFile` (`display: "render"`), then the
 entry as it sits in `projects.yaml` (a yaml block), plus any `dynamicBackgrounds` change. Say he
 can change any field, pick another screenshot, or have it featured. Ask for approval with
