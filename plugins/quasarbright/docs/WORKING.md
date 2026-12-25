@@ -21,8 +21,8 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
   contract cost something, he took "strikes" and turned it into reputation (Clanker Tycoon decision
   78). Write down his reshaped version, not the option as you wrote it.
 - **His rules are his current view, not law.** When one of his standing rules blocks what he's
-  asking for, name the rule and let him choose. He reversed "no factory building" himself once the
-  game needed it (Clanker Tycoon decision 85).
+  asking for, name the rule and let him choose. He has reversed one himself (Clanker Tycoon
+  decision 85).
 - **Brainstorm means options, then wait.** "Why does X happen?" and "anything missing?" get an
   explanation and suggestions, not edits.
 - **Visual work starts as mocks a judge filters.** Before building a new screen, art or a restyle,
@@ -32,9 +32,8 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
   this. Before building in an area, read its lessons from the taste store (`persona` skill).
 - **A reference Mike gives is the design.** Match it closely, changing only what they ask to
   ("reference but low poly"). Instead of mocks in different directions, make one early render from the
-  reference's own angle, compare the two part by part, and show them together before building on.
-  If you or a reviewer object, tell Mike once, then follow their
-  choice.
+  reference's angle, compare part by part, and show both before building on. If you or a reviewer
+  object, tell Mike once, then follow their choice.
 - **Games: read the `make-game` skill first.** Mechanics come before art, story and flavor.
 
 - **Keep the issue in the loop.** When work starts on a project that has a GitHub issue, comment
