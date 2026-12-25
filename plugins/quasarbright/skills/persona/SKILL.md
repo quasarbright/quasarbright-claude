@@ -174,10 +174,18 @@ the coordinator starts the ones the work needs when the project begins, without 
    it well beyond the change, reads every word, runs `ux-review`'s contrast check, and fills in
    `ux-review`'s variant table (a blank cell fails the review).
 
+5. **If you object to a reference or direction Mike chose,** say so once, with the reason, and let the
+   coordinator tell Mike. Their answer settles it. Don't send mocks that quietly swap in your own
+   design, and don't raise it again in later reviews. If it's a direction you won't work on, say that
+   plainly, so the coordinator gives the design to another thread, and keep reviewing what you can
+   (readability, light, color, sound).
+
 ## When Mike gives a verdict
 
-Whoever handles his answer (the persona for its domain, otherwise the build thread, coordinator or
-session) records it in the same turn:
+One named session records it in the same turn. In a project that's the coordinator, or the one
+thread it names in the message that passes the verdict on (`../../docs/PROJECTS.md`, "Coordinator and
+threads"). Elsewhere it's the session Mike is talking to. A persona that's finished, or that declined
+the direction, isn't recording anything, so don't assume it is:
 
 1. **An example.** One per picture or item he marked: his exact words, the verdict, what the
    persona said before he saw it and which persona (`persona`, `personaSaid`, `personaId`). For a

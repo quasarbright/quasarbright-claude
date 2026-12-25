@@ -12,8 +12,7 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
   sibling variant (modes, kinds, screens, viewers, special cases) and the features each has; and
   every other place the change should land. Plan it so variants share one component or code path,
   and add a test that loops over every variant and checks the changed property. Put the list in
-  your plan. (Traffic gave the open road's label a margin and left both merge roads against the
-  edge, after several parity rules.)
+  your plan.
 - **Check alignment when it matters.** When the idea is big or ambiguous, restate your
   understanding (or lay out options as light HTML mocks) and wait. When it's clear, just build.
   Say in one line which one you're doing, so he can ask for the restatement.
@@ -31,8 +30,11 @@ Claude project (coordinator, threads, review canvas, personas) is in `PROJECTS.m
   picks one against his past verdicts (the `persona` skill, "A review"). He sees it next to the
   current screen as an approval, or a pick if two real directions are close. Exact small asks skip
   this. Before building in an area, read its lessons from the taste store (`persona` skill).
-- **Games: read the `make-game` skill first.** Mechanics come before art, story and flavor, with just
-  enough polish to not get in the way.
+- **A reference Mike gives is the design.** Match it closely from the first mock, side by side and
+  part by part. Change only what they ask to change ("reference but low poly"). An original take is at
+  most an extra option, labeled as one. If you or a reviewer object, tell Mike once, then follow their
+  choice.
+- **Games: read the `make-game` skill first.** Mechanics come before art, story and flavor.
 
 - **Keep the issue in the loop.** When work starts on a project that has a GitHub issue, comment
   on the issue that it's in progress. Once it's published anywhere (Pages, a branch, the
@@ -119,8 +121,8 @@ Tests pass before every push.
 Every approval, rejection or comment (on the review canvas or in chat) and every correction is a chance
 to learn. Taste lessons (UI and UX, art, game design, in-product copy, video) live in one live taste
 store that every session and project shares, with his verdicts and their pictures: the `persona`
-skill says how to read and add to it. Whoever handles a verdict records it there in the same turn,
-through the area's persona where the project has one. No plugin publish is needed for that.
+skill says how to read and add to it. It's recorded there in the same turn, with no
+plugin publish. In a project the coordinator makes sure of it (`PROJECTS.md`).
 
 How to work with him, reviews and mocks are process, not taste: those lessons go in this file and
 the skills (`quasarbright:update-plugin`). A rejection during a brainstorm stays in that project's
@@ -128,7 +130,6 @@ notes. Technical gotchas go in
 memories. If he corrects something a lesson already covers, the line wasn't strong enough to
 prevent the miss, so sharpen it (a new lesson superseding the old one).
 
-**Don't overfit any lesson, but do share it** (Mike, 2026-12-24), in every area, so the next project
-can apply what fits. You judge what's general. State that plainly. Mark the rest as one project's
-example: where it's from, why it worked there (or that nobody knows), and what kind of project it may
-suit. Never make one example a rule for all. Fix the case he pointed at, then find the root cause.
+**Don't overfit any lesson, but do share it** (Mike, 2026-12-24). You judge what's general. Mark the
+rest as one project's example: where it's from, why it worked there (or that nobody knows), and what
+it may suit. Fix the case he pointed at, then find the root cause.

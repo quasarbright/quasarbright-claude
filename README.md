@@ -24,6 +24,7 @@ plugins/quasarbright/
     update-plugin/                     how to change, publish and announce this plugin
     persona/                           how review personas work, and the live taste store
   hooks/hooks.json, session-start.sh   SessionStart hooks that inject the always-on steering
+  hooks/check-skills.py                stops a push that skipped its skills, and HTML files sent to me
   steering/
     STEERING.md                        standing rules for every session (self-learning, pushing)
     push-policy.md                     per-project push rules

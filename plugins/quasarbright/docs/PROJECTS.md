@@ -38,7 +38,28 @@ real work, alongside that work, never holding it up.
 5. **Tell Mike in one line** who's on the team, with the canvas link.
 
 Then use it: changes and mocks go to the persona for that area before Mike sees them, everything
-waiting on Mike goes to the desk, and each verdict goes to that area's persona the same turn.
+waiting on Mike goes to the desk, and each verdict is recorded the same turn (below).
+
+## Every thread opens its skills
+
+Skills only load when a thread opens them, and threads skip them when nobody names them (Mike,
+2026-12-25: "use the skills in the plugin"). So:
+
+- **The coordinator's first message to a thread names the skills to open before starting:**
+
+  | thread | opens |
+  |---|---|
+  | build | `new-project` for a new one, `make-game` for a game (`llm-game` if it calls a model), `ux-review` before handing over |
+  | art or sound | `persona` (the art lessons), `make-game`'s gallery and sound board for a game, `ux-review` before handing over |
+  | anything that pushes or turns on Pages | `deploy`, and the project's row in the push policy |
+  | pictures or a question for Mike | `review-page` (through the desk) |
+
+- **A thread's handoff ends with a skills line:** what it opened, which steps it ran, which it
+  skipped and why. "Repeat the blind playtest: not done" is a skipped step, so it isn't ready.
+- **The coordinator sends back a handoff without that line,** or with a "Before you show it" step
+  open, instead of passing it to Mike. That includes early pictures: the persona looks first.
+- A hook (`hooks/check-skills.py`) stops a web project's first push once when `deploy` or `ux-review`
+  was never opened, and stops HTML files being posted to Mike.
 
 ## Coordinator and threads
 
@@ -60,9 +81,16 @@ work. Mike doesn't read threads.
   something needs him, and move rows to Done once settled. Canvas comments can't be sent to Claude,
   so they wake nobody: when Mike says he left comments, or writes in the project chat and the
   canvas hasn't been read in the last hour, read its comment threads first.
-- **Every verdict teaches something.** Whoever handles an answer from the page or chat records
-  the verdict and any general lesson in the live taste store in the same turn, through the area's
-  persona when there is one (the `persona` skill, "When Mike gives a verdict").
+- **The coordinator owns every verdict Mike gives in the project chat.** In the turn it arrives,
+  either record it in the live taste store yourself, or name the one thread that records it in the
+  message that passes it on ("Record this verdict"). A verdict passed on with no recorder named is
+  still yours. Name the area's persona if it's working in that direction, otherwise the thread that
+  made the thing. The recorder answers with the example's id. A verdict given inside a thread is that
+  thread's to record. Before linking a new build to Mike, check the store's examples for this
+  project against what they've said since the last one (the `persona` skill, "When Mike gives a verdict").
+- **Mike plays a build as a GitHub Pages link, never an HTML file** (2026-12-25). Ask for the
+  go-ahead for Pages as soon as something is playable, or when asking for the repo. The `deploy`
+  skill has the rest.
 
 ## Where threads run
 

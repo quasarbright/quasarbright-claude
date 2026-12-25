@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Deploy one of Mike's (quasarbright) web projects to GitHub Pages. Proposes favicon candidates first if the page has none. Handles both a sketch inside the sketches monorepo (commit + push) and a standalone project (create repo, push, enable Pages, watch the build). Separate from the portfolio. Use when Mike wants to deploy/ship a project to Pages.
+description: Deploy one of Mike's (quasarbright) web projects to GitHub Pages. Proposes favicon candidates if the page has none. Handles both a sketch inside the sketches monorepo (commit + push) and a standalone project (create repo, push, enable Pages, watch the build). Separate from the portfolio. Use when Mike wants to deploy/ship a project to Pages.
 ---
 
 # Deploy to GitHub Pages
@@ -15,11 +15,18 @@ Pages skips the Jekyll build (fast deploys).
 Creating a public repo / pushing is outward-facing: state the repo name + that it'll be public, then
 proceed (Mike invoking `/deploy` is the go-ahead).
 
-## Before deploying: a favicon
+## When to ask
+
+Mike plays and looks at builds on Pages, never as an HTML file (2026-12-25: "don't send me an html
+file. put it in the ... repo and gh pages it"). A project's first deploy needs their go-ahead, so
+ask as soon as there's something playable, or earlier, along with the repo. From then on, every
+build they should try is that link. Add the project to the push policy at the same time.
+
+## A favicon
 
 If the page has no `<link rel="icon">` (or only a template default, like CRA's React atom or
-`vite.svg`), propose favicon candidates before the first deploy, the way `/publish-to-portfolio`
-proposes screenshots:
+`vite.svg`), propose favicon candidates, the way `/publish-to-portfolio` proposes screenshots. **They
+don't hold up the deploy:** once Mike has said to deploy, put it live and send the candidates after.
 1. **Look at recent ones.** Find favicons in recently changed projects
    (`grep -l 'rel="icon"' -r --include=index.html ~/GitHub`, newest first by git log) and look at
    them, blown up and at 16px. Cutwist's is the project's own object drawn in its own look, on a
