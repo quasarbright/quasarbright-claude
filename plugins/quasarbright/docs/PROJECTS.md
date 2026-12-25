@@ -5,9 +5,15 @@ thread in a Claude project.
 
 ## Few threads, big batches
 
-Mike, 2026-12-25, after 13 threads ran at once on one small game: "We should batch related thing up to
-fewer owners. Pause less important things for now". Every thread loads the code and rules again, and rereads its whole
-history each time it wakes. This section wins over anything else in the plugin.
+**What happened** (Jotunheim Offensive, repo aot, 2026-12-25): the coordinator started a thread for nearly
+every note, and 13 were working at once. Usage limits stopped the coordinator and several threads twice in one
+evening, the second time for well over an hour. Mike: "We're using way too much usage", "Way more
+than other projects". Eight threads were paused and the work was regrouped under three owners.
+
+**The lesson:** more threads cost more in total, not only sooner. Each one loads the same context, rereads its
+own long history on every wake, and runs its own clips, tests and reviews. (That's our reading of how the
+work ran, not a measurement.) Mike's fix: "batch related thing up to fewer owners" and "pause less
+important things". So, over anything else in the plugin:
 
 - **Two to four lasting owners, one per area** (for a game: gameplay, animation and art, screens). New
   work goes to the owner of its area, never to a new thread because it's a new note. Start another
@@ -115,11 +121,8 @@ work. Mike doesn't read threads.
 
 ## Where threads run
 
-Cloud first (`steering/rules/cloud-first.md`): coordinator, build, persona and review threads all
-run in cloud sessions. A thread uses Mike's Mac through Remote Control only for what needs it, such
-as pulling a branch for him to play on localhost or a live playtest while the Mac is online. When a
-gap stops a thread working in the cloud, it tells the coordinator, who brings it to Mike with what
-would fix it; then the fix goes into that rule's checklist.
+In the cloud, all of them (`steering/rules/cloud-first.md`). When a gap stops one working there, it tells the
+coordinator, who brings it to Mike with what would fix it.
 
 ## Design personas (Claude projects only)
 
