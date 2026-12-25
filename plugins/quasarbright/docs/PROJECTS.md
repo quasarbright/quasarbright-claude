@@ -88,9 +88,8 @@ work. Mike doesn't read threads.
   made the thing. The recorder answers with the example's id. A verdict given inside a thread is that
   thread's to record. Before linking a new build to Mike, check the store's examples for this
   project against what they've said since the last one (the `persona` skill, "When Mike gives a verdict").
-- **Mike plays a build as a GitHub Pages link, never an HTML file** (2026-12-25). Ask for the
-  go-ahead for Pages as soon as something is playable, or when asking for the repo. The `deploy`
-  skill has the rest.
+- **Mike plays a build as a GitHub Pages link, never an HTML file** (2026-12-25). Put it
+  there by default as soon as something is playable. The `deploy` skill has the rest.
 
 ## Where threads run
 

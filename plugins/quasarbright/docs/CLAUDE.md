@@ -106,7 +106,8 @@ described under "Lessons from his verdicts" in `WORKING.md`.
 - **Multiplayer games connect through Trystero over Nostr relays, never PeerJS**, with a patient
   join. Read `MULTIPLAYER.md` (next to this file, on demand) before building or changing any
   peer-to-peer networking: it's what gets players through office wifi.
-- Don't publish to the portfolio or deploy without Mike's go-ahead. Don't push new public repos without asking.
+- Put projects on GitHub Pages by default so Mike can play them (`deploy` skill), following the push
+  policy. Don't publish to the portfolio or create new public repos without asking.
 - **Demo UI work with screenshots.** Whenever you build or change something visible, take screenshots
   of it in the states that show the change (staged with real data, mobile too when layout changed)
   and send them with `SendUserFile` (`display: "render"`) with a one-line caption each, so Mike sees

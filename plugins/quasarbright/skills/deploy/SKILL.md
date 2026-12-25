@@ -12,21 +12,21 @@ GitHub: user **quasarbright**, primary branch **master**, Pages base
 `https://quasarbright.github.io/<repo>`. Keep sites **pure static** — include a `.nojekyll` file so
 Pages skips the Jekyll build (fast deploys).
 
-Creating a public repo / pushing is outward-facing: state the repo name + that it'll be public, then
-proceed (Mike invoking `/deploy` is the go-ahead).
+Creating a public repo is outward-facing: state the repo name + that it'll be public, and wait for
+Mike's yes (Mike invoking `/deploy` is that yes).
 
-## When to ask
+## Pages is how Mike plays
 
-Mike plays and looks at builds on Pages, never as an HTML file (2026-12-25: "don't send me an html
-file. put it in the ... repo and gh pages it"). A project's first deploy needs their go-ahead, so
-ask as soon as there's something playable, or earlier, along with the repo. From then on, every
-build they should try is that link. Add the project to the push policy at the same time.
+Put a project on Pages by default as soon as there's something to play or look at, without waiting to
+be asked (Mike, 2026-12-25: "put something on gh pages for me to play as a default"), and send the
+link. Never send an HTML file. In `sketches` that's a push. Creating a new public repo still needs
+Mike's yes, so ask for that early. Listing something on the portfolio is separate and also needs one.
 
 ## A favicon
 
 If the page has no `<link rel="icon">` (or only a template default, like CRA's React atom or
 `vite.svg`), propose favicon candidates, the way `/publish-to-portfolio` proposes screenshots. **They
-don't hold up the deploy:** once Mike has said to deploy, put it live and send the candidates after.
+don't hold up the deploy:** put it live and send the candidates after.
 1. **Look at recent ones.** Find favicons in recently changed projects
    (`grep -l 'rel="icon"' -r --include=index.html ~/GitHub`, newest first by git log) and look at
    them, blown up and at 16px. Cutwist's is the project's own object drawn in its own look, on a
