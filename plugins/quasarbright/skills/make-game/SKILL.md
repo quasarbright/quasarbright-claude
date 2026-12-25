@@ -12,6 +12,12 @@ holds proposals to them.
 Everything here applies to every game unless it says **puzzle games**. Set up each tool when the
 game first needs it. A one-evening toy may only need the ideas list and a playtest.
 
+**Check the list before the first build Mike plays,** and again when a kind of thing is added (the
+first sound, enemy or effect). Go through the ideas list, trick list, gym, sound board, rule tests,
+run recorder and blind playtest. Each one exists, or your handoff says in a few words why this game
+doesn't need it yet. A game with sounds needs the sound board, and one with several enemies, devices
+or effects needs the gym.
+
 A game that calls a language model while you play also needs the `llm-game` skill.
 
 **Two words Mike uses.** A *mechanic* is something you have to implement. A *trick* is a consequence
