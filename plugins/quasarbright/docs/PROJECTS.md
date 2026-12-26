@@ -19,9 +19,9 @@ important things". So, over anything else in the plugin:
   work goes to the owner of its area, never to a new thread because it's a new note. Start another
   owner only for an area nobody has.
 - **At most three threads working at once,** personas included. Before starting or waking one, count them
-  (`list_threads`, state `working`). At three, the work waits in a list in project memory, most important
+  (`list_threads`, state `working`). At three, the work waits on the to-do list (`steering/STEERING.md`), most important
   first. To go over, ask Mike first.
-- **Batch the notes.** Save each one to the list the turn it arrives, and send an owner everything for its area
+- **Batch the notes.** Each goes on that list the turn it arrives; send an owner everything for its area
   together when it finishes what it's on. Only a broken live build or "do this now" interrupts.
 - **Review once per batch, not per change.** Full clips and screenshots, `ux-review`, the blind playtest and the
   personas run on the finished batch, before Mike gets it. While building, an owner runs only the tests

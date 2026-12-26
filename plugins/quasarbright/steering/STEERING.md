@@ -23,6 +23,27 @@ turn and without being asked, fix the skill, tool or code that let it through, w
 one can be written (a red-green test built from the real failing case). This holds for every skill
 and every project. Say in one line where the fix went.
 
+## Every ask goes on the to-do list
+
+Mike, 2026-12-26: "every ask gets written somewhere on a todo list so we can't forget". In one game, two
+moves were animated and shown to Mike, one was approved, and nothing in the game ever triggered them. The notes
+had recorded it all, as a long diary nobody checked.
+
+- **Write it down in the turn it arrives, before starting it.** Whoever gets the ask does it. One line per part,
+  so "a new jump and a sound for it" is two lines. Small asks count, and so do ones for later.
+- **One list per project.** In a Claude project it's `todo.md` in project memory. Outside one it's `TODO.md` in the
+  repo, or its GitHub issues if the project already tracks work there. Don't start a second list. In a
+  public repo, leave out anything private.
+- **A line has** Mike's words, the date (and the message id in a project), who has it, and its state: open,
+  building, live or dropped.
+- **It's live only when you've seen it work in the live product,** reached the way a user would. A clip,
+  a branch, an approved mock or "handed over" doesn't close it. If the project doesn't deploy, use the version
+  Mike runs.
+- **Nothing is dropped for being old.** Only Mike's later word drops or replaces a line, and the line says so.
+  Move live and dropped lines to a done list, so the open one stays short enough to read.
+- **Go through it** when planning work, before calling anything finished, after each release, and when Mike
+  asks what's open. Answer that from the list, not from memory.
+
 ## Pushing
 
 Never open pull requests. Push directly when the work is ready, following the per-project rule in

@@ -56,7 +56,8 @@ should be reflected and communicated to the player." This holds for every game.
 Keep one file in the repo (`TODO.md`, or `docs/ideas.md` when it grows) with every idea in a line or
 two, under Now, Next, Maybe and Dropped. Dropped ideas keep a one-line reason so nobody pitches them
 again. "Write it down" and "P1" mean this list, not a build. Mike wants a list like this for every
-project, not only games.
+project, not only games. What Mike has asked for goes on the to-do list (`steering/STEERING.md`), which in
+a Claude project is a separate file. In a plain session both can share `TODO.md`, with the asks first.
 
 ## Tricks
 
