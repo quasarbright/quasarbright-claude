@@ -48,8 +48,8 @@ From Clanker Tycoon.
 - **Results trace back to the player's words** (Mike). A character thinking on its own can talk, do a
   one-time step inside its instructions, or ask. Only the player changes the instructions. Check
   against the player's exact words, not the character's summary of them, or it can talk itself into
-  new work. A character put in charge of others is meant to act on its own (store lesson
-  `game-design-20261207-foremen-act-on-their-own`), but doesn't change its own briefing.
+  new work. A character put in charge of others is meant to act on its own (the store's
+  game design guide), but doesn't change its own briefing.
 - **A message is a one-time request by default** (Mike). It shouldn't quietly rewrite the standing orders.
 - **Say what a message did.** Every reply shows one plain marker: new instructions, changed, a one-off,
   or no change. Without it, "I'll help Pip!" sounded like a change when nothing had changed.
@@ -91,7 +91,7 @@ From Clanker Court.
 - Give each character a short persona and a length limit, and ask for spoken words only: no stage
   directions, name prefix or markdown. Strip those in code as well. With only a name and a job, a
   model talks like an assistant writing a report.
-- For jokes, read the `humor` lessons in the store.
+- For jokes, read `guides/humor` in the store.
 
 ## Every answer gets checked
 

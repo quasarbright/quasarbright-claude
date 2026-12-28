@@ -36,11 +36,10 @@ The subagent only knows what you give it. Collect:
 
 ## 2. Spawn the reviewer
 
-First export the UI lessons from Mike's taste store to a file the reviewer can read: `ArtifactData`
-`query` on `lessons` where `domain == ui` with `out_dir`, then
-`python3 -I <plugin skills>/persona/store.py lessons <dir> --domain ui > <scratch>/ui-lessons.md`
-(the `persona` skill, "Reading it"). The reviewer reads only that file and `TASTE.md`: it stays
-blind, so it never opens the store, the examples or any persona's notes. If the store can't be
+First put the UI lessons from Mike's taste store in a file the reviewer can read: the text of
+`guides/ui`, then every record in `notes` (the `persona` skill, "The store"), saved as
+`<scratch>/ui-lessons.md`. The reviewer reads only that file and `TASTE.md`: it stays
+blind, so it never opens the store, past verdicts or any persona's guide. If the store can't be
 reached, say so in the demo and review against `TASTE.md` alone.
 
 Use the Agent tool (general-purpose). Don't tell it what you think is wrong or right. In a cloud session, add the headless-browser
@@ -188,9 +187,9 @@ groups:
 When you demo, mention what you dropped in one line each with the reason, so he can overrule you.
 If the fixes were substantial (layout, interaction model), run the review once more on the result.
 Don't loop more than twice.
-- If the review found a kind of problem that `TASTE.md` and the UI lessons don't cover, add a UI
-  lesson to the taste store (the `persona` skill, "When Mike gives a verdict", step 2), since he
-  would have had to correct it.
+- If the review found a kind of problem that `TASTE.md` and the UI lessons don't cover, save a
+  note with the lesson in the taste store (the `persona` skill), saying in `saw` that a review found it
+  and leaving `words` empty, since he would have had to correct it.
 
 Then demo as usual: screenshots in the states that show the change, sent with `SendUserFile`.
 
@@ -233,7 +232,7 @@ reaching, and ask for a real start-to-finish session. The reviewer stays blind, 
 In a Claude project with a UI/UX persona (see "Design personas" in `PROJECTS.md`), the persona owns
 this: it runs the review, sorts the findings with what it knows about the project, and folds the
 real ones into its brief's current take, ordered by how much they get in the way. A finding that
-is a general rule rather than a one-off becomes a UI lesson in the taste store (`persona` skill).
+is a general rule rather than a one-off becomes a note with a lesson in the taste store (`persona` skill).
 
 ## With a UI/UX persona
 

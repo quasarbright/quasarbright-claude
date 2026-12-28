@@ -58,8 +58,8 @@ it up.
    table needs a name from them first.
 3. **Start the build owner now, and each role when it first has something to review** (limits above).
    Title a persona's thread with its job and name ("Review UI as Pam, the UX designer"). Its first message says: who it is;
-   what the project is, its repo and link; to read the `persona` skill, its own file and its
-   domain's lessons in the taste store; to follow "Setting up a persona" there (add this project to
+   what the project is, its repo and link; to read the `persona` skill, its own guide and its
+   area's in the taste store; to follow "Setting up a persona" there (add this project to
    its file, write its brief); that it reviews and never builds; and that it answers you, not Mike.
 4. **Save the team in project memory**: each role, its thread and what goes to it, plus the canvas
    url and its owner, so a later coordinator doesn't start a second team.
@@ -113,8 +113,8 @@ work. Mike doesn't read threads.
   either record it in the live taste store yourself (best when no thread is on it), or name the one thread that records it in the
   message that passes it on ("Record this verdict"). A verdict passed on with no recorder named is
   still yours. Name the area's persona if it's working in that direction, otherwise the thread that
-  made the thing. The recorder answers with the example's id. A verdict given inside a thread is that
-  thread's to record. Before linking a new build to Mike, check the store's examples for this
+  made the thing. The recorder answers with the note's id. A verdict given inside a thread is that
+  thread's to record. Before linking a new build to Mike, check the store's notes for this
   project against what they've said since the last one (the `persona` skill, "When Mike gives a verdict").
 - **Mike plays a build as a GitHub Pages link, never an HTML file** (2026-12-25). Put it
   there by default as soon as something is playable. The `deploy` skill has the rest.

@@ -5,8 +5,8 @@ description: How to work on any of Mike's (quasarbright) games, puzzle or not - 
 
 # Working on a game
 
-This is how to work. What makes a game good to Mike is in the live taste store, domain `game-design`.
-Read those lessons first (the `persona` skill, "Reading it"). Mark, the game designer persona,
+This is how to work. What makes a game good to Mike is in the live taste store, `guides/game-design`.
+Read it and the `notes` first (the `persona` skill, "The store"). Mark, the game designer persona,
 holds proposals to them.
 
 Everything here applies to every game unless it says **puzzle games**. Set up each tool when the

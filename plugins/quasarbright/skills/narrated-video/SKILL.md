@@ -314,7 +314,7 @@ To land a word or term ("octic", the leading term 11x^8): a backdrop in the
 background color at 0.85 opacity fades up while the word (or a copy lifted out
 of the formula) fades in with it, about 0.6s. A word on its own fades in
 rather than growing, in a sleek sans title font (Mike, 2026-12-03; the taste
-store's `video` lessons say which). If the line ends there, don't
+store's video guide says which). If the line ends there, don't
 fade it out on its own; leave it up and let the next scene's opening take the
 screen, with the backdrop held until that's done so what's behind it never
 shows through. Fading it out and then the next scene in read as "jumpy".
@@ -393,7 +393,7 @@ detail; use `-qm` only for what reviewers look at, and 4K only for the final.
 machine with its own override films shots no other machine can reuse; the worker drops it.
 
 **Look at every scene you changed before he does.** Step through its frames,
-mid-animation included, and check them against the `video` lessons in the taste
+mid-animation included, and check them against the video guide in the taste
 store (the `persona` skill): cue timing, teleports and pops, transform matches,
 overlap and alignment. He has had to ask "did you even look at it?" and
 "misaligned, and different font size?? ... you should catch this".

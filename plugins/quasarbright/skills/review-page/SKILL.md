@@ -79,7 +79,7 @@ finds a better layout, change this skill in the same turn and publish with `quas
   canvas `url`) and use its `/_blob/<id>` URL. Assets already on another artifact are copied with
   `from_url` and `asset_ids`, no download.
 - **Every verdict teaches something** (Mike, 2026-11-19). The routed note for each answer names the
-  lesson you see and its domain, plus each picture's asset id and title, his comment word for word,
+  lesson you see, if any, plus each picture's asset id and title, his comment word for word,
   and what a persona said about it before he saw it, so the owner can record the verdict and lesson
   in the taste store in the same turn (`persona` skill, "When Mike gives a verdict"). Process
   lessons go in `WORKING.md` and this skill.

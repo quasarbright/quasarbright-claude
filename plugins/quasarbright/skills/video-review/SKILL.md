@@ -33,21 +33,21 @@ say which and which half of that rule applies.
 
 ## The reviewers
 
-Each one is a persona in Mike's live taste store (domain `video`; the `persona` skill): its job,
-what to look for, **what Mike wants** learned so far and a dated **log**. That's the reviewer's
+Each one is a persona in Mike's live taste store (`guides/<name>`; the `persona` skill): its job,
+what to look for and **what Mike wants** learned so far. That's the reviewer's
 long-term memory, shared live by every session and machine.
 
-| reviewer | name | persona id | sees | script stage | storyboard | draft render |
+| reviewer | name | its guide | sees | script stage | storyboard | draft render |
 |---|---|---|---|---|---|---|
-| Fact check | Clippy | `video-fact-check` | informed | yes |  |  |
-| Clarity | Ben | `video-clarity` | **blind** | yes |  | yes |
-| Entertainment | Quentin | `video-entertainment` | informed | yes |  | yes |
-| Pacing | Fletcher | `video-pacing` | informed | yes |  | yes |
-| Hook and packaging | Hooky | `video-hook` | **blind** | yes |  |  |
-| Script vs screen | Annie | `video-script-screen` | informed | yes, once `>` notes exist | yes | yes |
-| Visual polish | Skippy | `video-visual-polish` | informed |  | yes | yes |
-| Cinematography | Grant | `video-cinematography` | informed |  | yes | yes, only with camera work |
-| Sound | Soundman | `video-sound` | informed |  |  | yes, every render with audio |
+| Fact check | Clippy | `clippy` | informed | yes |  |  |
+| Clarity | Ben | `ben` | **blind** | yes |  | yes |
+| Entertainment | Quentin | `quentin` | informed | yes |  | yes |
+| Pacing | Fletcher | `fletcher` | informed | yes |  | yes |
+| Hook and packaging | Hooky | `hooky` | **blind** | yes |  |  |
+| Script vs screen | Annie | `annie` | informed | yes, once `>` notes exist | yes | yes |
+| Visual polish | Skippy | `skippy` | informed |  | yes | yes |
+| Cinematography | Grant | `grant` | informed |  | yes | yes, only with camera work |
+| Sound | Soundman | `soundman` | informed |  |  | yes, every render with audio |
 
 Refer to each reviewer by its name (the persona skill's Names table), in the report too. (Mike renamed them 2026-12-07: visual polish was Grant and is now Skippy; Grant is the cinematographer.)
 
@@ -70,9 +70,8 @@ unobstructed? Is the turning layer on the side we see? Would another angle show 
 plainly (a corner head on, an edge facing us, the target slot in front)? He reads stills at those
 moments, not only at rest, and his findings say which way to turn the view and roughly how far.
 
-Before a run, build each reviewer's file from the store: export `personas`, `log`, and `lessons`
-where `domain == video` with `ArtifactData` `query` and `out_dir`, then
-`python3 -I ../persona/store.py persona <dir> <persona id> > <scratch>/<id>.md`.
+Before a run, build each reviewer's file from the store: the text of `guides/<name>`, saved as
+`<scratch>/<name>.md`. For an informed reviewer add `guides/video` and every record in `notes`.
 
 **Blind** reviewers judge as a stranger would. They get their file and the material, and nothing
 else: no notes on the video, no reflections, no project memory, none of your opinions, and never
@@ -123,17 +122,17 @@ video (project memory). Give paths, not summaries, so the reviewer reads the rea
 
    Blind reviewers get only their file text, the material path and that paragraph.
 3. **A storyboard run** (the `narrated-video` skill, "Storyboard before animating") is Skippy and
-   Annie only. Before judging, each reads the 5 to 8 closest `video` examples with pictures (the
+   Annie only. Before judging, each finds the 5 to 8 closest past verdicts with pictures in `verdicts/video` (the
    `persona` skill, "A review"). Their prompt replaces the paragraph above with:
 
    > These are 2 or 3 candidate frames for one scene. Pick the one Mike would pick, judged against
-   > his past verdicts and your file, and name the example ids behind the call. Say in one line
+   > his past verdicts and your file, and quote the past verdicts behind the call. Say in one line
    > why, as he'd read it. If none would pass, send them all back with what's wrong with each. Don't
    > edit any files.
 
    When they agree, that's the pick. When they split, you choose and say so. All rejected sends
    the frames back for one more round; after two rounds, show Mike the best one with the open
-   question. Record the pick on each persona's example when he answers (`persona` `approved`).
+   question. When he answers, the note's `saw` says who picked it.
 4. Sort the findings yourself (below). Merge duplicates across reviewers and say which reviewers
    raised them.
 
@@ -198,19 +197,17 @@ what you dropped and why, so he can overrule it. Keep it skimmable: he reads on 
 This is what makes the panel get better. After Mike reacts to a review:
 
 - **He rejects a finding** ("I do that on purpose", "no, the ending stays"): add the preference
-  behind it as a lesson for that reviewer (`persona` set to its id, `kind` `preference`), phrased
+  behind it as a note, with the reviewer named at the start of `lesson` ("For Fletcher: ..."), phrased
   as a general rule when it's general ("ends with downtime for the end card") and as a one-video
   note in project memory when it isn't.
-- **He agrees, or catches something none of them did:** add what to look for as a lesson for the
-  right reviewer (`kind` `rule`), so it's caught next time.
-- **Save the verdict** as an example (`area` `video`, kind `script line`, `title`, `joke`...) with
-  his words, and mark what the reviewer had said, so misses get counted.
+- **He agrees, or catches something none of them did:** add what to look for as a note's
+  lesson, naming the right reviewer the same way, so it's caught next time.
+- **Save the verdict** in that note: his words, what he was looking at (script line, title, joke), and
+  what the reviewer had said, so misses get noticed.
 - **A visual verdict saves its picture.** On a storyboard, the frame he judged; on a render, the
   frame at the moment he means (`ffmpeg -ss <t> -i render.mp4 -frames:v 1 frame.png`, then the
-  persona skill's 512px webp step). Kinds: `palette`, `title card`, `diagram`, `code animation`,
-  `transition`, `scene layout`, `storyboard`. A storyboard pick he later rejects or corrects is a
+  persona skill's 512px webp step). A storyboard pick he later rejects or corrects is a
   miss for Skippy and Annie.
-- **Add a log line** for each reviewer you touched: date, video, what changed.
 
 All of this goes in the store, live, with no plugin publish (the `persona` skill, "When Mike gives
 a verdict"). Blind reviewers only ever get general "look for" lessons, never a video's facts.

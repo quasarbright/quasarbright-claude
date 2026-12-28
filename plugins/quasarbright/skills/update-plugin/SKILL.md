@@ -20,7 +20,7 @@ Layout: `plugins/quasarbright/` holds `skills/<name>/SKILL.md`, `docs/`, `steeri
 Taste (the lessons from his verdicts, persona files, the screenshots of his verdicts) lives in the
 live taste store, a private artifact, not this public repo: adding to it needs no publish (the
 `persona` skill). This plugin holds how personas and reviews work; the store holds what they've
-learned. Each hook's output must stay under about
+learned. How to read and save there is the store's own `start/here`. Each hook's output must stay under about
 10,000 characters, or Claude Code shows only a 2KB preview and saves the rest to a file. When a file
 grows or a new always-on file is added, put it in its own hook entry and check with `wc -c`.
 
@@ -43,6 +43,15 @@ grows or a new always-on file is added, put it in its own hook entry and check w
 3. `claude plugin validate .` from the repo root; fix any error.
 4. Commit with a message naming what changed and why, and push to `master` directly. No PR.
    This repo is Mike's own config, so no approval is needed.
+
+## How sessions get it
+
+Since 0.33.0 the start hooks download `master` from GitHub at every session start and load the docs and
+steering from there (`hooks/latest.sh`; the installed copy is the fallback when the download fails). The
+first lines of a session say which version loaded. Skills still load from the installed copy, so the
+start text and a hook (`hooks/newest-skill.py`) point Claude at the newer SKILL.md when they differ. So a
+push reaches every new session by itself, and refreshing the installed copy only matters for changes to
+the hooks themselves. `bash hooks/latest.test.sh` tests all this; run it after touching the hooks.
 
 ## Reinstall where you are
 
